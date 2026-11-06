@@ -1,0 +1,7 @@
+# Rohmaterial, zu groß fürs Repo (Web-Versionen landen in media/)
+TonyBlob_Build/
+WueHans/
+
+# Render-Zwischenstände
+showcase_out/
+*.ARW
