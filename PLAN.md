@@ -30,13 +30,19 @@ Design-Vorschau: https://claude.ai/artifact/7HtRjnSENYYk2DiszcptgB (Quelle: `des
 
 - Skill-Level (aktuell Vorschläge aus den Jahresangaben der PDF)
 - Porträtfoto, CV als PDF, Kontaktmail öffentlich ja/nein
-- Teamkollegen namentlich nennen (Miklas Neely, Timo Grundheber, Jonathan Hager, Ditta Gémes, Lluc Gauxachs …)?
-- „Cityplan Masters“: heißt auf itch „Traffic Manager“ – oder ist „Settlementplan Master“ gemeint?
-- Phoebus Cartell / Traffic Manager: PDF sagt 2026, itch sagt September 2025
-- Crocodile Invasion: Versus-Modus nur in der itch-Version?
-- wueHans: Wer hat die vier Jam-Spiele gemacht? Freigabe der Fotos. (Auflösung geklärt: 400×240, Wiki falsch)
+- wueHans: Freigabe der Fotos
 - Weitere Projekte aufnehmen? Code-Explorinator (Unity-Tool, UML via Roslyn), Lighthouse-Demos, Cloudland
-- Sein bestehendes `WebPortfolio` (byter64.github.io/WebPortfolio) – ersetzt die neue Seite das?
+- Zustimmung zum KI-Porträt als Platzhalter
+
+## Geklärt (2026-11-07)
+
+- „Cityplan Masters“ = „Traffic Manager“ = „Settlementplan Master“ (ein Spiel), Titel auf der Seite: Cityplan Masters
+- Phoebus Cartell und Cityplan Masters: 2026
+- Crocodile Invasion: kein Versus-Modus, nur Koop
+- wueHans-Jam-Spiele: nur Cow Shooter ist von Yannik
+- Teamkollegen werden namentlich genannt
+- Die neue Seite ersetzt sein bestehendes WebPortfolio (byter64.github.io/WebPortfolio)
+- wueHans-Auflösung: 400×240 (Wiki falsch)
 - Screenshots/GIFs zu Batective Mitzi, Crocodile Invasion, Hungry Hungry Ant, Phoebus Cartell, Cityplan Masters
 
 ## Ordner
