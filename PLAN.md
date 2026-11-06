@@ -14,23 +14,29 @@ Design-Vorschau: https://claude.ai/artifact/7HtRjnSENYYk2DiszcptgB (Quelle: `des
 |---|---|---|
 | 1 | Design-Vorschau: Farben, 2 Schriftpaare, Cartridge-Regal, Skill-Werte, Achievements, EN/DE | erledigt, **Entscheidung offen** |
 | 2 | Tony Blob: Showcase-Aufnahmen (Mod) + Review EN/DE | erledigt, Review muss Yannik gegenlesen |
-| 3 | Inhalte als Daten (`content/projects.*.json`, `skills.json`) | offen |
+| 3 | Inhalte als Daten (`content/projects.json` EN/DE mit Reviews, Recherche in `content/research/`) | Projekte erledigt, `skills.json` offen |
 | 4 | Bilder/Videos web-tauglich (wueHans-Fotos, Poster, Screenshots der übrigen Spiele) | Tony Blob erledigt, Rest offen |
 | 5 | Website bauen und veröffentlichen | offen, Technik und Hosting noch festlegen |
 
-## Entscheidungen offen
+## Entscheidungen
 
-- Schriftpaar A „Konsole“ (Chakra Petch / IBM Plex Sans / Press Start 2P) oder B „Studio“ (Bricolage Grotesque / Figtree / Silkscreen)
-- Palette „Console Night“ so übernehmen?
-- Technik und Hosting der Website (da kein Kundenprojekt: frei wählbar, z. B. statisch mit Astro oder reines HTML)
-- Domain
+- Schrift: **Paar A „Konsole“** (Chakra Petch / IBM Plex Sans / Press Start 2P, Code in JetBrains Mono) – entschieden 2026-11-06
+- Farben: **Palette „Console Night“** – entschieden 2026-11-06
+- Technik/Hosting: erstmal nur lokal bauen, später evtl. Netlify
+- Domain: offen
+- Porträt: KI-Entwurf als Platzhalter (Prompt in `content/portrait-prompt.md`), später echtes Foto
 
 ## Von Yannik zu klären
 
 - Skill-Level (aktuell Vorschläge aus den Jahresangaben der PDF)
 - Porträtfoto, CV als PDF, Kontaktmail öffentlich ja/nein
-- Tony Blob: Teamgröße (PDF verstümmelt: „Time size: 2“), Aufgabenteilung, Soundtrack komplett von ihm?
-- wueHans: Auflösung (Wiki nennt 200×400), Freigabe der Fotos
+- Teamkollegen namentlich nennen (Miklas Neely, Timo Grundheber, Jonathan Hager, Ditta Gémes, Lluc Gauxachs …)?
+- „Cityplan Masters“: heißt auf itch „Traffic Manager“ – oder ist „Settlementplan Master“ gemeint?
+- Phoebus Cartell / Traffic Manager: PDF sagt 2026, itch sagt September 2025
+- Crocodile Invasion: Versus-Modus nur in der itch-Version?
+- wueHans: Wer hat die vier Jam-Spiele gemacht? Freigabe der Fotos. (Auflösung geklärt: 400×240, Wiki falsch)
+- Weitere Projekte aufnehmen? Code-Explorinator (Unity-Tool, UML via Roslyn), Lighthouse-Demos, Cloudland
+- Sein bestehendes `WebPortfolio` (byter64.github.io/WebPortfolio) – ersetzt die neue Seite das?
 - Screenshots/GIFs zu Batective Mitzi, Crocodile Invasion, Hungry Hungry Ant, Phoebus Cartell, Cityplan Masters
 
 ## Ordner

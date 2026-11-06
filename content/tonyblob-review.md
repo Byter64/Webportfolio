@@ -14,7 +14,7 @@ on the floor (Space to jump, Shift to bounce), and the only way into the game is
 the cage above. By the time the camera swoops over the level, you already know the one move the whole game is built on.
 
 **Bounce mode is the hook.** Holding Shift turns Tony into a rubber ball. Just holding it does not get you far;
-the height comes from timing the bounce as you hit the ground. That small timing window is what makes moving around
+the height comes from letting go of Shift right after he bounces off the ground. That small timing window is what makes moving around
 feel like a skill rather than a given. The level hands out more ways to use it: bouncy floors and slopes, a diving
 board, and two cannons that chain together, one shooting Tony straight up into the next, which fires him across the
 entire room.
@@ -29,7 +29,8 @@ calculator. You will not finish everything, and that is the design: more tasks t
 under the logo, hidden goats, a task that asks you to “Press the Any Key”, and one that wants you to alt-tab out of
 the game. The results screen sums it up: out of x tasks, you completed y.
 
-**Yannik's part:** player movement and the bounce mode, plus the soundtrack.
+**Credits:** programming and design by Yannik Stamm and Miklas Neely, art by Miklas Neely, music by Yannik Stamm.
+Yannik designed the player movement and the bounce mode.
 
 ---
 
@@ -40,7 +41,7 @@ auf den Boden gekritzelt (Space springen, Shift bouncen), und ins Spiel kommt nu
 hüpft. Wenn die Kamera dann über das Level fliegt, kann man die eine Bewegung schon, auf der alles aufbaut.
 
 **Der Bounce-Modus trägt das Spiel.** Mit gehaltenem Shift wird Tony zum Gummiball. Nur gedrückt halten bringt wenig,
-die Höhe kommt vom Timing beim Aufprall. Dieses kleine Zeitfenster macht aus Fortbewegung eine Fähigkeit. Das Level
+die Höhe kommt, wenn man Shift direkt nach dem Abprallen loslässt. Dieses kleine Zeitfenster macht aus Fortbewegung eine Fähigkeit. Das Level
 bietet viele Einsätze dafür: Trampolin-Böden und -Rampen, ein Sprungbrett und zwei Kanonen hintereinander. Die erste
 schießt Tony senkrecht in die zweite, die ihn quer durch den ganzen Raum feuert.
 
@@ -55,7 +56,8 @@ ist die Idee: mehr Aufgaben als Zeit, also ständig schnelle Entscheidungen.
 dem Logo, versteckte Ziegen, eine Aufgabe „Press the Any Key“ und eine, die verlangt, per Alt+Tab aus dem Spiel zu gehen.
 Der Ergebnisbildschirm bringt es auf den Punkt: Von x Aufgaben hast du y geschafft.
 
-**Yanniks Anteil:** Spielerbewegung und Bounce-Modus, dazu der Soundtrack.
+**Credits:** Programmierung und Design von Yannik Stamm und Miklas Neely, Art von Miklas Neely, Musik von Yannik Stamm.
+Von Yannik stammen Spielerbewegung und Bounce-Modus.
 
 ---
 
@@ -72,9 +74,7 @@ Der Ergebnisbildschirm bringt es auf den Punkt: Von x Aufgaben hast du y geschaf
 
 ## Offen (mit Yannik klären)
 
-- Teamgröße: In der PDF steht verstümmelt „Time size: 2“, vermutlich Team 2.
-- Wer hat was gebaut außer Movement/Bounce (Level, Aufgaben, UI)? Nur Belegtes nennen.
-- Soundtrack: Laut PDF „Tony Blob's Pro Bouncer OST“ von Yannik. Gilt das für alle Stücke im Spiel?
+- Teamgröße 2 ist durch die itch-Credits belegt (Yannik Stamm, Miklas Neely). Miklas als Namen auf der Website nennen?
 - Hinweis zu den Videos: Kamera und Tonys Hüpfroute in Orbit, Verfolger, Zeitlupe und Bauplan sind gescriptet
   (Showcase-Werkzeug). Die Kanonen-Szene nutzt die echte Spielphysik. Auf der Website als „Showcase-Aufnahmen“
   kennzeichnen, nicht als Gameplay.

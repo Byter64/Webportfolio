@@ -1,0 +1,249 @@
+{
+  "_meta": {
+    "stand": "2026-11-07",
+    "quellen": "Portfolio.pdf, content/research/*.md, content/tonyblob-review.md",
+    "hinweis": "Reviews der Spiele (ausser Tony Blob) beruhen auf itch-Seiten, Quellcode und PDF, nicht auf eigenem Anspielen. Felder 'offen' vor Veroeffentlichung mit Yannik klaeren."
+  },
+  "projects": [
+    {
+      "id": "wuehans",
+      "featured": true,
+      "title": "wueHans",
+      "year": "2024–2025",
+      "time": { "en": "Sep 2024 – Jul 2025", "de": "Sep 2024 – Jul 2025" },
+      "team": 3,
+      "kind": { "en": "FPGA game console · Hobby", "de": "FPGA-Spielkonsole · Hobby" },
+      "tech": ["SystemVerilog", "Verilog", "RISC-V (VexRiscv)", "C++", "CMake", "raylib", "ULX3S / ECP5"],
+      "roles": { "en": ["Project lead", "GPU", "APU", "Bootloader", "SDK"], "de": ["Projektleitung", "GPU", "APU", "Bootloader", "SDK"] },
+      "summary": {
+        "en": "A video game console built from scratch on an FPGA: RISC-V CPU, custom GPU and audio unit, games written in C++ and loaded from an SD card.",
+        "de": "Eine Spielkonsole, von Grund auf auf einem FPGA gebaut: RISC-V-CPU, eigene GPU und Audioeinheit, Spiele in C++ von der SD-Karte."
+      },
+      "case_study": {
+        "en": [
+          { "h": "The pitch", "p": "Three students from Würzburg wanted their own console, not an emulator of someone else's. wueHans runs on a ULX3S board with a Lattice ECP5 FPGA, puts out 400×240 pixels (doubled to 800×480 over HDMI), takes two SNES controllers and boots games from an SD card." },
+          { "h": "What Yannik built", "p": "He led the project and wrote most of it: about 590 of the 718 commits. The GPU is a blitter that copies sprite regions with integer and fractional scaling, mirroring, colour tables with up to 2048 entries and double buffering. The audio unit streams samples from memory on 8 channels that can be paired into stereo, with per-channel volume and loops. He also wrote the bootloader that loads a game's ELF file from the SD card, and the SDRAM integration." },
+          { "h": "Made for other developers", "p": "A console without games is a demo. So the team built a software stack on top: Hall, a hardware abstraction layer, Halib, a small game framework with sprites, animation, text and audio, and a project template. Hall also has a desktop target that imitates the hardware with raylib, so games run on a PC before they ever touch the FPGA." },
+          { "h": "The game jam", "p": "To prove it works, they hosted a game jam with that template. Four games came out of it for the console: Hans Tennis, Hans Tower Defence, Hans The Gatherer and Cow Shooter." },
+          { "h": "What's next", "p": "The wiki describes a work-in-progress build of wueHans for IHP's SG13 chip process. The console could become a real chip." }
+        ],
+        "de": [
+          { "h": "Die Idee", "p": "Drei Studenten aus Würzburg wollten eine eigene Konsole, keinen Emulator für eine fremde. wueHans läuft auf einem ULX3S-Board mit Lattice-ECP5-FPGA, gibt 400×240 Pixel aus (über HDMI verdoppelt auf 800×480), nimmt zwei SNES-Controller und startet Spiele von der SD-Karte." },
+          { "h": "Was Yannik gebaut hat", "p": "Er hat das Projekt geleitet und den Großteil geschrieben: rund 590 der 718 Commits. Die GPU ist ein Blitter, der Sprite-Ausschnitte kopiert, ganzzahlig und gebrochen skaliert, spiegelt, Farbtabellen mit bis zu 2048 Einträgen nutzt und mit zwei Framebuffern arbeitet. Die Audioeinheit holt Samples selbst aus dem Speicher, auf 8 Kanälen, paarweise als Stereo nutzbar, mit Lautstärke pro Kanal und Loops. Dazu kommen der Bootloader, der die ELF-Datei eines Spiels von der SD-Karte lädt, und die SDRAM-Anbindung." },
+          { "h": "Gebaut für andere Entwickler", "p": "Eine Konsole ohne Spiele ist eine Demo. Deshalb gibt es darüber einen Software-Stack: Hall als Hardware-Abstraktion, Halib als kleines Spiele-Framework mit Sprites, Animation, Text und Audio, und ein Projekt-Template. Hall hat auch ein Desktop-Ziel, das die Hardware mit raylib nachbildet. Spiele laufen so erst am PC und dann auf dem FPGA." },
+          { "h": "Der Gamejam", "p": "Als Beweis gab es einen Gamejam mit diesem Template. Vier Spiele sind dabei für die Konsole entstanden: Hans Tennis, Hans Tower Defence, Hans The Gatherer und Cow Shooter." },
+          { "h": "Wie es weitergeht", "p": "Das Wiki beschreibt einen Build von wueHans für den Chipprozess SG13 von IHP, noch in Arbeit. Aus der Konsole könnte ein echter Chip werden." }
+        ]
+      },
+      "specs": [
+        ["CPU", "VexRiscv · RV32IMF · 50 MHz · 4 kB I/D cache"],
+        ["Video", "400×240 · R5G5B5A1 · sprites, scaling, mirroring, colour tables · double buffered · HDMI 800×480"],
+        ["Audio", "8 channels · 32 kHz · 16 bit · stereo pairs · I2S"],
+        ["Memory", "32 kB BRAM · 32 MB SDRAM · SD card up to 2 GB"],
+        ["Input", "2 × SNES controller"],
+        ["Board", "ULX3S · Lattice ECP5 85F · OSS CAD Suite"]
+      ],
+      "credits": { "en": "Yannik Stamm (lead, GPU, audio, bootloader, SDK), Timo Grundheber (CPU integration), Jonathan Hager (build system)", "de": "Yannik Stamm (Leitung, GPU, Audio, Bootloader, SDK), Timo Grundheber (CPU-Einbindung), Jonathan Hager (Buildsystem)" },
+      "links": [
+        ["Repository", "https://github.com/Byter64/wueHans"],
+        ["Wiki", "https://github.com/Byter64/wueHans/wiki"],
+        ["Talk (German)", "https://www.youtube.com/watch?v=huyaFkeakHw"],
+        ["Cow Shooter gameplay", "https://www.youtube.com/watch?v=B-wMZS0atJ4"],
+        ["Software template", "https://github.com/Byter64/Hans2SoftwareTemplate"]
+      ],
+      "media": ["WueHans/Promo/Promomaterial/Bilder/_DSC5600.JPG", "WueHans/Promo/Promomaterial/Bilder/_DSC5607_Cutout.png", "WueHans/Promo/Promomaterial/Htd_gameplay.png", "WueHans/Promo/Promomaterial/Hans_Tennis_gameplay.png", "Architekturdiagramm github user-attachments 5cf2bf53"],
+      "offen": ["Wer hat die vier Jam-Spiele gemacht?", "Fotos fuer die Website freigegeben?", "Namen von Timo und Jonathan auf der Website nennen?", "Status IHP-Chip: nennen oder weglassen?", "RISC-V-Summit-Praesentation: echter Vortrag?"]
+    },
+    {
+      "id": "crocodile-invasion",
+      "title": "Crocodile Invasion",
+      "year": "2023–2024",
+      "time": { "en": "Sep 2023 – Jul 2024", "de": "Sep 2023 – Jul 2024" },
+      "team": 1,
+      "kind": { "en": "C++ / OpenGL · Custom engine · University", "de": "C++ / OpenGL · Eigene Engine · Uni" },
+      "tech": ["C++17", "OpenGL", "GLFW", "GLM", "TinyGLTF", "CMake"],
+      "roles": { "en": ["Solo", "Engine", "Game design", "Enemy design"], "de": ["Solo", "Engine", "Game Design", "Gegnerdesign"] },
+      "summary": {
+        "en": "A two-player dungeon shooter on a custom C++ engine. Two crocodiles raid a five-level dungeon, and most enemies are built to be beaten together.",
+        "de": "Ein Dungeon-Shooter für zwei Spieler auf eigener C++-Engine. Zwei Krokodile plündern einen Dungeon mit fünf Ebenen, und die meisten Gegner sind auf Teamwork ausgelegt."
+      },
+      "review": {
+        "en": [
+          { "h": "Enemies that force a conversation.", "p": "The ghost pair only takes damage when both halves are hit within two seconds of each other. Assi shrugs off shots from the front and is only vulnerable from the side or back for a few seconds. Cuball tips across the grid firing in every direction, then turns into a rolling ball when you break it. And Duke, the boss, teleports around and summons the rest of the bestiary depending on how hurt he is. Alone it is possible with good timing. Together it is a lot easier, if you talk." },
+          { "h": "Greed has a clock.", "p": "Every kill drops a jewel, but an enemy's value shrinks the longer it stays alive. Friendly fire stuns your partner instead of hurting them, which keeps two players shooting into the same room honest. Each player has their own score, and the HUD shows the combined total." },
+          { "h": "Built from nothing.", "p": "There is no Unity underneath. Yannik wrote the engine himself: an entity component system with densely packed component arrays and swap-remove, input with gamepad support, scenes, glTF models and animation, text, UI, collision, audio and A* pathfinding on the level grid." },
+          { "h": "Mod it with Paint.", "p": "A level is a PNG and a text file. Black pixels are walls, blue ones are breakable, and the text file is a small spawn script: where players start, which enemies appear, when to wait. Every balancing value lives in one Defines file. Swap the models, the dungeons or the music, and it is a different game." }
+        ],
+        "de": [
+          { "h": "Gegner, die zum Reden zwingen.", "p": "Das Geisterpaar nimmt nur Schaden, wenn beide Hälften innerhalb von zwei Sekunden getroffen werden. Assi steckt Schüsse von vorn weg und ist nur von der Seite oder von hinten kurz verwundbar. Cuball kippt über das Raster und schießt in alle Richtungen, zerstört wird er zur rollenden Kugel. Und Duke, der Boss, teleportiert sich und ruft je nach Lebensenergie das restliche Bestiarium. Allein geht es mit gutem Timing. Zu zweit geht es viel leichter, wenn man redet." },
+          { "h": "Gier mit Uhr.", "p": "Jeder besiegte Gegner lässt ein Juwel fallen, aber sein Wert sinkt, je länger er lebt. Friendly Fire betäubt den Partner nur, statt ihm zu schaden. Jeder Spieler hat seinen eigenen Punktestand, das HUD zeigt zusätzlich die Summe." },
+          { "h": "Aus dem Nichts gebaut.", "p": "Darunter liegt kein Unity. Die Engine hat Yannik selbst geschrieben: ein Entity Component System mit dicht gepackten Komponenten-Arrays, Eingabe mit Gamepad-Unterstützung, Szenen, glTF-Modelle und Animation, Text, UI, Kollision, Audio und A*-Wegfindung auf dem Level-Raster." },
+          { "h": "Modden mit Paint.", "p": "Ein Level ist ein PNG plus eine Textdatei. Schwarze Pixel sind Wände, blaue sind zerstörbar, und die Textdatei ist ein kleines Spawn-Skript: wo die Spieler starten, welche Gegner kommen, wann gewartet wird. Alle Balancing-Werte stehen in einer Defines-Datei. Modelle, Dungeons oder Musik austauschen, und es ist ein anderes Spiel." }
+        ]
+      },
+      "credits": { "en": "Yannik Stamm (solo)", "de": "Yannik Stamm (allein)" },
+      "links": [["Play on itch.io", "https://byter64.itch.io/crocodile-invasion"], ["Source", "https://github.com/Byter64/GameLab3"], ["Gameplay", "https://youtu.be/X1_4EwguKQA"], ["OST", "https://youtu.be/vR241HJ-DG0"]],
+      "media": ["Screenshots von itch.io oder aus dem Gameplay-Video holen", "Level-PNGs Dungeon_0..4 als Technik-Illustration"],
+      "offen": ["Versus-Modus: im Repo-Code nicht gefunden, PDF nennt ihn. Nur in der itch-Version?", "Name im Repo 'My Cool Game Lab III Game' – finale Version nur auf itch?"]
+    },
+    {
+      "id": "tony-blob",
+      "title": "Tony Blob's Pro Bouncer",
+      "year": "2023",
+      "time": { "en": "2 weeks", "de": "2 Wochen" },
+      "team": 2,
+      "kind": { "en": "Unity · IGU Summer Jam 2023 · Theme “Change”", "de": "Unity · IGU Summer Jam 2023 · Thema „Change“" },
+      "tech": ["Unity", "C#", "Reaper"],
+      "roles": { "en": ["Player movement", "Bounce mode", "Design", "Music"], "de": ["Spielerbewegung", "Bounce-Modus", "Design", "Musik"] },
+      "summary": {
+        "en": "Bounce through a toy-box sandbox and finish more tasks than you have time for. The tasks reshuffle every minute.",
+        "de": "Durch einen Sandkasten im Spielzeugformat hüpfen und mehr Aufgaben erledigen, als Zeit ist. Jede Minute wechseln die Aufgaben."
+      },
+      "review_source": "content/tonyblob-review.md",
+      "credits": { "en": "Programming & design: Yannik Stamm & Miklas Neely · Music: Yannik Stamm · Art: Miklas Neely", "de": "Programmierung & Design: Yannik Stamm & Miklas Neely · Musik: Yannik Stamm · Art: Miklas Neely" },
+      "links": [["Play on itch.io", "https://miggli.itch.io/tony-blobs-pro-bouncer"], ["Gameplay", "https://www.youtube.com/watch?v=PJgUzdxnO3s"], ["OST", "https://www.youtube.com/watch?v=2d14ZWxVkBs"]],
+      "media": ["media/tonyblob/"],
+      "offen": []
+    },
+    {
+      "id": "mitzi",
+      "title": "Mitzi the Batective",
+      "year": "2025/26",
+      "time": { "en": "3 weeks", "de": "3 Wochen" },
+      "team": 3,
+      "kind": { "en": "Unity · Semester project · KADK", "de": "Unity · Semesterprojekt · KADK" },
+      "tech": ["Unity", "C#", "WebGL"],
+      "roles": { "en": ["Character controller", "Inventory", "Music", "Dialogue supervision"], "de": ["Character Controller", "Inventar", "Musik", "Betreuung Dialogsystem"] },
+      "summary": {
+        "en": "A bat new to the barn turns detective to find out who stole the eldest's scarf. Walk, climb, glide and borrow other animals' bodies.",
+        "de": "Eine Fledermaus, neu in der Scheune, ermittelt, wer den Schal des Ältesten gestohlen hat. Laufen, klettern, gleiten und andere Tiere übernehmen."
+      },
+      "review": {
+        "en": [
+          { "h": "A controller that does four jobs.", "p": "Mitzi walks, climbs, glides and can possess other animals to use their abilities. That is one character controller with four states that have to hand over to each other cleanly, and it is where Yannik spent most of the project: making a small bat feel good to steer and react to the barn around her." },
+          { "h": "Animal-Crossing chatter.", "p": "Conversations are voiced with short sound samples played in random order while the text runs. A simple system, and it does a lot for the mood." },
+          { "h": "Teaching on the side.", "p": "A teammate wanted to relearn computer science basics, so he wrote the dialogue parser himself and Yannik supervised: code reviews and talks about how to fit the system into the game." }
+        ],
+        "de": [
+          { "h": "Ein Controller, vier Aufgaben.", "p": "Mitzi läuft, klettert, gleitet und kann andere Tiere übernehmen, um deren Fähigkeiten zu nutzen. Das ist ein Character Controller mit vier Zuständen, die sauber ineinander übergehen müssen. Hier steckt der Großteil von Yanniks Zeit: Eine kleine Fledermaus soll sich gut steuern lassen und auf die Scheune reagieren." },
+          { "h": "Gebrabbel wie bei Animal Crossing.", "p": "Gespräche werden mit kurzen Sound-Samples vertont, die in zufälliger Reihenfolge laufen, während der Text erscheint. Ein einfaches System, das viel für die Stimmung tut." },
+          { "h": "Nebenbei unterrichten.", "p": "Ein Teammitglied wollte Informatik-Grundlagen auffrischen und schrieb den Dialog-Parser selbst. Yannik hat ihn betreut, mit Code-Reviews und Gesprächen darüber, wie das System ins Spiel passt." }
+        ]
+      },
+      "credits": { "en": "Yannik Stamm (player controller, inventory, music) · Ditta Gémes (3D/2D art, animation, dialogue) · Lluc Gauxachs (dialogue system, shaders, narrative and level design)", "de": "Yannik Stamm (Player Controller, Inventar, Musik) · Ditta Gémes (3D/2D-Art, Animation, Dialoge) · Lluc Gauxachs (Dialogsystem, Shader, Narrative und Level Design)" },
+      "links": [["Play in browser", "https://byter64.itch.io/mitzi-the-bat"], ["Gameplay", "https://www.youtube.com/watch?v=-RWA4pu_Jvg"]],
+      "media": ["https://img.itch.zone/aW1nLzI2MzkyMzY4LnBuZw==/original/mUaB%2Fo.png", "https://img.itch.zone/aW1nLzI2MzkyNTQ4LnBuZw==/original/SSgDph.png"],
+      "offen": ["Titel: PDF 'Batective Mitzi', itch 'Mitzi the Batective' – welcher gilt?", "Talking Sounds: PDF sagt von Yannik, itch-Credits nennen es nicht – bestaetigen"]
+    },
+    {
+      "id": "hungry-ant",
+      "title": "Hungry Hungry Ant",
+      "year": "2024",
+      "time": { "en": "48 hours", "de": "48 Stunden" },
+      "team": 2,
+      "kind": { "en": "Unity · Franken Game Jam 2024 · Theme “End Where You Started”", "de": "Unity · Franken Game Jam 2024 · Thema „End Where You Started“" },
+      "tech": ["Unity", "C#", "WebGL"],
+      "roles": { "en": ["Puzzle design", "Level design", "Paper prototype", "Programming"], "de": ["Rätseldesign", "Level Design", "Papierprototyp", "Programmierung"] },
+      "summary": {
+        "en": "You never control the ant. Place arrows and stones, press start, and hope she collects every leaf and makes it back to the colony.",
+        "de": "Die Ameise steuert man nie selbst. Pfeile und Steine setzen, Start drücken und hoffen, dass sie jedes Blatt einsammelt und zurück zum Bau findet."
+      },
+      "review": {
+        "en": [
+          { "h": "The theme is the win condition.", "p": "The jam theme was “End Where You Started”, and here it is the rule: the ant has to get back to the colony. She walks on her own, turns left at walls and follows the arrows you place. Everything is deterministic, so every failed run tells you exactly what to change." },
+          { "h": "Level design on paper.", "p": "Finding good puzzles and the right number of pieces was the hard part. To go faster, Yannik built a paper prototype: play a level idea on paper, take a photo, build it into the game later." }
+        ],
+        "de": [
+          { "h": "Das Thema ist die Siegbedingung.", "p": "Das Jam-Thema war „End Where You Started“, und hier ist es die Regel: Die Ameise muss zurück zum Bau. Sie läuft von selbst, biegt an Wänden links ab und folgt den gesetzten Pfeilen. Alles ist deterministisch, jeder gescheiterte Versuch zeigt genau, was zu ändern ist." },
+          { "h": "Level Design auf Papier.", "p": "Das Schwierige waren gute Rätsel und die richtige Zahl an Teilen. Um schneller zu werden, hat Yannik einen Papierprototyp gebaut: Level-Idee auf Papier durchspielen, Foto machen, später ins Spiel übernehmen." }
+        ]
+      },
+      "credits": { "en": "Yannik Stamm & Miklas Neely", "de": "Yannik Stamm & Miklas Neely" },
+      "links": [["Play in browser", "https://miggli.itch.io/hungry-hungry-ant"], ["Gameplay", "https://youtu.be/VfeMmp9UzM8"], ["Jam entry", "https://itch.io/jam/franken-game-jam-2024/rate/3115697"]],
+      "media": ["https://img.itch.zone/aW1nLzE4NjIxMzI5LnBuZw==/original/wmh85F.png"],
+      "offen": ["Aufgabenteilung mit Miklas"]
+    },
+    {
+      "id": "phoebus",
+      "title": "The Phoebus Cartell",
+      "year": "2025",
+      "time": { "en": "2 days", "de": "2 Tage" },
+      "team": 3,
+      "kind": { "en": "Unity · Prototype · KADK", "de": "Unity · Prototyp · KADK" },
+      "tech": ["Unity", "C#", "WebGL"],
+      "roles": { "en": ["Core idea", "Gameplay loop", "Controls", "Visuals"], "de": ["Grundidee", "Gameplay-Loop", "Steuerung", "Grafiken"] },
+      "summary": {
+        "en": "You work for the light-bulb cartel. Shoot out as many bulbs as you can so people buy new ones, but never in a room where someone is watching.",
+        "de": "Man arbeitet für das Glühbirnenkartell. Möglichst viele Birnen kaputtschießen, damit neue gekauft werden, aber nie in einem Raum, in dem jemand ist."
+      },
+      "review": {
+        "en": [
+          { "h": "History as a game mechanic.", "p": "The idea comes from the real Phoebus cartel, which is said to have shortened the life of light bulbs to sell more of them. Here you are the obsolescence: pick a window, shoot the bulb, cash in when the residents restock. One shot into an occupied room and the round is over." },
+          { "h": "Two days, one loop.", "p": "Yannik came up with the core idea and built the main loop and the controls, plus some of the visuals like the window and the car." }
+        ],
+        "de": [
+          { "h": "Geschichte als Spielmechanik.", "p": "Die Idee stammt vom realen Phoebus-Kartell, das die Lebensdauer von Glühbirnen angeblich verkürzt hat, um mehr zu verkaufen. Hier ist man selbst die geplante Obsoleszenz: Fenster wählen, Birne abschießen, kassieren, wenn die Bewohner nachkaufen. Ein Schuss in einen besetzten Raum, und die Runde ist vorbei." },
+          { "h": "Zwei Tage, ein Loop.", "p": "Von Yannik stammen die Grundidee, der Haupt-Loop und die Steuerung, dazu ein Teil der Grafiken wie Fenster und Auto." }
+        ]
+      },
+      "credits": { "en": "Dimitrios Stylianos Gounaridis, Martin Jacobsen, Yannik Stamm", "de": "Dimitrios Stylianos Gounaridis, Martin Jacobsen, Yannik Stamm" },
+      "links": [["Play in browser", "https://byter64.itch.io/the-phoebus-cartell"]],
+      "media": [],
+      "offen": ["Keine Bilder auf itch – Screenshot im Browser machen", "Jahr: PDF sagt 2026, itch sagt 23./24.09.2025"]
+    },
+    {
+      "id": "traffic",
+      "title": "Traffic Manager",
+      "year": "2025",
+      "time": { "en": "2 days", "de": "2 Tage" },
+      "team": 2,
+      "kind": { "en": "Unity · Prototype · KADK", "de": "Unity · Prototyp · KADK" },
+      "tech": ["Unity", "C#", "WebGL"],
+      "roles": { "en": ["Co-design", "Programming"], "de": ["Co-Design", "Programmierung"] },
+      "summary": {
+        "en": "Small traffic puzzles: build roads and get everyone from home to work as fast as possible.",
+        "de": "Kleine Verkehrsrätsel: Straßen bauen und alle so schnell wie möglich von zu Hause zur Arbeit bringen."
+      },
+      "review": {
+        "en": [{ "h": "Two days, all of the code.", "p": "Yannik co-designed the gameplay loop and did all of the Unity work and programming." }],
+        "de": [{ "h": "Zwei Tage, der ganze Code.", "p": "Yannik hat den Gameplay-Loop mitgestaltet und die gesamte Unity-Arbeit und Programmierung übernommen." }]
+      },
+      "credits": { "en": "Yilin An, Yannik Stamm", "de": "Yilin An, Yannik Stamm" },
+      "links": [["Play in browser", "https://byter64.itch.io/traffic-manager"]],
+      "media": ["https://img.itch.zone/aW1nLzIzMzUzNTkwLnBuZw==/original/zzNsZU.png"],
+      "offen": ["Name: PDF 'Cityplan Masters', itch 'Traffic Manager' – oder ist 'Settlementplan Master' gemeint?", "Jahr: PDF 2026, itch 25./26.09.2025"]
+    }
+  ],
+  "more": [
+    {
+      "id": "code-explorinator",
+      "title": "Code-Explorinator",
+      "kind": { "en": "Unity editor tool · University", "de": "Unity-Editor-Tool · Uni" },
+      "summary": { "en": "A Unity plugin that analyses C# code with Roslyn and shows it as an interactive UML class diagram.", "de": "Ein Unity-Plugin, das C#-Code mit Roslyn analysiert und als interaktives UML-Klassendiagramm zeigt." },
+      "links": [["Repository", "https://github.com/Byter64/Code-Explorinator"]],
+      "offen": ["Yanniks Anteil (Team mit Veronika Strümper)", "README enthaelt Matrikelnummern – nicht verlinken, bis bereinigt"]
+    },
+    {
+      "id": "lighthouse",
+      "title": "Lighthouse Demos",
+      "kind": { "en": "Playable design sketches", "de": "Spielbare Design-Skizzen" },
+      "summary": { "en": "Tiny game design prototypes, one HTML file each: Paternoster Motion, Independent Timers, Orbit Dodge.", "de": "Kleine Game-Design-Prototypen, je eine HTML-Datei: Paternoster Motion, Independent Timers, Orbit Dodge." },
+      "links": [["Play", "https://byter64.github.io/Lighthouse-Demos/"]],
+      "offen": ["Soll das rein?"]
+    },
+    {
+      "id": "music",
+      "title": "Music",
+      "kind": { "en": "Reaper · OSTs & arrangements", "de": "Reaper · OSTs & Arrangements" },
+      "summary": { "en": "Soundtracks for his own games and orchestral or piano arrangements of game music he loves.", "de": "Soundtracks für die eigenen Spiele und Orchester- oder Klavier-Arrangements von Spielemusik, die er mag." },
+      "links": [
+        ["Crocodile Invasion OST", "https://youtu.be/vR241HJ-DG0"],
+        ["Tony Blob's Pro Bouncer OST", "https://www.youtube.com/watch?v=2d14ZWxVkBs"],
+        ["Bowser's Inside Story – In The Final (orchestral)", "https://www.youtube.com/watch?v=M6DZFPn9jDU"],
+        ["Skylanders – Rumbletown (piano)", "https://www.youtube.com/watch?v=T-kaeOyEeH8"],
+        ["Kirby's Dreamland medley (strings + piano)", "https://www.youtube.com/watch?v=0TqLxuXdzoU"],
+        ["SoundCloud", "https://soundcloud.com/user-569467534"]
+      ]
+    }
+  ]
+}
