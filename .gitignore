@@ -6,3 +6,8 @@ Yannik.jpeg
 # Render-Zwischenstände
 showcase_out/
 *.ARW
+
+# Build-Ausgabe und Rohbilder
+site/
+media/raw/
+Freundliches*.png

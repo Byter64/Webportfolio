@@ -538,7 +538,7 @@
         "en": [
           {
             "h": "History as a game mechanic.",
-            "p": "The idea comes from the real Phoebus cartel, which is said to have shortened the life of light bulbs to sell more of them. Here you are the obsolescence: pick a window, shoot the bulb, cash in when the residents restock. One shot into an occupied room and the round is over."
+            "p": "The idea comes from the real Phoebus cartel, which is said to have shortened the life of light bulbs to sell more of them. Here you are the obsolescence: pick a window, shoot the bulb, cash in when the residents restock. One shot into an occupied room and the round is over. Posters on the walls advertise “Lightbulbs that never fade!”, which is exactly what the cartel cannot allow."
           },
           {
             "h": "Two days, one loop.",
@@ -548,7 +548,7 @@
         "de": [
           {
             "h": "Geschichte als Spielmechanik.",
-            "p": "Die Idee stammt vom realen Phoebus-Kartell, das die Lebensdauer von Glühbirnen angeblich verkürzt hat, um mehr zu verkaufen. Hier ist man selbst die geplante Obsoleszenz: Fenster wählen, Birne abschießen, kassieren, wenn die Bewohner nachkaufen. Ein Schuss in einen besetzten Raum, und die Runde ist vorbei."
+            "p": "Die Idee stammt vom realen Phoebus-Kartell, das die Lebensdauer von Glühbirnen angeblich verkürzt hat, um mehr zu verkaufen. Hier ist man selbst die geplante Obsoleszenz: Fenster wählen, Birne abschießen, kassieren, wenn die Bewohner nachkaufen. Ein Schuss in einen besetzten Raum, und die Runde ist vorbei. An den Wänden hängen Plakate für „Lightbulbs that never fade!“, genau das, was das Kartell nicht zulassen darf."
           },
           {
             "h": "Zwei Tage, ein Loop.",
@@ -566,10 +566,10 @@
           "https://byter64.itch.io/the-phoebus-cartell"
         ]
       ],
-      "media": [],
-      "offen": [
-        "Keine Bilder auf itch – Screenshot im Browser machen"
-      ]
+      "media": [
+        "media/raw/phoebus_gameplay.png"
+      ],
+      "offen": []
     },
     {
       "id": "cityplan",
@@ -635,49 +635,6 @@
     }
   ],
   "more": [
-    {
-      "id": "code-explorinator",
-      "title": "Code-Explorinator",
-      "kind": {
-        "en": "Unity editor tool · University",
-        "de": "Unity-Editor-Tool · Uni"
-      },
-      "summary": {
-        "en": "A Unity plugin that analyses C# code with Roslyn and shows it as an interactive UML class diagram.",
-        "de": "Ein Unity-Plugin, das C#-Code mit Roslyn analysiert und als interaktives UML-Klassendiagramm zeigt."
-      },
-      "links": [
-        [
-          "Repository",
-          "https://github.com/Byter64/Code-Explorinator"
-        ]
-      ],
-      "offen": [
-        "Yanniks Anteil (Team mit Veronika Strümper)",
-        "README enthaelt Matrikelnummern – nicht verlinken, bis bereinigt"
-      ]
-    },
-    {
-      "id": "lighthouse",
-      "title": "Lighthouse Demos",
-      "kind": {
-        "en": "Playable design sketches",
-        "de": "Spielbare Design-Skizzen"
-      },
-      "summary": {
-        "en": "Tiny game design prototypes, one HTML file each: Paternoster Motion, Independent Timers, Orbit Dodge.",
-        "de": "Kleine Game-Design-Prototypen, je eine HTML-Datei: Paternoster Motion, Independent Timers, Orbit Dodge."
-      },
-      "links": [
-        [
-          "Play",
-          "https://byter64.github.io/Lighthouse-Demos/"
-        ]
-      ],
-      "offen": [
-        "Soll das rein?"
-      ]
-    },
     {
       "id": "music",
       "title": "Music",

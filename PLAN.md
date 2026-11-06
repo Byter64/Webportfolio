@@ -6,33 +6,47 @@ einstellen könnten. Kein Mersi-Studio-Kundenprojekt. Sprache EN + DE, Gamificat
 Konzept „Cartridge Shelf“: Die Seite ist wie ein Konsolen-Menü aufgebaut (Anlehnung an seine FPGA-Konsole wueHans).
 Projekte sind Cartridges, Skills sind Charakter-Werte mit Belegen, Erkunden gibt XP, dazu kleine Achievements.
 
-Design-Vorschau: https://claude.ai/artifact/7HtRjnSENYYk2DiszcptgB (Quelle: `design/styleguide.html`)
+## Lokal bauen und ansehen
 
-## Stand
+```bash
+node site-src/build.mjs                       # baut ./site (EN unter /, DE unter /de/)
+cd site && python -m http.server 8137         # dann http://127.0.0.1:8137
+```
+
+Bilder neu erzeugen (nur nötig, wenn sich Rohmaterial ändert; braucht Pillow und die gitignorierten Rohordner):
+`python site-src/prepare_media.py`
+
+Für Netlify später: Build-Befehl `node site-src/build.mjs`, Publish-Ordner `site`.
+
+## Stand (2026-11-07)
 
 | # | Schritt | Stand |
 |---|---|---|
-| 1 | Design-Vorschau: Farben, 2 Schriftpaare, Cartridge-Regal, Skill-Werte, Achievements, EN/DE | erledigt, **Entscheidung offen** |
-| 2 | Tony Blob: Showcase-Aufnahmen (Mod) + Review EN/DE | erledigt, Review muss Yannik gegenlesen |
-| 3 | Inhalte als Daten (`content/projects.json` EN/DE mit Reviews, Recherche in `content/research/`) | Projekte erledigt, `skills.json` offen |
-| 4 | Bilder/Videos web-tauglich (wueHans-Fotos, Poster, Screenshots der übrigen Spiele) | Tony Blob erledigt, Rest offen |
-| 5 | Website bauen und veröffentlichen | offen, Technik und Hosting noch festlegen |
+| 1 | Design: Schriftpaar A, Palette Console Night | erledigt |
+| 2 | Tony Blob: Showcase-Aufnahmen (Mod) + Review EN/DE | erledigt |
+| 3 | Inhalte: `content/projects.json`, `content/skills.json` (EN/DE) | erledigt |
+| 4 | Medien: alle 7 Projekte mit Bildern, Tony Blob mit Showreel | erledigt |
+| 5 | Website lokal gebaut: Startseite, 7 Projektseiten, Impressum/Datenschutz, je EN + DE | erledigt |
+| 6 | Veröffentlichen (Netlify, Domain) | später |
+
+## Vor dem Veröffentlichen
+
+- Impressum: Anschrift fehlt (Platzhalter in `site-src/build.mjs`, Funktion `legalPage`). Ob und welche Angaben nötig
+  sind, bitte selbst klären – keine Rechtsberatung.
+- Datenschutz-Text beschreibt nur, was die Seite technisch tut. Hosting-Angaben ergänzen, sobald das Hosting feststeht.
+- Skill-Level sind Vorschläge (`content/skills.json`). Yannik kann sie direkt dort anpassen.
+- Echtes Porträt nachreichen (Vorgabe in `content/portrait-prompt.md`), dann `portrait.webp` ersetzen und den
+  Hinweis „KI-generierter Platzhalter“ in `build.mjs` entfernen.
+- Domain festlegen.
 
 ## Entscheidungen
 
-- Schrift: **Paar A „Konsole“** (Chakra Petch / IBM Plex Sans / Press Start 2P, Code in JetBrains Mono) – entschieden 2026-11-06
-- Farben: **Palette „Console Night“** – entschieden 2026-11-06
-- Technik/Hosting: erstmal nur lokal bauen, später evtl. Netlify
-- Domain: offen
-- Porträt: KI-Entwurf als Platzhalter (Prompt in `content/portrait-prompt.md`), später echtes Foto
-
-## Von Yannik zu klären
-
-- Skill-Level (aktuell Vorschläge aus den Jahresangaben der PDF)
-- Porträtfoto, CV als PDF, Kontaktmail öffentlich ja/nein
-- wueHans: Freigabe der Fotos
-- Weitere Projekte aufnehmen? Code-Explorinator (Unity-Tool, UML via Roslyn), Lighthouse-Demos, Cloudland
-- Zustimmung zum KI-Porträt als Platzhalter
+- Schrift: **Paar A „Konsole“** (Chakra Petch / IBM Plex Sans / Press Start 2P, Code in JetBrains Mono), lokal gehostet
+- Farben: **Palette „Console Night“**, dunkel als Standard, heller Modus über die Systemeinstellung
+- Technik: eigener Generator in Node ohne Abhängigkeiten, statische Seiten; Hosting erstmal lokal, später evtl. Netlify
+- Porträt: KI-Bild als Platzhalter, von Yannik freigegeben, auf der Seite als KI-Platzhalter gekennzeichnet
+- Nicht auf der Seite: Code-Explorinator, Lighthouse-Demos, Cloudland
+- wueHans-Fotos: freigegeben
 
 ## Geklärt (2026-11-07)
 
@@ -43,12 +57,12 @@ Design-Vorschau: https://claude.ai/artifact/7HtRjnSENYYk2DiszcptgB (Quelle: `des
 - Teamkollegen werden namentlich genannt
 - Die neue Seite ersetzt sein bestehendes WebPortfolio (byter64.github.io/WebPortfolio)
 - wueHans-Auflösung: 400×240 (Wiki falsch)
-- Screenshots/GIFs zu Batective Mitzi, Crocodile Invasion, Hungry Hungry Ant, Phoebus Cartell, Cityplan Masters
 
 ## Ordner
 
-- `content/` Texte (Tony-Blob-Review)
-- `media/tonyblob/` Showreel, Loops, Standbilder (Showcase-Aufnahmen, auf der Seite so kennzeichnen)
-- `werkzeug/tonyblob-showcase/` Mod zum Rendern der Aufnahmen
+- `site-src/` Generator (`build.mjs`), `style.css`, `app.js`, optimierte Bilder und Schriften (`public/`)
+- `content/` Projekt- und Skill-Daten, Tony-Blob-Review, Recherche, Porträt-Prompt
+- `media/tonyblob/` Showreel, Loops, Standbilder (Showcase-Aufnahmen)
+- `werkzeug/tonyblob-showcase/` Mod zum Rendern der Tony-Blob-Aufnahmen
 - `design/` Design-Vorschau
-- nicht im Repo: `TonyBlob_Build/`, `WueHans/` (Rohmaterial)
+- nicht im Repo: `site/` (Build), `media/raw/`, `TonyBlob_Build/`, `WueHans/`, Porträt-Rohdateien
