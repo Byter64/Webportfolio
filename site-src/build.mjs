@@ -17,6 +17,7 @@ const L = (v, lang) => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[la
 
 // ---------- Tony Blob review from markdown ----------
 function parseReview(md, lang) {
+  md = md.replace(/\r\n?/g, '\n');
   const part = md.split(lang === 'en' ? '## EN' : '## DE')[1].split('\n---')[0];
   return part.split(/\n\s*\n/).map(s => s.replace(/\n/g, ' ').trim())
     .filter(s => s.startsWith('**') && !s.startsWith('**Credits'))
@@ -48,15 +49,18 @@ const MEDIA = {
   'phoebus': { tile: 'phoebus-gameplay', hero: 'phoebus-gameplay', pixel: true, gallery: [] },
   'cityplan': { tile: 'cityplan-cover', hero: 'cityplan-cover', gallery: [] }
 };
-const SHELF = [['wuehans', 'big'], ['tony-blob', 'wide'], ['crocodile-invasion', ''], ['mitzi', ''], ['hungry-ant', ''], ['phoebus', ''], ['cityplan', ''], ['music', '']];
+const SHELF = ['wuehans', 'tony-blob', 'crocodile-invasion', 'mitzi', 'hungry-ant', 'phoebus', 'cityplan', 'music'];
+// cartridge shell colour per project
+const SHELL = { 'wuehans': '#2B2F3A', 'tony-blob': '#3F8A3A', 'crocodile-invasion': '#6B7F2A', 'mitzi': '#6E4A9C',
+  'hungry-ant': '#B5452F', 'phoebus': '#C9A227', 'cityplan': '#2F6FB0', 'music': '#1C1C24' };
 
 // ---------- strings ----------
 const T = {
   en: { lang: 'en', other: 'de', otherLabel: 'DE', role: 'Technical Game Designer', explored: 'Explored',
     nav: [['#shelf', 'Projects'], ['#stats', 'Stats'], ['#music', 'Music'], ['#contact', 'Contact']],
-    boot: 'Save file loaded · Copenhagen, DK',
-    heroCopy: 'B.Sc. in Games Engineering, now doing an M.Sc. in Visual Game and Media Design in Copenhagen. I build systems that feel good to play, from Unity character controllers to a game console on an FPGA.',
-    ctaProjects: 'View projects', ctaPdf: 'Portfolio PDF', consoleCap: 'wueHans, the FPGA console Yannik led and largely built.',
+    kicker: 'Technical Game Designer · Systems · Gameplay · Game Feel',
+    tagline: 'B.Sc. Games Engineering, M.Sc. in Copenhagen. I build systems that feel good to play.',
+    ctaStartCap: 'Open cartridges to earn XP', ctaStart: 'Press start', ctaPdfCap: 'In a rush? Everything on one PDF', ctaPdf: 'Portfolio PDF',
     shelfLabel: 'Quick glance', shelfTitle: 'Cartridge shelf', shelfCopy: 'Every project at a glance. Hover for roles, open a cartridge for the full story.',
     team: 'Team', solo: 'Solo', featured: 'Featured', music: 'Music', musicKind: 'Reaper · OSTs & arrangements',
     featLabel: 'Featured cartridge', featCta: 'Read the case study',
@@ -73,9 +77,9 @@ const T = {
     secret: 'Press ↑↑↓↓←→←→BA', toastSmall: 'Achievement unlocked', xp: 'XP' },
   de: { lang: 'de', other: 'en', otherLabel: 'EN', role: 'Technischer Game Designer', explored: 'Erkundet',
     nav: [['#shelf', 'Projekte'], ['#stats', 'Werte'], ['#music', 'Musik'], ['#contact', 'Kontakt']],
-    boot: 'Spielstand geladen · Kopenhagen, DK',
-    heroCopy: 'B.Sc. Games Engineering, jetzt M.Sc. Visual Game and Media Design in Kopenhagen. Ich baue Systeme, die sich gut spielen, von Character-Controllern in Unity bis zu einer Spielkonsole auf einem FPGA.',
-    ctaProjects: 'Projekte ansehen', ctaPdf: 'Portfolio-PDF', consoleCap: 'wueHans, die FPGA-Konsole, die Yannik geleitet und großteils gebaut hat.',
+    kicker: 'Technischer Game Designer · Systeme · Gameplay · Game Feel',
+    tagline: 'B.Sc. Games Engineering, M.Sc. in Kopenhagen. Ich baue Systeme, die sich gut spielen.',
+    ctaStartCap: 'Cartridges öffnen, XP sammeln', ctaStart: 'Press start', ctaPdfCap: 'Wenig Zeit? Alles als PDF', ctaPdf: 'Portfolio-PDF',
     shelfLabel: 'Schnellüberblick', shelfTitle: 'Cartridge-Regal', shelfCopy: 'Alle Projekte auf einen Blick. Darüberfahren zeigt die Rollen, eine Cartridge öffnet die ganze Geschichte.',
     team: 'Team', solo: 'Allein', featured: 'Highlight', music: 'Musik', musicKind: 'Reaper · OSTs & Arrangements',
     featLabel: 'Highlight-Cartridge', featCta: 'Zur Fallstudie',
@@ -152,17 +156,24 @@ function footer(t, rel, lang) {
 }
 
 // ---------- index ----------
-function tile(id, cls, t, rel, lang) {
+// A project as a cartridge seen from the front: grip ridges, label (art + title strip), contacts.
+function cartShell(id, href, art, title, sub, roles, extra = '') {
+  return `<div class="slot"><a class="cart" href="${href}" data-cart="${id}" style="--shell:${SHELL[id]}">
+<span class="grip" aria-hidden="true"></span>
+<div class="label"><div class="art">${art}<span class="roles">${roles}</span></div><div class="title"><h3>${title}</h3><p class="sub">${sub}</p></div></div>${extra}
+<span class="pins" aria-hidden="true"></span></a></div>`;
+}
+function tile(id, t, rel, lang) {
   if (id === 'music') {
-    return `<a class="cart lbl-music ${cls}" href="#music" data-cart="music"><div class="art music-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></div><div class="shade"></div>
-<div class="roles"><span>${lang === 'de' ? 'Komponist' : 'Composer'}</span><span>${lang === 'de' ? 'Arrangeur' : 'Arranger'}</span></div><h3>${t.music}</h3><p class="sub">${t.musicKind}</p></a>`;
+    const roles = `<span>${lang === 'de' ? 'Komponist' : 'Composer'}</span><span>${lang === 'de' ? 'Arrangeur' : 'Arranger'}</span>`;
+    return cartShell('music', '#music', '<span class="music-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></span>', t.music, t.musicKind, roles);
   }
   const p = proj(id), m = MEDIA[id];
-  const roles = L(p.roles, lang).slice(0, 4).map(r => `<span>${esc(r)}</span>`).join('');
-  return `<a class="cart ${cls}" href="${projUrl(id, rel)}" data-cart="${id}">
-<div class="art${m.pixel ? ' pixel' : ''}">${img(m.tile, rel, '')}</div><div class="shade"></div>
-${p.featured ? `<span class="badge">${t.featured}</span>` : ''}<span class="done px">✓</span>
-<div class="roles">${roles}</div><h3>${esc(p.title)}</h3><p class="sub">${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(p.year)} · ${esc(teamTxt(p, t))}</p></a>`;
+  const roles = L(p.roles, lang).slice(0, 3).map(r => `<span>${esc(r)}</span>`).join('');
+  const art = m.pixel ? img(m.tile, rel, '', 'pixel') : img(m.tile, rel, '');
+  const sub = `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(p.year)} · ${esc(teamTxt(p, t))}`;
+  const extra = `${p.featured ? `<span class="badge">${t.featured}</span>` : ''}<span class="done px" aria-hidden="true">✓</span>`;
+  return cartShell(id, projUrl(id, rel), art, esc(p.title), sub, roles, extra);
 }
 
 function statsHtml(t, rel, lang) {
@@ -187,22 +198,19 @@ function indexPage(lang) {
 <body data-page="index" data-lang="${lang}">
 ${hud(t, rel, home, altHref)}
 <main id="main">
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <p class="boot px"><span class="dot" aria-hidden="true"></span>${t.boot}</p>
-    <h1>Yannik <span>Stamm</span></h1>
-    <p class="role">${t.role}</p>
-    <p class="role"><em>Systems</em> · <em>Gameplay</em> · <em>Game Feel</em></p>
-    <p class="hero-copy">${t.heroCopy}</p>
-    <div class="chips"><span class="chip">Unity / C# · 6 ${t.years}</span><span class="chip">C++ · 3 ${t.years}</span><span class="chip">OpenGL</span><span class="chip">FPGA / RISC-V</span><span class="chip">Reaper</span></div>
-    <div class="cta"><a class="btn primary" href="#shelf"><kbd>A</kbd>${t.ctaProjects}</a><a class="btn" href="${rel}assets/Yannik-Stamm-Portfolio.pdf" target="_blank" rel="noopener"><kbd>B</kbd>${t.ctaPdf}</a></div>
+<section class="hero"><div class="wrap hero-in">
+  <p class="px kicker">${t.kicker}</p>
+  <h1>Yannik <span>Stamm</span></h1>
+  <p class="tagline">${t.tagline}</p>
+  <div class="cta-pair">
+    <div><p class="px">${t.ctaStartCap}</p><a class="btn primary" href="#shelf"><kbd>A</kbd>${t.ctaStart}</a></div>
+    <div><p class="px">${t.ctaPdfCap}</p><a class="btn" href="${rel}assets/Yannik-Stamm-Portfolio.pdf" target="_blank" rel="noopener"><kbd>B</kbd>${t.ctaPdf}</a></div>
   </div>
-  <figure class="console">${img('wuehans-console', rel, 'wueHans console').replace('loading="lazy"', 'loading="eager" fetchpriority="high" width="900" height="732"')}<figcaption>${t.consoleCap}</figcaption></figure>
 </div></section>
 
 <section id="shelf" class="sec"><div class="wrap">
   <div class="sec-head"><span class="px">${t.shelfLabel}</span><h2>${t.shelfTitle}</h2><p>${t.shelfCopy}</p></div>
-  <div class="shelf">${SHELF.map(([id, c]) => tile(id, c, t, rel, lang)).join('')}</div>
+  <div class="shelf">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
 </div></section>
 
 <section class="sec feat"><div class="wrap feat-grid">
@@ -269,7 +277,7 @@ function projectPage(p, lang) {
   const altHref = lang === 'de' ? `../../projects/${p.id}.html` : `../de/projects/${p.id}.html`;
   const homeLang = lang === 'de' ? '../index.html' : '../index.html';
   const m = MEDIA[p.id];
-  const order = SHELF.map(s => s[0]).filter(id => id !== 'music');
+  const order = SHELF.filter(id => id !== 'music');
   const i = order.indexOf(p.id);
   const prev = proj(order[(i + order.length - 1) % order.length]), next = proj(order[(i + 1) % order.length]);
   const sections = L(p.case_study || p.review, lang) || [];

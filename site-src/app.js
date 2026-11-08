@@ -72,6 +72,48 @@
   }
   $$('[data-cart="music"]').forEach(function (e) { e.addEventListener('click', function () { unlock('music'); }); });
 
+  // insert a cartridge into a console slot before opening its project page
+  var fx = null;
+  function clearFx() { if (fx) { fx.overlay.remove(); fx.clone.remove(); fx = null; } }
+  $$('.cart[href*="projects/"]').forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      if (reduced || fx || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !c.animate) return;
+      e.preventDefault();
+      var href = c.href, r = c.getBoundingClientRect();
+      var overlay = document.createElement('div');
+      overlay.className = 'slot-fx';
+      overlay.innerHTML = '<div class="port"></div>';
+      document.body.appendChild(overlay);
+      var clone = c.cloneNode(true);
+      clone.removeAttribute('href');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.style.cssText += ';position:fixed;margin:0;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height +
+        'px;z-index:61;transform-origin:0 0;transition:none;pointer-events:none';
+      document.body.appendChild(clone);
+      c.style.visibility = 'hidden';
+      fx = { overlay: overlay, clone: clone, src: c };
+      overlay.getBoundingClientRect();
+      overlay.classList.add('on');
+      // target: centred above the port opening, scaled to the opening width
+      var vw = innerWidth, vh = innerHeight;
+      var portW = Math.min(380, vw * 0.74), portTop = vh - vh * 0.14 - 70;
+      var openY = portTop + 20, s = Math.min(1, (portW * 0.78) / r.width), h = r.height * s;
+      var tx = vw / 2 - (r.width * s) / 2 - r.left, ty = openY - h - r.top, d = h * 0.85;
+      var anim = clone.animate([
+        { transform: 'translate(0,0) scale(1)', clipPath: 'inset(0 0 0 0)' },
+        { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')', clipPath: 'inset(0 0 0 0)', offset: 0.55 },
+        { transform: 'translate(' + tx + 'px,' + (ty + d) + 'px) scale(' + s + ')', clipPath: 'inset(0 0 85% 0)' }
+      ], { duration: 700, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+      var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
+      anim.onfinish = function () {
+        overlay.classList.add('in', 'boot');
+        setTimeout(go, 220);
+      };
+      setTimeout(go, 2000); // safety net if the animation never finishes
+    });
+  });
+  addEventListener('pageshow', function () { if (fx) { fx.src.style.visibility = ''; clearFx(); } });
+
   // copy e-mail
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
