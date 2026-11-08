@@ -53,6 +53,9 @@ const SHELF = ['wuehans', 'tony-blob', 'crocodile-invasion', 'mitzi', 'hungry-an
 // cartridge shell colour per project
 const SHELL = { 'wuehans': '#2B2F3A', 'tony-blob': '#3F8A3A', 'crocodile-invasion': '#6B7F2A', 'mitzi': '#6E4A9C',
   'hungry-ant': '#B5452F', 'phoebus': '#C9A227', 'cityplan': '#2F6FB0', 'music': '#1C1C24' };
+// cartridge form factor: big projects get big carts (super, dome), small ones small (card, chip)
+const KIND = { 'wuehans': 'super', 'tony-blob': 'dome', 'crocodile-invasion': 'classic', 'mitzi': 'pocket',
+  'hungry-ant': 'card', 'phoebus': 'slim', 'cityplan': 'chip', 'music': 'chip' };
 
 // ---------- strings ----------
 const T = {
@@ -156,12 +159,14 @@ function footer(t, rel, lang) {
 }
 
 // ---------- index ----------
-// A project as a cartridge seen from the front: grip ridges, label (art + title strip), contacts.
+// A project as a cartridge seen from the front. The form factor (KIND) sets shape and size;
+// .shell is the plastic body, .d1/.d2 are moulded details, .mark is the insert arrow / groove.
 function cartShell(id, href, art, title, sub, roles, extra = '') {
-  return `<div class="slot"><a class="cart" href="${href}" data-cart="${id}" style="--shell:${SHELL[id]}">
-<span class="grip" aria-hidden="true"></span>
-<div class="label"><div class="art">${art}<span class="roles">${roles}</span></div><div class="title"><h3>${title}</h3><p class="sub">${sub}</p></div></div>${extra}
-<span class="pins" aria-hidden="true"></span></a></div>`;
+  const k = KIND[id];
+  return `<div class="slot s-${k}"><a class="cart k-${k}" href="${href}" data-cart="${id}" style="--shell:${SHELL[id]}">
+<span class="shell" aria-hidden="true"></span><span class="d1" aria-hidden="true"></span><span class="d2" aria-hidden="true"></span>
+<div class="label"><div class="art">${art}<span class="roles">${roles}</span></div><div class="title"><h3>${title}</h3><p class="sub">${sub}</p></div></div>
+<span class="mark" aria-hidden="true"></span>${extra}</a></div>`;
 }
 function tile(id, t, rel, lang) {
   if (id === 'music') {
