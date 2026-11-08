@@ -87,21 +87,25 @@ p{margin:0}
 .cta-pair .btn{min-width:220px;justify-content:center}
 
 /* shelf: projects as cartridges of different form factors standing on shelf planks.
+   Flat vector style: solid fills, no lighting, dark ink outlines around every part,
+   hard offset shadow (same language as the buttons).
    12-column grid; each form factor spans enough columns that every row fills up, so the
    plank segments under each slot join into one continuous plank. */
-.shelf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:26px;row-gap:70px;padding:48px 30px 58px;border:2px solid var(--line);background:radial-gradient(ellipse 70% 40% at 50% 0,var(--glow),transparent 70%),var(--surface);box-shadow:inset 0 24px 40px rgba(0,0,0,.28)}
+.shelf{--ink:#0B0D14;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:26px;row-gap:72px;padding:48px 30px 60px;border:2px solid var(--line);background:var(--surface)}
 .slot{position:relative;display:flex;justify-content:center;align-items:flex-end;grid-column:span var(--span,3)}
 .s-super{--span:5}.s-dome{--span:4}.s-classic{--span:3}.s-pocket{--span:3}.s-slim{--span:3}.s-card{--span:2}.s-chip{--span:2}
-.slot::after{content:"";position:absolute;left:-13px;right:-13px;bottom:-16px;height:16px;background:linear-gradient(180deg,var(--line),var(--surface-2) 30%,var(--bg));box-shadow:0 10px 16px rgba(0,0,0,.35)}
+.slot::after{content:"";position:absolute;left:-13px;right:-13px;bottom:-18px;height:14px;background:var(--line);border-block:2px solid var(--ink);box-shadow:0 6px 0 var(--surface-2)}
 
-.cart{--plastic:linear-gradient(90deg,rgba(255,255,255,.14),transparent 14%,transparent 86%,rgba(0,0,0,.2)),linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.2)),var(--shell);
-  position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#14161F;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));transition:transform .2s cubic-bezier(.3,1.5,.5,1),filter .2s}
-.cart .shell{position:absolute;inset:0;z-index:-1;background:var(--plastic)}
+.cart{--ink:#0B0D14;--tint:color-mix(in srgb,var(--shell) 72%,#fff);--deep:color-mix(in srgb,var(--shell) 68%,#000);
+  position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#14161F;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+/* body: the filter draws the ink outline around whatever shape ::before is clipped to, then the hard shadow */
+.cart .shell{position:absolute;inset:0;z-index:-1;filter:drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)) drop-shadow(6px 6px 0 var(--blue))}
+.cart .shell::before{content:"";position:absolute;inset:0;background:var(--face,var(--shell));border-radius:var(--r,0);clip-path:var(--clip,none)}
 .cart .d1,.cart .d2{position:absolute;pointer-events:none}
-.slot:hover .cart,.cart:focus-visible{transform:translateY(-14px);filter:drop-shadow(0 18px 14px rgba(0,0,0,.4));outline:none}
-.cart:focus-visible .label{outline:2px solid var(--gold);outline-offset:3px}
-.cart .label{width:100%;background:#F1EEE6;padding:5px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 1px 0 rgba(255,255,255,.18)}
-.cart .art{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0b0d14;border-radius:2px}
+.slot:hover .cart,.cart:focus-visible{transform:translateY(-12px);outline:none}
+.cart:focus-visible .label{outline:3px solid var(--gold);outline-offset:3px}
+.cart .label{position:relative;width:100%;background:#F4F1E8;padding:5px;border:2px solid var(--ink);border-radius:6px}
+.cart .art{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink);border:2px solid var(--ink);border-radius:3px}
 .cart .art img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .slot:hover .art img{transform:scale(1.05)}
 .pixel img,img.pixel{image-rendering:pixelated}
@@ -109,32 +113,33 @@ p{margin:0}
 .cart h3{font-size:15px;color:#14161F}
 .cart .sub{font:9.5px/1.4 var(--f-mono);color:#4A5068;margin-top:2px}
 /* insert arrow, moulded below the label */
-.cart .mark{width:0;height:0;margin-top:8px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid rgba(0,0,0,.32)}
-.cart .roles{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:4px;padding:18px 6px 6px;background:linear-gradient(180deg,transparent,rgba(8,11,22,.85));opacity:0;transform:translateY(6px);transition:.2s}
+.cart .mark{width:0;height:0;margin-top:8px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--deep)}
+.cart .roles{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--ink);opacity:0;transform:translateY(6px);transition:.2s}
 .slot:hover .roles,.cart:focus-visible .roles{opacity:1;transform:none}
 .cart .roles span{font:7px/1 var(--f-pixel);text-transform:uppercase;padding:4px 5px;background:#FFB627;color:#1A1300}
 .k-pocket .roles,.k-slim .roles,.k-card .roles,.k-chip .roles{display:none}
-.cart .badge{position:absolute;top:-10px;left:-8px;z-index:2;font:8px var(--f-pixel);text-transform:uppercase;padding:6px 8px;background:var(--red);color:#fff;transform:rotate(-7deg);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
-.cart .done{position:absolute;top:-10px;right:-8px;z-index:2;display:none;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFB627;color:#1A1300;font-size:11px;transform:rotate(8deg);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.cart .badge{position:absolute;top:-10px;left:-8px;z-index:2;font:8px var(--f-pixel);text-transform:uppercase;padding:5px 7px;background:var(--red);color:#fff;border:2px solid var(--ink);transform:rotate(-7deg);box-shadow:3px 3px 0 var(--ink)}
+.cart .done{position:absolute;top:-10px;right:-8px;z-index:2;display:none;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFB627;color:#1A1300;font-size:11px;border:2px solid var(--ink);transform:rotate(8deg);box-shadow:3px 3px 0 var(--ink)}
 .cart.explored .done{display:grid}
-.music-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 70% 30%,rgba(76,141,255,.55),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 6px,transparent 6px 12px),#141a2c;font-size:26px;color:rgba(255,255,255,.3)}
+.music-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:#1F2A4A;font-size:26px;color:#7F9BFF}
 
 /* super: wide landscape body, ribbed flanks, wide label, groove, three-part lower face */
 .k-super{max-width:500px;padding:30px 36px 104px}
-.k-super .shell{border-radius:14px;background:linear-gradient(90deg,transparent 21.5%,rgba(0,0,0,.28) 21.5% calc(21.5% + 2px),transparent calc(21.5% + 2px) 78.5%,rgba(0,0,0,.28) 78.5% calc(78.5% + 2px),transparent calc(78.5% + 2px)) bottom/100% 36% no-repeat,var(--plastic)}
-.k-super .d1,.k-super .d2{top:24px;height:52%;width:11px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.42) 0 4px,rgba(255,255,255,.1) 4px 8px);border-radius:2px}
-.k-super .d1{left:14px}.k-super .d2{right:14px}
+.k-super .shell{--r:12px}
+.k-super .shell::after{content:"";position:absolute;left:21%;right:21%;top:66%;bottom:0;border-inline:2px solid var(--ink)}
+.k-super .d1,.k-super .d2{top:24px;height:52%;width:12px;background:repeating-linear-gradient(180deg,var(--deep) 0 5px,var(--ink) 5px 7px);border:2px solid var(--ink);border-radius:3px}
+.k-super .d1{left:13px}.k-super .d2{right:13px}
 .k-super .label{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:center}
 .k-super .title{border-top:0;border-left:4px solid var(--shell);margin:0;padding:4px 4px 4px 9px}
 .k-super h3{font-size:26px}
 .k-super .sub{font-size:11px}
-.k-super .mark{position:absolute;left:25%;right:25%;bottom:44px;width:auto;height:16px;margin:0;border:0;border-radius:9px;background:linear-gradient(90deg,transparent 36%,rgba(0,0,0,.28) 36% 64%,transparent 64%),rgba(0,0,0,.16);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.k-super .mark{position:absolute;left:25%;right:25%;bottom:44px;width:auto;height:18px;margin:0;border:2px solid var(--ink);border-radius:9px;background:linear-gradient(90deg,var(--tint) 36%,var(--deep) 36% 64%,var(--tint) 64%)}
 
 /* dome: arched top, raised centre panel carrying a portrait label */
 .k-dome{max-width:390px;padding:40px 0 34px}
-.k-dome .shell{border-radius:50% 50% 10px 10px/30px 30px 10px 10px}
-.k-dome .d1{top:9px;bottom:0;left:20%;right:20%;background:rgba(255,255,255,.1);border-left:2px solid rgba(0,0,0,.22);border-right:2px solid rgba(0,0,0,.22);border-radius:50% 50% 0 0/14px 14px 0 0}
-.k-dome .d2{left:5%;right:5%;bottom:12px;height:46px;border:2px solid rgba(0,0,0,.2);border-top:0;border-radius:0 0 18px 18px;clip-path:polygon(0 0,15% 0,15% 100%,85% 100%,85% 0,100% 0,100% 100%,0 100%)}
+.k-dome .shell{--r:50% 50% 10px 10px/30px 30px 10px 10px}
+.k-dome .d1{top:9px;bottom:0;left:20%;right:20%;background:var(--tint);border:2px solid var(--ink);border-bottom:0;border-radius:50% 50% 0 0/14px 14px 0 0}
+.k-dome .d2{left:5%;right:5%;bottom:12px;height:46px;border:2px solid var(--ink);border-top:0;border-radius:0 0 18px 18px;clip-path:polygon(0 0,15% 0,15% 100%,85% 100%,85% 0,100% 0,100% 100%,0 100%)}
 .k-dome .label{width:56%}
 .k-dome h3{font-size:21px}
 .k-dome .sub{font-size:10.5px}
@@ -142,53 +147,52 @@ p{margin:0}
 
 /* classic: tall body, notched shoulders, narrower foot, ribbed left side, label on the right */
 .k-classic{max-width:250px;padding:26px 14px 44px;align-items:flex-end}
-.k-classic .shell{clip-path:polygon(0 5%,5% 5%,5% 0,95% 0,95% 5%,100% 5%,100% 86%,93% 86%,93% 100%,7% 100%,7% 86%,0 86%)}
-.k-classic .d1{left:10%;width:26%;top:9%;bottom:16%;background:repeating-linear-gradient(180deg,rgba(0,0,0,.32) 0 5px,rgba(255,255,255,.1) 5px 9px)}
-.k-classic .d2{left:10%;width:26%;bottom:16%;height:12%;background:rgba(255,255,255,.14)}
+.k-classic .shell{--clip:polygon(0 5%,5% 5%,5% 0,95% 0,95% 5%,100% 5%,100% 86%,93% 86%,93% 100%,7% 100%,7% 86%,0 86%)}
+.k-classic .d1{left:10%;width:26%;top:9%;bottom:28%;background:repeating-linear-gradient(180deg,var(--deep) 0 6px,var(--ink) 6px 8px);border:2px solid var(--ink)}
+.k-classic .d2{left:10%;width:26%;bottom:16%;height:12%;background:var(--tint);border:2px solid var(--ink);border-top:0}
 .k-classic .label{width:58%}
 .k-classic .art{aspect-ratio:1}
 .k-classic .mark{align-self:flex-end;margin-right:calc(29% - 8px)}
 
 /* pocket: upright handheld module, clipped top-right corner, top grip recess */
 .k-pocket{max-width:200px;padding:44px 16px 14px}
-.k-pocket .shell{clip-path:polygon(0 0,88% 0,100% 8%,100% 100%,0 100%);border-radius:0 0 8px 8px}
-.k-pocket .d1{top:12px;left:14px;right:28px;height:20px;border-radius:10px;background:rgba(0,0,0,.14);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
-.k-pocket .d2{top:12px;right:8px;width:10px;height:22px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.35) 0 3px,transparent 3px 6px)}
+.k-pocket .shell{--clip:polygon(0 0,88% 0,100% 8%,100% 100%,0 100%);--r:0 0 8px 8px}
+.k-pocket .d1{top:12px;left:14px;right:28px;height:20px;border-radius:10px;background:var(--tint);border:2px solid var(--ink)}
+.k-pocket .d2{top:12px;right:8px;width:10px;height:22px;background:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 6px)}
 
 /* slim: low, wide handheld module with a gently arched top edge */
 .k-slim{max-width:240px;padding:28px 18px 12px}
-.k-slim .shell{border-radius:50% 50% 8px 8px/18px 18px 8px 8px}
-.k-slim .d1{top:9px;left:16%;right:16%;height:12px;border-top:3px solid rgba(0,0,0,.32);border-radius:50% 50% 0 0/100% 100% 0 0}
+.k-slim .shell{--r:50% 50% 8px 8px/18px 18px 8px 8px}
+.k-slim .d1{top:9px;left:16%;right:16%;height:12px;border-top:3px solid var(--ink);border-radius:50% 50% 0 0/100% 100% 0 0}
 .k-slim .label{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:center}
 .k-slim .title{border-top:0;border-left:3px solid var(--shell);margin:0;padding:2px 0 2px 6px}
 .k-slim .mark{margin-top:6px}
 
-/* card: small flat card, stepped top-right, label with a cut corner */
+/* card: small flat card with a stepped top-right corner */
 .k-card{max-width:150px;padding:12px 11px 10px}
-.k-card .shell{clip-path:polygon(0 0,86% 0,86% 4%,100% 4%,100% 100%,0 100%);border-radius:0 0 4px 4px}
-.k-card .label{clip-path:polygon(0 0,100% 0,100% 100%,13px 100%,0 calc(100% - 13px))}
+.k-card .shell{--clip:polygon(0 0,86% 0,86% 4%,100% 4%,100% 100%,0 100%);--r:0 0 4px 4px}
 .k-card .mark{margin-top:5px;border-width:6px 6px 0}
 
 /* chip: tiny dark card; the project colour becomes the label's top band */
 .k-chip{max-width:126px;padding:14px 10px 10px}
-.k-chip .shell{border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(0,0,0,.25)),#22252E}
-.k-chip .d1{top:5px;left:40%;right:40%;height:3px;border-radius:2px;background:rgba(255,255,255,.22)}
-.k-chip .label{border-top:12px solid var(--shell);border-radius:3px}
+.k-chip .shell{--r:12px}
+.k-chip .d1{top:5px;left:38%;right:38%;height:4px;border-radius:2px;background:var(--ink)}
+.k-chip .label{border-top:12px solid var(--deep);box-shadow:0 -2px 0 var(--ink)}
 .k-chip .title{border-top:0;margin-top:3px}
 .k-chip .art{aspect-ratio:1}
 .k-chip h3{font-size:13px}
 .k-chip .sub{font-size:8.5px}
-.k-chip .mark{margin-top:5px;border-width:6px 6px 0;border-top-color:rgba(255,255,255,.25)}
+.k-chip .mark{margin-top:5px;border-width:6px 6px 0;border-top-color:var(--ink)}
 
-/* insert-into-slot transition (app.js) */
+/* insert-into-slot transition (app.js), same flat outlined style */
 .slot-fx{position:fixed;inset:0;z-index:60;pointer-events:none;background:rgba(5,7,14,0);transition:background .25s}
 .slot-fx.on{background:rgba(5,7,14,.8)}
-.slot-fx .port{position:absolute;left:50%;bottom:14vh;width:min(380px,74vw);height:70px;transform:translate(-50%,30px);opacity:0;transition:transform .25s,opacity .25s;background:linear-gradient(180deg,#2A3352,#171C2E);border:2px solid #39446A;border-radius:6px 6px 16px 16px;box-shadow:0 24px 40px rgba(0,0,0,.55)}
+.slot-fx .port{position:absolute;left:50%;bottom:14vh;width:min(380px,74vw);height:70px;transform:translate(-50%,30px);opacity:0;transition:transform .25s,opacity .25s;background:#2A3352;border:2px solid #0B0D14;border-radius:6px 6px 16px 16px;box-shadow:6px 6px 0 var(--blue)}
 .slot-fx.on .port{transform:translate(-50%,0);opacity:1}
-.slot-fx .port::before{content:"";position:absolute;top:13px;left:11%;right:11%;height:14px;background:#000;border-radius:3px;box-shadow:inset 0 3px 6px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.12)}
-.slot-fx .port::after{content:"";position:absolute;right:16px;bottom:14px;width:8px;height:8px;border-radius:50%;background:#E0303F;box-shadow:0 0 8px #E0303F}
-.slot-fx.in .port::after{background:#4CFF7A;box-shadow:0 0 12px #4CFF7A}
-.slot-fx.boot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.08) 3px 4px),#E8ECF5;animation:boot .2s steps(3) forwards}
+.slot-fx .port::before{content:"";position:absolute;top:13px;left:11%;right:11%;height:14px;background:#000;border:2px solid #0B0D14;border-radius:3px}
+.slot-fx .port::after{content:"";position:absolute;right:16px;bottom:14px;width:10px;height:10px;border-radius:50%;background:#E0303F;border:2px solid #0B0D14}
+.slot-fx.in .port::after{background:#4CFF7A}
+.slot-fx.boot::after{content:"";position:absolute;inset:0;background:#E8ECF5;animation:boot .2s steps(3) forwards}
 @keyframes boot{0%{opacity:0}40%{opacity:1}70%{opacity:.4}100%{opacity:1}}
 
 /* featured */

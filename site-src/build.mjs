@@ -51,8 +51,8 @@ const MEDIA = {
 };
 const SHELF = ['wuehans', 'tony-blob', 'crocodile-invasion', 'mitzi', 'hungry-ant', 'phoebus', 'cityplan', 'music'];
 // cartridge shell colour per project
-const SHELL = { 'wuehans': '#2B2F3A', 'tony-blob': '#3F8A3A', 'crocodile-invasion': '#6B7F2A', 'mitzi': '#6E4A9C',
-  'hungry-ant': '#B5452F', 'phoebus': '#C9A227', 'cityplan': '#2F6FB0', 'music': '#1C1C24' };
+const SHELL = { 'wuehans': '#B4B9C6', 'tony-blob': '#3F8A3A', 'crocodile-invasion': '#6B7F2A', 'mitzi': '#6E4A9C',
+  'hungry-ant': '#B5452F', 'phoebus': '#C9A227', 'cityplan': '#4A90E2', 'music': '#2FB5A8' };
 // cartridge form factor: big projects get big carts (super, dome), small ones small (card, chip)
 const KIND = { 'wuehans': 'super', 'tony-blob': 'dome', 'crocodile-invasion': 'classic', 'mitzi': 'pocket',
   'hungry-ant': 'card', 'phoebus': 'slim', 'cityplan': 'chip', 'music': 'chip' };
