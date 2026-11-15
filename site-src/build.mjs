@@ -49,20 +49,19 @@ const MEDIA = {
   'phoebus': { tile: 'phoebus-gameplay', hero: 'phoebus-gameplay', pixel: true, gallery: [] },
   'cityplan': { tile: 'cityplan-cover', hero: 'cityplan-cover', gallery: [] }
 };
-const SHELF = ['wuehans', 'tony-blob', 'crocodile-invasion', 'mitzi', 'hungry-ant', 'phoebus', 'cityplan', 'music'];
-// cartridge shell colour per project
-const SHELL = { 'wuehans': '#B4B9C6', 'tony-blob': '#3F8A3A', 'crocodile-invasion': '#6B7F2A', 'mitzi': '#6E4A9C',
-  'hungry-ant': '#B5452F', 'phoebus': '#C9A227', 'cityplan': '#4A90E2', 'music': '#2FB5A8' };
-// cartridge form factor: big projects get big carts (super, dome), small ones small (card, chip)
-const KIND = { 'wuehans': 'super', 'tony-blob': 'dome', 'crocodile-invasion': 'classic', 'mitzi': 'pocket',
-  'hungry-ant': 'card', 'phoebus': 'slim', 'cityplan': 'chip', 'music': 'chip' };
+// cartridge type by importance, one shelf row per type (also the order of the project pager):
+// n64 = main projects, gba = regular projects, ds = small but fun projects
+const TIER = { 'wuehans': 'n64', 'tony-blob': 'n64', 'crocodile-invasion': 'gba', 'mitzi': 'gba', 'phoebus': 'gba',
+  'hungry-ant': 'ds', 'cityplan': 'ds', 'music': 'ds' };
+const SHELF = ['wuehans', 'tony-blob', 'crocodile-invasion', 'mitzi', 'phoebus', 'hungry-ant', 'cityplan', 'music'];
+const TIER_TAG = { n64: ['Main quest', 'Hauptquest'], gba: ['Side quest', 'Nebenquest'], ds: ['Mini-game', 'Minispiel'] };
 
 // ---------- strings ----------
 const T = {
   en: { lang: 'en', other: 'de', otherLabel: 'DE', role: 'Technical Game Designer', explored: 'Explored',
     nav: [['#shelf', 'Projects'], ['#stats', 'Stats'], ['#music', 'Music'], ['#contact', 'Contact']],
-    kicker: 'Technical Game Designer · Systems · Gameplay · Game Feel',
-    tagline: 'B.Sc. Games Engineering, M.Sc. in Copenhagen. I build systems that feel good to play.',
+    kicker: ['Technical Game Designer', 'Systems · Gameplay · Game Feel'],
+    tagline: ['B.Sc. Games Engineering, M.Sc. in Copenhagen.', 'I build systems that feel good to play.'],
     ctaStartCap: 'Open cartridges to earn XP', ctaStart: 'Press start', ctaPdfCap: 'In a rush? Everything on one PDF', ctaPdf: 'Portfolio PDF',
     shelfLabel: 'Quick glance', shelfTitle: 'Cartridge shelf', shelfCopy: 'Every project at a glance. Hover for roles, open a cartridge for the full story.',
     team: 'Team', solo: 'Solo', featured: 'Featured', music: 'Music', musicKind: 'Reaper · OSTs & arrangements',
@@ -80,8 +79,8 @@ const T = {
     secret: 'Press ↑↑↓↓←→←→BA', toastSmall: 'Achievement unlocked', xp: 'XP' },
   de: { lang: 'de', other: 'en', otherLabel: 'EN', role: 'Technischer Game Designer', explored: 'Erkundet',
     nav: [['#shelf', 'Projekte'], ['#stats', 'Werte'], ['#music', 'Musik'], ['#contact', 'Kontakt']],
-    kicker: 'Technischer Game Designer · Systeme · Gameplay · Game Feel',
-    tagline: 'B.Sc. Games Engineering, M.Sc. in Kopenhagen. Ich baue Systeme, die sich gut spielen.',
+    kicker: ['Technischer Game Designer', 'Systeme · Gameplay · Game Feel'],
+    tagline: ['B.Sc. Games Engineering, M.Sc. in Kopenhagen.', 'Ich baue Systeme, die sich gut spielen.'],
     ctaStartCap: 'Cartridges öffnen, XP sammeln', ctaStart: 'Press start', ctaPdfCap: 'Wenig Zeit? Alles als PDF', ctaPdf: 'Portfolio-PDF',
     shelfLabel: 'Schnellüberblick', shelfTitle: 'Cartridge-Regal', shelfCopy: 'Alle Projekte auf einen Blick. Darüberfahren zeigt die Rollen, eine Cartridge öffnet die ganze Geschichte.',
     team: 'Team', solo: 'Allein', featured: 'Highlight', music: 'Musik', musicKind: 'Reaper · OSTs & Arrangements',
@@ -159,26 +158,27 @@ function footer(t, rel, lang) {
 }
 
 // ---------- index ----------
-// A project as a cartridge seen from the front. The form factor (KIND) sets shape and size;
-// .shell is the plastic body, .d1/.d2 are moulded details, .mark is the insert arrow / groove.
-function cartShell(id, href, art, title, sub, roles, extra = '') {
-  const k = KIND[id];
-  return `<div class="slot s-${k}"><a class="cart k-${k}" href="${href}" data-cart="${id}" style="--shell:${SHELL[id]}">
+// A project as a cartridge seen from the front. The type (TIER) sets shape, size and colour;
+// .shell is the plastic body, .d1/.d2 are moulded details, .emb the embossed quest tag, .mark the groove / insert arrow.
+function cartShell(id, href, art, title, sub, roles, extra, lang) {
+  const tr = TIER[id];
+  return `<div class="slot n-${tr}"><a class="cart t-${tr}" href="${href}" data-cart="${id}" data-tier="${tr}">
 <span class="shell" aria-hidden="true"></span><span class="d1" aria-hidden="true"></span><span class="d2" aria-hidden="true"></span>
+<span class="emb" aria-hidden="true">${TIER_TAG[tr][lang === 'de' ? 1 : 0]}</span>
 <div class="label"><div class="art">${art}<span class="roles">${roles}</span></div><div class="title"><h3>${title}</h3><p class="sub">${sub}</p></div></div>
 <span class="mark" aria-hidden="true"></span>${extra}</a></div>`;
 }
 function tile(id, t, rel, lang) {
   if (id === 'music') {
     const roles = `<span>${lang === 'de' ? 'Komponist' : 'Composer'}</span><span>${lang === 'de' ? 'Arrangeur' : 'Arranger'}</span>`;
-    return cartShell('music', '#music', '<span class="music-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></span>', t.music, t.musicKind, roles);
+    return cartShell('music', '#music', '<span class="music-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></span>', t.music, t.musicKind, roles, '', lang);
   }
   const p = proj(id), m = MEDIA[id];
   const roles = L(p.roles, lang).slice(0, 3).map(r => `<span>${esc(r)}</span>`).join('');
   const art = m.pixel ? img(m.tile, rel, '', 'pixel') : img(m.tile, rel, '');
   const sub = `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(p.year)} · ${esc(teamTxt(p, t))}`;
   const extra = `${p.featured ? `<span class="badge">${t.featured}</span>` : ''}<span class="done px" aria-hidden="true">✓</span>`;
-  return cartShell(id, projUrl(id, rel), art, esc(p.title), sub, roles, extra);
+  return cartShell(id, projUrl(id, rel), art, esc(p.title), sub, roles, extra, lang);
 }
 
 function statsHtml(t, rel, lang) {
@@ -204,18 +204,18 @@ function indexPage(lang) {
 ${hud(t, rel, home, altHref)}
 <main id="main">
 <section class="hero"><div class="wrap hero-in">
-  <p class="px kicker">${t.kicker}</p>
+  <p class="px kicker"><span class="l">${t.kicker[0]}</span><span class="sep"> · </span><span class="r">${t.kicker[1]}</span></p>
   <h1>Yannik <span>Stamm</span></h1>
-  <p class="tagline">${t.tagline}</p>
+  <p class="tagline"><span class="l">${t.tagline[0]}</span> <span class="r">${t.tagline[1]}</span></p>
   <div class="cta-pair">
-    <div><p class="px">${t.ctaStartCap}</p><a class="btn primary" href="#shelf"><kbd>A</kbd>${t.ctaStart}</a></div>
-    <div><p class="px">${t.ctaPdfCap}</p><a class="btn" href="${rel}assets/Yannik-Stamm-Portfolio.pdf" target="_blank" rel="noopener"><kbd>B</kbd>${t.ctaPdf}</a></div>
+    <div><a class="btn primary" href="#shelf"><kbd>A</kbd>${t.ctaStart}</a></div>
   </div>
 </div></section>
 
 <section id="shelf" class="sec"><div class="wrap">
   <div class="sec-head"><span class="px">${t.shelfLabel}</span><h2>${t.shelfTitle}</h2><p>${t.shelfCopy}</p></div>
-  <div class="shelf">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
+  <div class="shelf-switch" role="group" aria-label="Shelf colour variant (comparison)"><span class="px">Variant</span>${[['b', 'B · Yellow'], ['c', 'C · Teal + grey'], ['d', 'D · Teal + light blue']].map(([v, l]) => `<button type="button" data-shelf-set="${v}" aria-pressed="${v === 'c'}">${l}</button>`).join('')}</div>
+  <div class="shelf" data-shelf="c">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
 </div></section>
 
 <section class="sec feat"><div class="wrap feat-grid">

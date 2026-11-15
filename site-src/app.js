@@ -72,44 +72,97 @@
   }
   $$('[data-cart="music"]').forEach(function (e) { e.addEventListener('click', function () { unlock('music'); }); });
 
-  // insert a cartridge into a console slot before opening its project page
+  // shelf colour variant for comparison (?shelf=b|c|d plus switch buttons); temporary
+  function setShelf(v) {
+    $$('[data-shelf]').forEach(function (e) { e.setAttribute('data-shelf', v); });
+    $$('[data-shelf-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-shelf-set') === v)); });
+  }
+  var shelfVariant = new URLSearchParams(location.search).get('shelf');
+  if (['b', 'c', 'd'].indexOf(shelfVariant) >= 0) setShelf(shelfVariant);
+  $$('[data-shelf-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-shelf-set');
+      setShelf(v);
+      var u = new URL(location.href); u.searchParams.set('shelf', v);
+      history.replaceState(null, '', u);
+    });
+  });
+
+  // insert a cartridge into its console before opening its project page
   var fx = null;
   function clearFx() { if (fx) { fx.overlay.remove(); fx.clone.remove(); fx = null; } }
+
+  // each cartridge type (data-tier) goes into its own console.
+  // dir: which way the cart travels into the slot; fit: cart width / slot width;
+  // depth: how much of the cart disappears inside; boot: ms the console shows its boot screen
+  var CONSOLES = {
+    n64: { dir: 'down', fit: 0.9, depth: 0.55, boot: 380,
+      html: '<div class="con con-n64"><div class="deck"></div><div class="body"></div><div class="mouth"></div>' +
+        '<div class="pwr"><i></i></div><div class="led"></div><div class="rst"></div>' +
+        '<div class="ports"><span></span><span></span><span></span><span></span></div></div>' },
+    gba: { dir: 'down', fit: 0.96, depth: 0.6, boot: 700,
+      html: '<div class="con con-gba"><div class="sh l"></div><div class="sh r"></div><div class="body"></div><div class="mouth"></div>' +
+        '<div class="pled"></div><div class="bez"><div class="scr"><span class="logo-ys">YS</span></div></div>' +
+        '<div class="pad"></div><div class="ab"></div></div>' },
+    ds: { dir: 'up', fit: 0.96, depth: 0.82, boot: 750,
+      html: '<div class="con con-ds"><div class="lid"><div class="scr"><span class="logo-ys">YS</span></div></div><div class="hinge"></div>' +
+        '<div class="base"><div class="scr"><span class="tap">&#9654; TAP</span></div><div class="pad"></div><div class="ab"></div></div>' +
+        '<div class="mouth"></div></div>' }
+  };
+
+  function insert(c, cfg) {
+    var href = c.href, r = c.getBoundingClientRect();
+    var overlay = document.createElement('div');
+    overlay.className = 'slot-fx';
+    overlay.innerHTML = cfg.html;
+    document.body.appendChild(overlay);
+    var con = $('.con', overlay), m = $('.mouth', overlay).getBoundingClientRect(); // measured before the console moves
+    var clone = c.cloneNode(true);
+    clone.removeAttribute('href');
+    clone.setAttribute('aria-hidden', 'true');
+    // the clone leaves the shelf, so carry over the colours the shelf gave it
+    var cs = getComputedStyle(c);
+    ['--shell', '--cart-cast'].forEach(function (v) { clone.style.setProperty(v, cs.getPropertyValue(v)); });
+    clone.style.cssText += ';position:fixed;margin:0;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height +
+      'px;z-index:61;transform-origin:0 0;transition:none;pointer-events:none';
+    document.body.appendChild(clone);
+    c.style.visibility = 'hidden';
+    fx = { overlay: overlay, clone: clone, src: c };
+    overlay.getBoundingClientRect();
+    overlay.classList.add('on');
+    con.animate([{ transform: 'translate(-50%,60px)', opacity: 0 }, { transform: 'translate(-50%,0)', opacity: 1 }],
+      { duration: 320, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' });
+
+    // cart scaled to the slot width, centred on it; it hovers, touches the slot edge, then slides in
+    var s = (m.width * cfg.fit) / r.width, w = r.width * s, h = r.height * s;
+    var x = m.left + m.width / 2 - w / 2 - r.left, depth = h * cfg.depth, hover = 34;
+    var edge = cfg.dir === 'down' ? m.top : m.bottom;            // the line the cart disappears behind
+    var touchY = cfg.dir === 'down' ? edge - h : edge;            // cart top when it touches that line
+    var sign = cfg.dir === 'down' ? 1 : -1;
+    var clipIn = cfg.dir === 'down' ? 'inset(0 0 ' + (depth / h * 100) + '% 0)' : 'inset(' + (depth / h * 100) + '% 0 0 0)';
+    var t = function (y) { return 'translate(' + x + 'px,' + (y - r.top) + 'px) scale(' + s + ')'; };
+    var anim = clone.animate([
+      { transform: 'translate(0,0) scale(1)', clipPath: 'inset(0 0 0 0)', easing: 'cubic-bezier(.5,0,.3,1)' },
+      { transform: t(touchY - sign * hover), clipPath: 'inset(0 0 0 0)', offset: 0.55, easing: 'ease-in' },
+      { transform: t(touchY), clipPath: 'inset(0 0 0 0)', offset: 0.72, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: t(touchY + sign * depth), clipPath: clipIn }
+    ], { duration: 1050, fill: 'forwards' });
+    var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
+    anim.onfinish = function () {
+      overlay.classList.add('in', 'thunk');
+      setTimeout(function () { overlay.classList.add('power'); }, 200);
+      setTimeout(function () { overlay.classList.add('flash'); }, 200 + cfg.boot);
+      setTimeout(go, 200 + cfg.boot + 200);
+    };
+    setTimeout(go, 4000); // safety net if the animation never finishes
+  }
+
   $$('.cart[href*="projects/"]').forEach(function (c) {
     c.addEventListener('click', function (e) {
       if (reduced || fx || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !c.animate) return;
       e.preventDefault();
-      var href = c.href, r = c.getBoundingClientRect();
-      var overlay = document.createElement('div');
-      overlay.className = 'slot-fx';
-      overlay.innerHTML = '<div class="port"></div>';
-      document.body.appendChild(overlay);
-      var clone = c.cloneNode(true);
-      clone.removeAttribute('href');
-      clone.setAttribute('aria-hidden', 'true');
-      clone.style.cssText += ';position:fixed;margin:0;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height +
-        'px;z-index:61;transform-origin:0 0;transition:none;pointer-events:none';
-      document.body.appendChild(clone);
-      c.style.visibility = 'hidden';
-      fx = { overlay: overlay, clone: clone, src: c };
-      overlay.getBoundingClientRect();
-      overlay.classList.add('on');
-      // target: centred above the port opening, scaled to the opening width
-      var vw = innerWidth, vh = innerHeight;
-      var portW = Math.min(380, vw * 0.74), portTop = vh - vh * 0.14 - 70;
-      var openY = portTop + 20, s = Math.min(1, (portW * 0.78) / r.width), h = r.height * s;
-      var tx = vw / 2 - (r.width * s) / 2 - r.left, ty = openY - h - r.top, d = h * 0.85;
-      var anim = clone.animate([
-        { transform: 'translate(0,0) scale(1)', clipPath: 'inset(0 0 0 0)' },
-        { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')', clipPath: 'inset(0 0 0 0)', offset: 0.55 },
-        { transform: 'translate(' + tx + 'px,' + (ty + d) + 'px) scale(' + s + ')', clipPath: 'inset(0 0 85% 0)' }
-      ], { duration: 700, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
-      var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
-      anim.onfinish = function () {
-        overlay.classList.add('in', 'boot');
-        setTimeout(go, 220);
-      };
-      setTimeout(go, 2000); // safety net if the animation never finishes
+      var cfg = CONSOLES[c.getAttribute('data-tier')];
+      if (cfg) insert(c, cfg); else location.href = c.href;
     });
   });
   addEventListener('pageshow', function () { if (fx) { fx.src.style.visibility = ''; clearFx(); } });
@@ -137,7 +190,7 @@
     var ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var x = -40, y = H * 0.3, vx = Math.max(4, W / 220), vy = -4, r = 28, sq = 0, start = performance.now(), floor = H - 30;
-    var gold = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#FFB627';
+    var gold = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#FFD500';
     (function f(now) {
       ctx.clearRect(0, 0, W, H);
       vy += 0.55; x += vx; y += vy;
