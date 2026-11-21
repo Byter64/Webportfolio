@@ -357,6 +357,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* just before the project page loads: a calm fade to the dark page background (no white flash, no flicker) */
 .slot-fx.flash::after{content:"";position:absolute;inset:0;background:var(--bg);animation:fade-out-page .2s ease-in forwards}
 @keyframes fade-out-page{from{opacity:0}to{opacity:1}}
+/* the fading layer goes above everything the animation stacked over the page: the flying module (61), the
+   N64 front copy and the console parts the module passes behind (62) */
+.slot-fx.flash{z-index:70}
+.slot-fx.front.flash{z-index:62}
 /* layer for console parts the cart passes behind (above the cart, no dimming of its own) */
 .slot-fx.front,.slot-fx.front.on{z-index:62;background:none}
 .slot-fx.front.flash::after{content:none}
