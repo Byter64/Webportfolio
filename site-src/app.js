@@ -181,6 +181,11 @@
 
   // insert a cartridge into its console before opening its project page
   var fx = null;
+  // clip for the module sliding into a slot. The black outline and the hard shadow of a module lie outside
+  // its box, so the clip reaches 10px past it; only the bottom edge is cut, and only once the module
+  // touches the slot (from then on the part below the slot line disappears inside the console).
+  var OUT = 'inset(-10px -10px -10px -10px)', TOUCH = 'inset(-10px -10px 0px -10px)';
+  function sunk(depth) { return 'inset(-10px -10px ' + (depth * 100) + '% -10px)'; }
   // while a module is being inserted the page is locked: no other link opens. A second click
   // anywhere in the window (or Enter / space) skips the rest of the animation and opens the project.
   ['click', 'auxclick', 'keydown'].forEach(function (t) {
@@ -247,10 +252,10 @@
     var t = function (y) { return 'translate(' + x + 'px,' + (y - r.top) + 'px) scale(' + s + ')'; };
     var start = 'translate(' + (W * (1 - k0) / 2) + 'px,' + (H * (1 - k0) / 2) + 'px) scale(' + k0 + ')';
     var anim = clone.animate([
-      { transform: start, clipPath: 'inset(0 0 0 0)', easing: 'cubic-bezier(.5,0,.3,1)' },
-      { transform: t(touchY - 30), clipPath: 'inset(0 0 0 0)', offset: 0.55, easing: 'ease-in' },
-      { transform: t(touchY), clipPath: 'inset(0 0 0 0)', offset: 0.72, easing: 'cubic-bezier(.2,.8,.3,1)' },
-      { transform: t(touchY + depth), clipPath: 'inset(0 0 ' + (cfg.depth * 100) + '% 0)' }
+      { transform: start, clipPath: OUT, easing: 'cubic-bezier(.5,0,.3,1)' },
+      { transform: t(touchY - 30), clipPath: OUT, offset: 0.55, easing: 'ease-in' },
+      { transform: t(touchY), clipPath: TOUCH, offset: 0.72, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: t(touchY + depth), clipPath: sunk(cfg.depth) }
     ], { duration: 1050, fill: 'forwards' });
     var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
     mine.go = go;
@@ -314,10 +319,10 @@
     var touchAt = cfg.front ? 0.86 : 0.72;
     var t = function (y) { return 'translate(' + x + 'px,' + (y - r.top) + 'px) scale(' + s + ')'; };
     var anim = clone.animate([
-      { transform: 'translate(0,0) scale(1)', clipPath: 'inset(0 0 0 0)', easing: 'cubic-bezier(.5,0,.3,1)' },
-      { transform: t(touchY - hover), clipPath: 'inset(0 0 0 0)', offset: 0.55, easing: 'ease-in' },
-      { transform: t(touchY), clipPath: 'inset(0 0 0 0)', offset: touchAt, easing: 'cubic-bezier(.2,.8,.3,1)' },
-      { transform: t(touchY + depth), clipPath: 'inset(0 0 ' + (cfg.depth * 100) + '% 0)' }
+      { transform: 'translate(0,0) scale(1)', clipPath: OUT, easing: 'cubic-bezier(.5,0,.3,1)' },
+      { transform: t(touchY - hover), clipPath: OUT, offset: 0.55, easing: 'ease-in' },
+      { transform: t(touchY), clipPath: TOUCH, offset: touchAt, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: t(touchY + depth), clipPath: sunk(cfg.depth) }
     ], { duration: 1050, fill: 'forwards' });
     var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
     mine.go = go;
