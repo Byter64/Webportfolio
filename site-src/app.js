@@ -226,6 +226,8 @@
     var W = c.offsetWidth, H = c.offsetHeight, k0 = Math.min(1, Math.max(0.3, vis.width / W));
     var r = { left: vis.left + vis.width / 2 - W / 2, top: vis.top + vis.height / 2 - H / 2, width: W, height: H };
     var clone = c.cloneNode(true);
+    // the flying module does not carry the "already opened" tick
+    clone.querySelectorAll(".done").forEach(function (e) { e.remove(); });
     clone.removeAttribute('href');
     clone.setAttribute('aria-hidden', 'true');
     var cs = getComputedStyle(c);
@@ -272,6 +274,8 @@
     var con = $('.con', overlay), m = $('.mouth', overlay).getBoundingClientRect(); // measured before the console moves
     var conTop = con.getBoundingClientRect().top;
     var clone = c.cloneNode(true);
+    // the flying module does not carry the "already opened" tick
+    clone.querySelectorAll(".done").forEach(function (e) { e.remove(); });
     clone.removeAttribute('href');
     clone.setAttribute('aria-hidden', 'true');
     var tag = $('.tag', clone);
