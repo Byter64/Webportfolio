@@ -544,8 +544,28 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .lay-3 .tw-info .kw span{font-size:11px;padding:3px 7px;background:none;border-color:var(--blue-soft);color:var(--blue-soft)}
 .lay-3 .tw-info .meta{font-size:11px;color:var(--muted)}
 .lay-3 .tw-info .sum{font-size:14px;color:#CFD8E3;-webkit-line-clamp:3}
-.tower{position:relative;width:min(380px,100%);margin-left:max(0px,calc(50% - 500px));padding:20px 16px 18px;background:var(--ink);border:2px solid var(--ink);border-radius:70px 70px 8px 8px/36px 36px 8px 8px;box-shadow:6px 6px 0 #112C3B}
-.tw-head{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;width:fit-content;padding:8px 14px;background:#112C3B;border:2px solid #2A4552;border-radius:10px;color:var(--fg)}
+.tower{position:relative;width:min(380px,100%);margin-left:max(0px,calc(50% - 500px));padding:24px 16px 14px;border:2px solid var(--ink);border-radius:70px 70px 8px 8px/36px 36px 8px 8px;
+  box-shadow:6px 6px 0 #112C3B,inset 0 0 0 4px var(--ink),inset 0 0 0 6px #1A3442;
+  /* two side rails with screws, left and right of the slots */
+  background:radial-gradient(circle,#2A4552 0 2px,transparent 2.5px) 4px 74px/8px 46px repeat-y,
+    radial-gradient(circle,#2A4552 0 2px,transparent 2.5px) calc(100% - 4px) 74px/8px 46px repeat-y,
+    linear-gradient(90deg,transparent 6px,#112C3B 6px 10px,transparent 10px calc(100% - 10px),#112C3B calc(100% - 10px) calc(100% - 6px),transparent calc(100% - 6px)) 0 64px/100% calc(100% - 110px) no-repeat,
+    var(--ink)}
+/* three status lights in the arch */
+.tw-lights{position:absolute;left:50%;top:9px;display:flex;gap:6px;transform:translateX(-50%)}
+.tw-lights i{width:7px;height:7px;border-radius:50%;border:1.5px solid #2A4552;background:var(--gold)}
+.tw-lights i:nth-child(2){background:var(--blue-hi)}.tw-lights i:nth-child(3){background:#3DDC84}
+/* base plate under the slots: vents, cartridge count and a power light */
+.tw-base{display:flex;align-items:center;gap:8px;margin-top:12px;padding:5px 8px;background:#112C3B;border:2px solid #2A4552;border-radius:6px}
+.tw-grill{flex:1;height:12px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px)}
+.tw-count{font-size:7px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.tw-led{width:7px;height:7px;border-radius:50%;background:var(--gold-deep);border:1.5px solid var(--ink)}
+.tower:has(.tw-it.out) .tw-led{background:var(--gold)}
+.tw-head{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;width:fit-content;padding:8px 26px;background:#112C3B;border:2px solid #2A4552;border-radius:10px;color:var(--fg)}
+/* name plate screws */
+.tw-head::before,.tw-head::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+  background:linear-gradient(45deg,transparent 42%,var(--ink) 42% 58%,transparent 58%),#2A4552}
+.tw-head::before{left:8px}.tw-head::after{right:8px}
 .tw-head .px{color:var(--gold)}
 .tw-head b{font:700 15px var(--f-display);letter-spacing:.04em;text-transform:uppercase}
 .tw-stack{display:grid;gap:4px;margin-top:16px}
@@ -593,14 +613,31 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 
 /* TV next to the tower, standing on the desk; its screen shows the info card, the module lands on top.
    Idle (no module out): "Insert cartridge" with a blinking arrow towards the tower. */
-.tv{position:absolute;z-index:0;left:calc(100% + 8px);bottom:-14px;width:var(--tvw);height:var(--tvh);padding:16px 16px 0;background:#B2C2CA;border:2px solid var(--ink);border-radius:18px 18px 10px 10px;box-shadow:6px 6px 0 #112C3B}
-.tv-screen{position:relative;height:calc(100% - 76px);background:#0E2632;border:3px solid var(--ink);border-radius:22px/16px;overflow:hidden;
+.tv{position:absolute;z-index:0;left:calc(100% + 8px);bottom:-14px;width:var(--tvw);height:var(--tvh);padding:10px 10px 0;background:#B2C2CA;border:2px solid var(--ink);border-radius:18px 18px 10px 10px;
+  box-shadow:6px 6px 0 #112C3B,inset 0 -4px 0 #94A6AF,inset 0 3px 0 #CFDBE0}
+/* rabbit-ear antenna on top (behind a module that stands on the TV) */
+.tv-ant{position:absolute;left:50%;bottom:100%;width:44px;height:14px;margin-left:-22px;background:#7E8D96;border:2px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0}
+.tv-ant i{position:absolute;bottom:6px;left:50%;width:4px;height:92px;margin-left:-2px;background:var(--ink);border-radius:2px;transform-origin:50% 100%;transform:rotate(-30deg)}
+.tv-ant i:last-child{transform:rotate(24deg);height:80px}
+.tv-ant i::after{content:"";position:absolute;top:-4px;left:-2px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+/* screen in a darker bezel; curved glass with a soft glare in the corner */
+.tv-bezel{height:calc(100% - 66px);padding:6px;background:#7E8D96;border:2px solid var(--ink);border-radius:26px/20px}
+.tv-screen{position:relative;height:100%;background:#0E2632;border:3px solid var(--ink);border-radius:22px/16px;overflow:hidden;
   background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,200,255,.06) 3px 4px)}
-/* the lower part of the TV hides behind the N64 console standing in front of it; only the power LED shows */
-.tv-panel{display:flex;align-items:flex-start;justify-content:flex-end;gap:10px;height:60px;padding:5px 6px 0}
-.tv-panel i{width:18px;height:18px;border-radius:50%;background:#7E8D96;border:2px solid var(--ink)}
-.tv-panel b{order:-1;margin-right:auto;width:10px;height:10px;border-radius:50%;background:var(--gold-deep);border:2px solid var(--ink);transition:background .1s}
-.tower:has(.tw-it.info) .tv-panel b{background:var(--blue-hi)}
+.tv-screen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 36px rgba(0,0,0,.55);
+  background:linear-gradient(125deg,rgba(255,255,255,.09) 0 16%,transparent 16.5%)}
+/* the lower panel: badge and speaker on the left, power light, button and two dials on the right.
+   The middle hides behind the N64 standing in front of the TV. */
+.tv-panel{display:flex;align-items:flex-start;gap:8px;height:56px;padding:8px 6px 0}
+.tv-badge{padding:3px 5px;background:var(--ink);color:var(--gold);font-size:7px;border-radius:3px}
+.tv-grill{width:46px;height:20px;background:repeating-linear-gradient(0deg,var(--ink) 0 2px,transparent 2px 5px)}
+.tv-gap{flex:1}
+.tv-led{margin-top:6px;width:8px;height:8px;border-radius:50%;background:var(--gold-deep);border:2px solid var(--ink);transition:background .1s}
+.tv-pwr{margin-top:3px;width:14px;height:12px;background:#7E8D96;border:2px solid var(--ink);border-radius:3px}
+.tv-knob{position:relative;width:20px;height:20px;border-radius:50%;background:#7E8D96;border:2px solid var(--ink)}
+.tv-knob::after{content:"";position:absolute;left:50%;top:1px;width:2px;height:7px;margin-left:-1px;background:var(--ink);border-radius:1px}
+.tv-knob+.tv-knob::after{transform:rotate(130deg);transform-origin:50% 7px}
+.tower:has(.tw-it.info) .tv-led{background:var(--blue-hi)}
 .tv-idle{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--gold);font-size:11px;line-height:2.2;transition:opacity .1s}
 .tv-arrow{display:inline-block;animation:blink 1s steps(2) infinite}
 .tower:has(.tw-it.info) .tv-idle{opacity:0}
@@ -643,16 +680,24 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .rc-scr .logo-ys{font:6px/1 var(--f-pixel);color:var(--gold);opacity:0}
 .rc-gba .rc-pad{left:8%;top:36%;width:15px;height:15px;background:linear-gradient(var(--ink),var(--ink)) center/5px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 5px no-repeat}
 .rc-gba .rc-ab{right:7%;top:32%;width:18px;height:16px;background:radial-gradient(circle at 70% 30%,var(--gold) 0 3.5px,transparent 4.5px),radial-gradient(circle at 30% 70%,var(--blue-hi) 0 3.5px,transparent 4.5px)}
-/* the DS lies open on the desk, seen from the front: the lid stands up, the base shows its front edge.
-   The card slides down behind the lid into the slot at the back of the base. */
-.rc-ds{left:calc(100% + 8px + var(--tvw) + 16px + 116px + 12px);width:119px;height:80px}
-.rc-ds .rc-lid{left:0;right:0;top:0;height:68px;background:var(--grey);border:2px solid var(--ink);border-radius:8px 8px 3px 3px;box-shadow:4px 4px 0 var(--gold);
-  background-image:radial-gradient(circle,var(--ink) 0 1px,transparent 1.5px),radial-gradient(circle,var(--ink) 0 1px,transparent 1.5px);
-  background-size:5px 5px;background-repeat:no-repeat;background-position:12% 50%,88% 50%}
-.rc-ds .rc-lid .rc-scr{inset:auto;left:29.5%;right:29.5%;top:13px;height:37px;border:2px solid var(--ink)}
-.rc-ds .rc-hinge{left:5%;right:5%;top:65px;height:6px;background:var(--grey-d);border:2px solid var(--ink);border-radius:3px}
-.rc-ds .rc-base{left:0;right:0;top:70px;bottom:0;background:var(--grey);border:2px solid var(--ink);border-radius:2px 2px 7px 7px;box-shadow:4px 4px 0 var(--gold)}
-/* DS card 33 mm in a 36 mm slot of 148.7 */
+/* the DS stands unfolded, both halves face-on (84.7 mm each). The card slides down behind the
+   top screen, into the slot above the lower half. */
+.rc-ds{left:calc(100% + 8px + var(--tvw) + 16px + 116px + 12px);width:119px;height:138px}
+.rc-ds .rc-lid,.rc-ds .rc-base{left:0;right:0;height:68px;background:var(--grey);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--gold)}
+.rc-ds .rc-lid{top:0;border-radius:9px 9px 4px 4px}
+.rc-ds .rc-base{bottom:0;border-radius:4px 4px 11px 11px}
+.rc-ds .rc-scr{inset:auto;left:29.5%;right:29.5%;top:12px;height:37px;border:2px solid var(--ink)}
+/* speakers: a small grid of holes on each side of the top screen */
+.rc-ds .rc-spk{position:absolute;top:22px;width:10px;height:14px;background:radial-gradient(circle,var(--ink) 0 1.2px,transparent 1.7px) 0 0/5px 4.67px}
+.rc-ds .rc-spk.l{left:11%}.rc-ds .rc-spk.r{right:11%}
+.rc-ds .rc-pad{position:absolute;left:8%;top:17px;width:15px;height:15px;background:linear-gradient(var(--ink),var(--ink)) center/5px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 5px no-repeat}
+.rc-ds .rc-abxy{position:absolute;right:6%;top:14px;width:21px;height:21px;
+  background:radial-gradient(circle at 50% 16%,#C9D3D8 0 2.3px,var(--ink) 2.4px 3.4px,transparent 3.5px),radial-gradient(circle at 16% 50%,#C9D3D8 0 2.3px,var(--ink) 2.4px 3.4px,transparent 3.5px),
+    radial-gradient(circle at 84% 50%,#C9D3D8 0 2.3px,var(--ink) 2.4px 3.4px,transparent 3.5px),radial-gradient(circle at 50% 84%,#C9D3D8 0 2.3px,var(--ink) 2.4px 3.4px,transparent 3.5px)}
+.rc-ds .rc-ss{position:absolute;right:9%;top:44px;width:14px;height:14px;background:radial-gradient(circle,var(--ink) 0 1.6px,transparent 2px) 0 0/7px 7px}
+.rc-ds .rc-hinge{left:6%;right:6%;top:64px;height:10px;background:var(--grey-d);border:2px solid var(--ink);border-radius:5px}
+.rc-ds .rc-hinge i{position:absolute;right:8px;top:1px;width:4px;height:4px;border-radius:50%;background:var(--gold-deep);transition:background .2s}
+.room-con.in .rc-hinge i{background:#3DDC84}
 .rc-ds .mouth{left:37.9%;right:37.9%;top:0;height:1px}
 .room-con.power .rc-scr{background:var(--paper)}
 .room-con.power .logo-ys{animation:logodrop .45s cubic-bezier(.3,1.5,.5,1) .05s forwards}
