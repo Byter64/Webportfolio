@@ -229,7 +229,7 @@ function layoutTower(all, t, lang) {
 <div class="tw-fly"><div class="tw-flip"><a class="spine" href="${g.href}" aria-label="${g.title}"><span class="sp-end" aria-hidden="true"></span>
 <span class="sp-label"><span class="sp-art" aria-hidden="true">${g.art}</span><span class="sp-kw">${g.kw.join(' · ')}</span></span><span class="sp-end" aria-hidden="true"></span></a>
 <div class="tw-back"><div class="tw-face tw-cartface">${cartOnly(g)}</div><div class="tw-face tw-infoface">${infoCard(g, 'tw-info')}</div></div></div></div></div>`).join('');
-  return `<div class="tower"><div class="tw-head"><span class="px">YS</span><b>${lang === 'de' ? 'Spielesammlung' : 'Game collection'}</b></div><div class="tw-stack">${items}</div><div class="tw-feet" aria-hidden="true"></div></div>`;
+  return `<div class="tower"><div class="tw-head"><span class="px">YS</span><b>${lang === 'de' ? 'Spielesammlung' : 'Game collection'}</b></div><div class="tw-stack">${items}</div><div class="tw-feet" aria-hidden="true"></div><span class="tw-stage" aria-hidden="true"></span></div>`;
 }
 
 function shelfLayouts(t, rel, lang) {

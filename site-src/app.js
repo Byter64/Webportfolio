@@ -93,12 +93,21 @@
   // pauses between the steps; the steps overlap a little (slide .28s, turn .36s in style.css):
   // turn starts once the module is mostly out, sliding back starts once it has turned past halfway
   var SLIDE_MS = 140, TURN_MS = 190;
+  // a module on the stage waits this long after the pointer leaves, so it can travel from slot to stage
+  var GRACE_MS = 220;
   $$('.tw-it').forEach(function (it) {
     var timer = null, inside = false;
     function enter() {
       if (inside) return;
       inside = true;
       clearTimeout(timer);
+      if (it.classList.contains('turned')) return; // came back within the grace time
+      // every module flies to the same stage beside the tower
+      var stage = it.closest('.tower') && $('.tw-stage', it.closest('.tower'));
+      if (stage) {
+        var s = $('.tw-slot', it).getBoundingClientRect(), st = stage.getBoundingClientRect();
+        it.style.setProperty('--fy', Math.round(st.top - (s.top + s.height / 2)) + 'px');
+      }
       it.classList.add('out');
       if (!it.classList.contains('turned')) timer = setTimeout(function () { it.classList.add('turned'); }, SLIDE_MS);
     }
@@ -107,10 +116,12 @@
       inside = false;
       clearTimeout(timer);
       if (it.classList.contains('turned')) {
-        it.classList.remove('turned');
-        timer = setTimeout(function () { it.classList.remove('out'); }, TURN_MS);
+        timer = setTimeout(function () {
+          it.classList.remove('turned');
+          timer = setTimeout(function () { it.classList.remove('out'); }, TURN_MS);
+        }, GRACE_MS);
       } else {
-        it.classList.remove('out');
+        it.classList.remove('out'); // not turned yet: straight back, no waiting
       }
     }
     it.addEventListener('mouseenter', enter);
