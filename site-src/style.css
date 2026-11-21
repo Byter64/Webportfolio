@@ -90,61 +90,51 @@ p{margin:0}
 
 /* shelf: projects as cartridges standing on shelf planks, one row per cartridge type
    (N64 main projects, GBA side projects, DS mini-games; shapes further down).
+   Muted slate board in the page's own hue, darker steps of it for planks and shadows.
    Flat vector style: solid fills, no lighting, dark ink outlines around every part,
    hard offset shadow (same language as the buttons).
    12-column grid; each type spans enough columns that every row fills up, so the
    plank segments under each slot join into one continuous plank. */
-.shelf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:26px;row-gap:72px;padding:48px 30px 60px;border:2px solid var(--line);background:var(--surface)}
-.slot{position:relative;display:flex;justify-content:center;align-items:flex-end;grid-column:span var(--span,3)}
-.slot::after{content:"";position:absolute;left:-13px;right:-13px;bottom:-18px;height:14px;background:var(--line);border-block:2px solid var(--ink);box-shadow:0 6px 0 var(--surface-2)}
+.shelf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:26px;row-gap:150px;padding:48px 30px 136px;border:2px solid var(--ink);background:var(--line)}
+.slot{position:relative;display:flex;justify-content:center;align-items:flex-end;grid-column:span var(--span,3);min-width:0}
+.slot::after{content:"";position:absolute;left:-13px;right:-13px;bottom:-18px;height:14px;background:#133847;border-block:2px solid var(--ink);box-shadow:0 6px 0 #112C3B}
 
 .cart{--tint:color-mix(in srgb,var(--shell) 72%,#fff);--deep:color-mix(in srgb,var(--shell) 68%,#000);
-  position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
-/* body: the filter draws the ink outline around whatever shape ::before is clipped to, then the hard shadow */
-.cart .shell{position:absolute;inset:0;z-index:-1;filter:drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)) drop-shadow(6px 6px 0 var(--cart-cast,var(--blue)))}
-.cart .shell::before{content:"";position:absolute;inset:0;background:var(--face,var(--shell));border-radius:var(--r,0);clip-path:var(--clip,none)}
+  display:block;width:var(--w);max-width:100%;text-decoration:none;color:var(--ink)}
+.cart:focus-visible{outline:none}
+/* the drawn module; its size comes from the real module's aspect ratio (--ar) */
+.cart .body{position:relative;z-index:1;display:block;aspect-ratio:var(--ar);transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.slot:hover .cart .body,.cart:focus-visible .body{transform:translateY(-12px)}
+/* plastic: the filter draws the ink outline around whatever shape ::before is clipped to, then the hard shadow */
+.cart .shell{position:absolute;inset:0;filter:drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)) drop-shadow(6px 6px 0 var(--cart-cast,var(--blue)))}
+.cart .shell::before{content:"";position:absolute;inset:0;background:var(--shell);border-radius:var(--r,0);clip-path:var(--clip,none)}
 .cart .d1,.cart .d2{position:absolute;pointer-events:none}
-.slot:hover .cart,.cart:focus-visible{transform:translateY(-12px);outline:none}
+/* the label is nothing but the game's picture, set into its recess */
+.cart .label{position:absolute;overflow:hidden;background:var(--ink);border:2px solid var(--ink);border-radius:var(--lr,4px)}
 .cart:focus-visible .label{outline:3px solid var(--gold);outline-offset:3px}
-.cart .label{position:relative;width:100%;background:var(--paper);padding:5px;border:2px solid var(--ink);border-radius:6px}
-.cart .art{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink);border:2px solid var(--ink);border-radius:3px}
-.cart .art img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.slot:hover .art img{transform:scale(1.05)}
+.cart .label img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.slot:hover .label img{transform:scale(1.05)}
 .pixel img,img.pixel{image-rendering:pixelated}
-.cart .title{border-top:3px solid var(--shell);margin-top:5px;padding:5px 2px 2px}
-.cart h3{font-size:15px;color:var(--ink)}
-.cart .sub{font:9.5px/1.4 var(--f-mono);color:#515662;margin-top:2px}
 /* insert arrow, moulded below the label */
-.cart .mark{width:0;height:0;margin-top:8px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--deep)}
-.cart .roles{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--ink);opacity:0;transform:translateY(6px);transition:.2s}
-.slot:hover .roles,.cart:focus-visible .roles{opacity:1;transform:none}
-.cart .roles span{font:7px/1 var(--f-pixel);text-transform:uppercase;padding:4px 5px;background:var(--gold);color:var(--on-gold)}
+.cart .mark{position:absolute;left:50%;width:0;height:0;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--deep)}
 .cart .badge{position:absolute;top:-10px;left:-8px;z-index:2;font:8px var(--f-pixel);text-transform:uppercase;padding:5px 7px;background:var(--blue-hi);color:var(--ink);border:2px solid var(--ink);transform:rotate(-7deg);box-shadow:3px 3px 0 var(--ink)}
 .cart .done{position:absolute;top:-10px;right:-8px;z-index:2;display:none;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--on-gold);font-size:11px;border:2px solid var(--ink);transform:rotate(8deg);box-shadow:3px 3px 0 var(--ink)}
 .cart.explored .done{display:grid}
 .music-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--line);font-size:26px;color:var(--blue-soft)}
 
-/* colour variants of the shelf (comparison; data-shelf on .shelf, ?shelf=b|c|d in the URL)
-   B: light gold shelf like a print poster, grey cartridges, brand blue for highlights */
-.shelf[data-shelf="b"]{background:var(--gold-deep);border-color:var(--ink)}
-.shelf[data-shelf="b"] .slot::after{background:#3C381F;box-shadow:0 6px 0 #2E2D20}
-.shelf[data-shelf="b"] .cart{--shell:#C3C3B9;--cart-cast:#2E2D20}
-/* C: mix. Muted slate shelf in the page's own hue (lighter than A, far less saturated than B),
-   cartridges in a light grey tinted with the same hue, darker steps of it for planks and shadow, gold accent */
-.shelf[data-shelf="c"]{background:var(--line);border-color:var(--ink)}
-.shelf[data-shelf="c"] .slot::after{background:#133847;box-shadow:0 6px 0 #112C3B}
-.shelf[data-shelf="c"] .cart{--shell:#B2C2CA;--cart-cast:#112C3B}
-/* D: primary brand blue as the shelf, grey tinted with the same hue, darker blue planks and shadow, gold accent */
-.shelf[data-shelf="d"]{background:var(--line);border-color:var(--ink)}
-.shelf[data-shelf="d"] .slot::after{background:#133847;box-shadow:0 6px 0 #112C3B}
-.shelf[data-shelf="d"] .cart{--shell:var(--blue-soft);--cart-cast:#112C3B}
-
-/* variant switch (comparison only) */
-.shelf-switch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-12px 0 18px}
-.shelf-switch .px{color:var(--muted);margin-right:4px}
-.shelf-switch button{font:600 14px/1 var(--f-display);padding:8px 12px;color:var(--fg);background:var(--surface);border:2px solid var(--line);cursor:pointer}
-.shelf-switch button:hover{border-color:var(--fg)}
-.shelf-switch button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);border-color:var(--gold);box-shadow:3px 3px 0 var(--blue)}
+/* shelf tag: a paper price tag clipped to the front edge of the plank, like in a retro game shop.
+   Coloured band = cartridge type and year, then title, kind and team; roles fold out on hover/focus.
+   It hangs from the slot (not the cart), so it stays put when the cartridge lifts. */
+.cart .tag{position:absolute;left:0;right:0;top:calc(100% + 18px);z-index:2;width:min(100%,290px);margin-inline:auto;display:grid;gap:2px;padding:0 10px 9px;background:var(--paper);border:2px solid var(--ink);border-top:0;box-shadow:4px 4px 0 #112C3B;transition:box-shadow .2s}
+.cart .tag::before{content:"";position:absolute;left:12px;right:12px;top:-9px;height:9px;background:linear-gradient(90deg,var(--ink) 0 12px,transparent 12px calc(100% - 12px),var(--ink) calc(100% - 12px))}
+.slot:hover .tag,.cart:focus-visible .tag{box-shadow:4px 4px 0 var(--cart-cast)}
+.cart .tq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;margin:0 -10px 5px;padding:6px 10px 5px;background:var(--shell);border-bottom:2px solid var(--ink);color:var(--ink);font-size:7px;line-height:1}
+.cart .tq span{white-space:nowrap}
+.cart .tag h3{font-size:16px;line-height:1.15;color:var(--ink)}
+.cart .meta{font:10px/1.4 var(--f-mono);color:#515662}
+.cart .roles{display:flex;flex-wrap:wrap;gap:4px;max-height:0;overflow:hidden;transition:max-height .25s,margin .25s}
+.slot:hover .roles,.cart:focus-visible .roles{max-height:64px;margin-top:5px}
+.cart .roles span{font:7px/1 var(--f-pixel);text-transform:uppercase;padding:4px 5px;background:var(--gold);color:var(--on-gold)}
 
 /* insert-into-slot transition (app.js), same flat outlined style */
 .slot-fx{position:fixed;inset:0;z-index:60;pointer-events:none;background:rgba(11,17,32,0);transition:background .25s}
@@ -268,12 +258,13 @@ p{margin:0}
 @media (max-width:640px){
   body{font-size:16px}
   .stats{grid-template-columns:minmax(0,1fr)}
-  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:52px;padding:30px 16px 44px}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:130px;padding:30px 16px 120px}
   .slot::after{left:-8px;right:-8px}
   .slot{--span:1}
-  .cart .label{padding:4px}
-  .cart h3{font-size:13px}
-  .cart .sub{font-size:8.5px}
+  .cart .tag{padding:0 7px 7px}
+  .cart .tq{margin:0 -7px 4px;padding:5px 7px 4px;font-size:6px}
+  .cart .tag h3{font-size:13px}
+  .cart .meta{font-size:8.5px}
   .cart .roles{display:none}
   .cart .badge{font-size:7px;padding:5px 6px}
   .cta-pair .btn{min-width:200px}
@@ -326,9 +317,7 @@ p{margin:0}
 main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.accent{color:var(--blue-hi)}
 
 /* shelf: on hover the cast shadow flips to the other accent */
-.shelf[data-shelf] .slot:hover .cart{--cart-cast:var(--gold)}
 .cart .roles span:nth-child(even){background:var(--blue-hi);color:var(--ink)}
-.shelf-switch button[aria-pressed="true"]{box-shadow:3px 3px 0 var(--blue-hi)}
 
 /* featured specs and stats: groups alternate between the two accents */
 .specs dt:nth-of-type(even){color:var(--blue-hi)}
@@ -352,69 +341,58 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 
 /* ---------- cartridge types (N64 / GBA / DS by importance) ----------
    One shelf row per type: main projects on top, side projects, then mini-games.
-   Each type has its own colour regardless of the shelf variant.
+   Proportions follow the real modules (116 x 76.6 mm, 57 x 35 mm, 33 x 35 mm, label areas measured
+   from front photos); only the sizes between the types are evened out so small carts stay readable.
    Flat like the rest: solid fills, 2px ink outlines, one hard cast shadow per body. */
 .n-n64{--span:6}.n-gba,.n-ds{--span:4}
-.shelf[data-shelf] .cart.t-n64{--shell:var(--gold);--cart-cast:var(--blue-hi)}
-.shelf[data-shelf] .cart.t-gba{--shell:var(--blue-soft);--cart-cast:var(--gold)}
-.shelf[data-shelf] .cart.t-ds{--shell:#B2C2CA;--cart-cast:#112C3B}
-.shelf[data-shelf] .slot:hover .cart.t-n64{--cart-cast:var(--gold-deep)}
-.shelf[data-shelf] .slot:hover .cart.t-gba{--cart-cast:var(--blue-hi)}
-.shelf[data-shelf] .slot:hover .cart.t-ds{--cart-cast:var(--gold)}
-/* embossed quest tag, moulded into the plastic */
-.cart .emb{position:absolute;font:7px/1 var(--f-pixel);text-transform:uppercase;letter-spacing:.08em;color:var(--deep);white-space:nowrap;pointer-events:none}
-.t-ds .roles{display:none}
+.cart.t-n64{--shell:var(--gold);--cart-cast:var(--blue-hi)}
+.cart.t-gba{--shell:var(--blue-soft);--cart-cast:var(--gold)}
+.cart.t-ds{--shell:#B2C2CA;--cart-cast:#112C3B}
+.slot:hover .cart.t-n64{--cart-cast:var(--gold-deep)}
+.slot:hover .cart.t-gba{--cart-cast:var(--blue-hi)}
+.slot:hover .cart.t-ds{--cart-cast:var(--gold)}
 
-/* N64: wide, arched top, raised centre panel between two grooves, ribbed grips at the bottom corners */
-.t-n64{max-width:450px;padding:44px 62px 54px}
-.t-n64 .shell{--r:48% 48% 16px 16px/40px 40px 16px 16px}
-.t-n64 .shell::after{content:"";position:absolute;left:50px;right:50px;top:16px;bottom:0;border-inline:2px solid var(--ink);border-top:2px solid var(--ink);border-radius:50% 50% 0 0/26px 26px 0 0;background:var(--tint)}
-.t-n64 .d1,.t-n64 .d2{bottom:14px;height:42%;width:24px;border:2px solid var(--ink);border-radius:4px;background:repeating-linear-gradient(180deg,var(--deep) 0 4px,var(--shell) 4px 9px)}
-.t-n64 .d1{left:13px}.t-n64 .d2{right:13px}
-.t-n64 .emb{top:25px;left:0;right:0;text-align:center}
-.t-n64 .label{display:grid;grid-template-columns:1.25fr 1fr;gap:9px;align-items:center}
-.t-n64 .title{border-top:0;border-left:4px solid var(--shell);margin:0;padding:3px 3px 3px 8px}
-.t-n64 h3{font-size:21px}
-.t-n64 .sub{font-size:10px}
-.t-n64 .mark{position:absolute;left:30%;right:30%;bottom:18px;width:auto;height:14px;margin:0;border:2px solid var(--ink);border-radius:7px;background:var(--deep)}
+/* N64: traced from a front photo of a PAL Super Mario 64 module (cartridge 538 x 365 px in the photo).
+   The whole top edge is one continuous arc, highest in the middle and 16 % lower at the outer edges,
+   with rounded top corners; straight sides, slightly rounded bottom corners; two grooves at 19 % from
+   each side; grip recesses at the lower outer corners (from 71 % down, rounded inner top corner, open
+   to the side and bottom); the picture fills the label area of the photo (24.5 % to 74.4 % wide,
+   8.5 % to 91.2 % high). The outline is an SVG path in the photo's pixels (viewBox 538 x 365) used as a
+   mask, so the curves scale with the cartridge; grooves and the lighter centre panel share that fill. */
+.t-n64{--w:340px;--ar:538/365}
+.t-n64 .shell::before{border-radius:0;
+  background:linear-gradient(90deg,var(--shell) 0 19%,var(--ink) 19% calc(19% + 2px),var(--tint) calc(19% + 2px) calc(81% - 2px),var(--ink) calc(81% - 2px) 81%,var(--shell) 81%);
+  --n64:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 538 365' preserveAspectRatio='none'%3E%3Cpath d='M0 357V68C0 58 4 51 12 48C75 22 170 0 269 0C368 0 463 22 526 48C534 51 538 58 538 68V357Q538 365 530 365H8Q0 365 0 357Z'/%3E%3C/svg%3E");
+  -webkit-mask:var(--n64) 0 0/100% 100% no-repeat;mask:var(--n64) 0 0/100% 100% no-repeat}
+.t-n64 .d1,.t-n64 .d2{top:71%;bottom:0;width:6.5%;background:var(--deep);border-top:2px solid var(--ink)}
+.t-n64 .d1{left:0;border-right:2px solid var(--ink);border-radius:0 12px 0 0}
+.t-n64 .d2{right:0;border-left:2px solid var(--ink);border-radius:12px 0 0 0}
+.t-n64 .label{left:24.5%;right:25.6%;top:8.5%;bottom:8.8%;--lr:6%/5.2%}
+.t-n64 .mark{display:none}
 
-/* GBA: low landscape module, chamfered top corners with a centre notch, ribbed lip, arrow below */
-.t-gba{max-width:300px;padding:32px 14px 12px}
-.t-gba .shell{--clip:polygon(0 16%,7% 0,43% 0,43% 6%,57% 6%,57% 0,93% 0,100% 16%,100% 100%,0 100%);--r:0 0 10px 10px}
-.t-gba .d1{top:10px;left:11%;right:62%;height:12px;background:repeating-linear-gradient(90deg,var(--deep) 0 3px,transparent 3px 7px)}
-.t-gba .d2{top:10px;left:62%;right:11%;height:12px;background:repeating-linear-gradient(90deg,var(--deep) 0 3px,transparent 3px 7px)}
-.t-gba .emb{bottom:12px;left:14px}
-.t-gba .label{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:center}
-.t-gba .title{border-top:0;border-left:3px solid var(--shell);margin:0;padding:2px 0 2px 6px}
-.t-gba h3{font-size:15px}
-.t-gba .mark{margin-top:7px;border-width:7px 7px 0}
+/* GBA: wide grip lip on top (a little wider than the body), ribbed, label below it, small arrow */
+.t-gba{--w:240px;--ar:57/35}
+.t-gba .shell{--clip:polygon(0 5%,1.6% 0,98.4% 0,100% 5%,100% 21%,98% 21%,98% 100%,2% 100%,2% 21%,0 21%);--r:0 0 9px 9px}
+.t-gba .d1{top:5%;left:12%;right:12%;height:10%;background:repeating-linear-gradient(90deg,var(--deep) 0 2px,transparent 2px 6px)}
+.t-gba .d2{left:2%;right:2%;top:21%;height:2px;background:var(--ink)}
+.t-gba .label{left:13.9%;right:13.7%;top:25%;bottom:11%;--lr:5px}
+.t-gba .mark{bottom:2.5%;border-width:5px 5px 0}
 
-/* DS: small portrait card, stepped top-right corner, ridge along the top edge */
-.t-ds{max-width:176px;padding:16px 10px 10px}
-.t-ds .shell{--clip:polygon(0 0,78% 0,78% 5%,100% 5%,100% 100%,0 100%);--r:0 0 6px 6px}
-.t-ds .d1{top:6px;left:8px;width:46%;height:4px;border-radius:2px;background:var(--deep)}
-.t-ds .label{border-radius:4px}
-.t-ds .art{aspect-ratio:1}
-.t-ds h3{font-size:13px}
-.t-ds .sub{font-size:8.5px}
-.t-ds .emb{bottom:9px;left:10px;font-size:6px}
-.t-ds .mark{align-self:flex-end;margin:5px 6px 0 0;border-width:6px 6px 0}
+/* DS: almost square card, dark recess around a large label, chamfered lower left corner, arrow below */
+.t-ds{--w:140px;--ar:33/35}
+.t-ds .shell{--clip:polygon(0 0,100% 0,100% 100%,10% 100%,0 91%);--r:8px 8px 6px 0}
+.t-ds .shell::after{content:"";position:absolute;left:7%;right:7%;top:3%;bottom:10%;border-radius:6px;background:var(--deep)}
+.t-ds .label{left:9.7%;right:9.4%;top:5%;bottom:12.8%;--lr:5px}
+.t-ds .mark{bottom:3%;border-width:5px 5px 0;border-top-color:var(--ink)}
+.t-ds .music-art{font-size:20px;gap:4px}
 
 @media (max-width:980px){
-  .n-n64{--span:6}.n-gba,.n-ds{--span:2}
+  .n-n64{--span:3}.n-gba,.n-ds{--span:2}
 }
 @media (max-width:640px){
   .n-n64{--span:2}.n-gba,.n-ds{--span:1}
-  .t-n64{padding:38px 46px 46px}
-  .t-n64 .shell::after{left:36px;right:36px}
-  .t-n64 .d1,.t-n64 .d2{width:16px}.t-n64 .d1{left:9px}.t-n64 .d2{right:9px}
-  .t-n64 .label{grid-template-columns:minmax(0,1fr)}
-  .t-n64 .title{border-left:0;border-top:3px solid var(--shell);padding:4px 2px 2px}
-  .t-n64 h3{font-size:17px}
-  .t-gba{padding:28px 9px 10px}
-  .t-gba .label{grid-template-columns:minmax(0,1fr)}
-  .t-gba .title{border-left:0;border-top:3px solid var(--shell);padding:4px 2px 2px}
-  .t-gba .emb{display:none}
+  /* keep the real width ratio between GBA and DS when both shrink to half the shelf */
+  .t-gba{--w:100%}.t-ds{--w:58%}
 }
 
 /* consoles for the insert animation (app.js builds them inside .slot-fx) */
@@ -424,6 +402,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .slot-fx.thunk .con{animation:thunk .28s cubic-bezier(.3,1.6,.5,1)}
 @keyframes thunk{0%{transform:translate(-50%,0)}35%{transform:translate(-50%,5px) scaleY(.97)}100%{transform:translate(-50%,0)}}
 .slot-fx.flash::after{content:"";position:absolute;inset:0;background:var(--paper);animation:boot .2s steps(3) forwards}
+/* layer for console parts the cart passes behind (above the cart, no dimming of its own) */
+.slot-fx.front,.slot-fx.front.on{z-index:62;background:none}
+.slot-fx.front.flash::after{content:none}
 .slot-fx .logo-ys{font:14px/1 var(--f-pixel);color:var(--gold);text-shadow:2px 2px 0 var(--blue-hi);opacity:0}
 
 /* home console: top-loading slot in a raised deck, power slider, LED, four ports */
@@ -474,7 +455,8 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .con-ds .ab{right:5%;top:30%;width:34px;height:34px}
 .con-ds .ab::before,.con-ds .ab::after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
 .con-ds .ab::before{right:0;top:0}.con-ds .ab::after{left:0;bottom:0;background:var(--blue-hi)}
-.con-ds .mouth{left:34%;right:34%;bottom:-5px;height:9px}
+/* card slot in the top edge of the lower half; lid and hinge sit on a second layer in front of the card */
+.con-ds .mouth{left:33%;right:33%;top:51%;height:8px;border-radius:0 0 3px 3px}
 .con-ds .scr .logo-ys,.con-ds .scr .tap{position:static;opacity:0}
 .slot-fx.power .con-ds .scr{background:var(--paper)}
 .slot-fx.power .con-ds .logo-ys{animation:logodrop .45s cubic-bezier(.3,1.5,.5,1) .05s forwards}

@@ -158,27 +158,29 @@ function footer(t, rel, lang) {
 }
 
 // ---------- index ----------
-// A project as a cartridge seen from the front. The type (TIER) sets shape, size and colour;
-// .shell is the plastic body, .d1/.d2 are moulded details, .emb the embossed quest tag, .mark the groove / insert arrow.
-function cartShell(id, href, art, title, sub, roles, extra, lang) {
+// A project as a cartridge seen from the front, plus a shelf tag hanging from the plank below it.
+// The type (TIER) sets shape, size and colour. The module itself only carries the game's picture:
+// .body is the drawn cartridge (.shell plastic, .d1/.d2 moulded details, .label the picture, .mark insert arrow);
+// .tag holds quest type, year, title, kind/team and (on hover/focus) the roles.
+function cartShell(id, href, art, title, year, meta, roles, extra, lang) {
   const tr = TIER[id];
   return `<div class="slot n-${tr}"><a class="cart t-${tr}" href="${href}" data-cart="${id}" data-tier="${tr}">
-<span class="shell" aria-hidden="true"></span><span class="d1" aria-hidden="true"></span><span class="d2" aria-hidden="true"></span>
-<span class="emb" aria-hidden="true">${TIER_TAG[tr][lang === 'de' ? 1 : 0]}</span>
-<div class="label"><div class="art">${art}<span class="roles">${roles}</span></div><div class="title"><h3>${title}</h3><p class="sub">${sub}</p></div></div>
-<span class="mark" aria-hidden="true"></span>${extra}</a></div>`;
+<span class="body"><span class="shell" aria-hidden="true"></span><span class="d1" aria-hidden="true"></span><span class="d2" aria-hidden="true"></span>
+<span class="label">${art}</span><span class="mark" aria-hidden="true"></span>${extra}</span>
+<span class="tag"><span class="tq px"><span>${TIER_TAG[tr][lang === 'de' ? 1 : 0]}</span>${year ? `<span>${year}</span>` : ''}</span>
+<h3>${title}</h3><span class="meta">${meta}</span><span class="roles">${roles}</span></span></a></div>`;
 }
 function tile(id, t, rel, lang) {
   if (id === 'music') {
     const roles = `<span>${lang === 'de' ? 'Komponist' : 'Composer'}</span><span>${lang === 'de' ? 'Arrangeur' : 'Arranger'}</span>`;
-    return cartShell('music', '#music', '<span class="music-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></span>', t.music, t.musicKind, roles, '', lang);
+    return cartShell('music', '#music', '<span class="music-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></span>', t.music, '', t.musicKind, roles, '', lang);
   }
   const p = proj(id), m = MEDIA[id];
   const roles = L(p.roles, lang).slice(0, 3).map(r => `<span>${esc(r)}</span>`).join('');
   const art = m.pixel ? img(m.tile, rel, '', 'pixel') : img(m.tile, rel, '');
-  const sub = `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(p.year)} · ${esc(teamTxt(p, t))}`;
+  const meta = `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(teamTxt(p, t))}`;
   const extra = `${p.featured ? `<span class="badge">${t.featured}</span>` : ''}<span class="done px" aria-hidden="true">✓</span>`;
-  return cartShell(id, projUrl(id, rel), art, esc(p.title), sub, roles, extra, lang);
+  return cartShell(id, projUrl(id, rel), art, esc(p.title), esc(p.year), meta, roles, extra, lang);
 }
 
 function statsHtml(t, rel, lang) {
@@ -214,8 +216,7 @@ ${hud(t, rel, home, altHref)}
 
 <section id="shelf" class="sec"><div class="wrap">
   <div class="sec-head"><span class="px">${t.shelfLabel}</span><h2>${t.shelfTitle}</h2><p>${t.shelfCopy}</p></div>
-  <div class="shelf-switch" role="group" aria-label="Shelf colour variant (comparison)"><span class="px">Variant</span>${[['b', 'B · Yellow'], ['c', 'C · Teal + grey'], ['d', 'D · Teal + light blue']].map(([v, l]) => `<button type="button" data-shelf-set="${v}" aria-pressed="${v === 'c'}">${l}</button>`).join('')}</div>
-  <div class="shelf" data-shelf="c">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
+  <div class="shelf">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
 </div></section>
 
 <section class="sec feat"><div class="wrap feat-grid">

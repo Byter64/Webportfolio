@@ -72,42 +72,30 @@
   }
   $$('[data-cart="music"]').forEach(function (e) { e.addEventListener('click', function () { unlock('music'); }); });
 
-  // shelf colour variant for comparison (?shelf=b|c|d plus switch buttons); temporary
-  function setShelf(v) {
-    $$('[data-shelf]').forEach(function (e) { e.setAttribute('data-shelf', v); });
-    $$('[data-shelf-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-shelf-set') === v)); });
-  }
-  var shelfVariant = new URLSearchParams(location.search).get('shelf');
-  if (['b', 'c', 'd'].indexOf(shelfVariant) >= 0) setShelf(shelfVariant);
-  $$('[data-shelf-set]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var v = b.getAttribute('data-shelf-set');
-      setShelf(v);
-      var u = new URL(location.href); u.searchParams.set('shelf', v);
-      history.replaceState(null, '', u);
-    });
-  });
-
   // insert a cartridge into its console before opening its project page
   var fx = null;
-  function clearFx() { if (fx) { fx.overlay.remove(); fx.clone.remove(); fx = null; } }
+  function clearFx() { if (fx) { fx.layers.forEach(function (l) { l.remove(); }); fx.clone.remove(); fx = null; } }
 
-  // each cartridge type (data-tier) goes into its own console.
-  // dir: which way the cart travels into the slot; fit: cart width / slot width;
-  // depth: how much of the cart disappears inside; boot: ms the console shows its boot screen
+  // each cartridge type (data-tier) goes into its own console; every cart slides down into its slot.
+  // fit: cart width / slot width; depth: how much of the cart disappears inside;
+  // boot: ms the console shows its boot screen;
+  // front: console parts drawn in front of the cart (a second layer above it), so the cart passes behind them;
+  // above: the cart waits above the whole console instead of just above the slot
   var CONSOLES = {
-    n64: { dir: 'down', fit: 0.9, depth: 0.55, boot: 380,
+    n64: { fit: 0.9, depth: 0.55, boot: 380,
       html: '<div class="con con-n64"><div class="deck"></div><div class="body"></div><div class="mouth"></div>' +
         '<div class="pwr"><i></i></div><div class="led"></div><div class="rst"></div>' +
         '<div class="ports"><span></span><span></span><span></span><span></span></div></div>' },
-    gba: { dir: 'down', fit: 0.96, depth: 0.6, boot: 700,
+    gba: { fit: 0.96, depth: 0.6, boot: 700,
       html: '<div class="con con-gba"><div class="sh l"></div><div class="sh r"></div><div class="body"></div><div class="mouth"></div>' +
         '<div class="pled"></div><div class="bez"><div class="scr"><span class="logo-ys">YS</span></div></div>' +
         '<div class="pad"></div><div class="ab"></div></div>' },
-    ds: { dir: 'up', fit: 0.96, depth: 0.82, boot: 750,
-      html: '<div class="con con-ds"><div class="lid"><div class="scr"><span class="logo-ys">YS</span></div></div><div class="hinge"></div>' +
-        '<div class="base"><div class="scr"><span class="tap">&#9654; TAP</span></div><div class="pad"></div><div class="ab"></div></div>' +
-        '<div class="mouth"></div></div>' }
+    // the card slot sits in the top edge of the lower half, behind the hinge:
+    // the card comes down behind the open lid and disappears into it
+    ds: { fit: 0.96, depth: 1, boot: 750, above: true,
+      html: '<div class="con con-ds"><div class="base"><div class="scr"><span class="tap">&#9654; TAP</span></div><div class="pad"></div><div class="ab"></div></div>' +
+        '<div class="mouth"></div></div>',
+      front: '<div class="con con-ds"><div class="lid"><div class="scr"><span class="logo-ys">YS</span></div></div><div class="hinge"></div></div>' }
   };
 
   function insert(c, cfg) {
@@ -116,42 +104,57 @@
     overlay.className = 'slot-fx';
     overlay.innerHTML = cfg.html;
     document.body.appendChild(overlay);
+    var layers = [overlay];
     var con = $('.con', overlay), m = $('.mouth', overlay).getBoundingClientRect(); // measured before the console moves
+    var conTop = con.getBoundingClientRect().top;
     var clone = c.cloneNode(true);
     clone.removeAttribute('href');
     clone.setAttribute('aria-hidden', 'true');
+    var tag = $('.tag', clone);
+    if (tag) tag.remove(); // the shelf tag stays on the shelf, only the module flies
     // the clone leaves the shelf, so carry over the colours the shelf gave it
     var cs = getComputedStyle(c);
     ['--shell', '--cart-cast'].forEach(function (v) { clone.style.setProperty(v, cs.getPropertyValue(v)); });
     clone.style.cssText += ';position:fixed;margin:0;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height +
       'px;z-index:61;transform-origin:0 0;transition:none;pointer-events:none';
     document.body.appendChild(clone);
+    if (cfg.front) {
+      var top = document.createElement('div');
+      top.className = 'slot-fx front';
+      top.innerHTML = cfg.front;
+      document.body.appendChild(top);
+      layers.push(top);
+    }
     c.style.visibility = 'hidden';
-    fx = { overlay: overlay, clone: clone, src: c };
+    fx = { layers: layers, clone: clone, src: c };
+    var each = function (cls) { layers.forEach(function (l) { l.classList.add.apply(l.classList, cls); }); };
     overlay.getBoundingClientRect();
-    overlay.classList.add('on');
-    con.animate([{ transform: 'translate(-50%,60px)', opacity: 0 }, { transform: 'translate(-50%,0)', opacity: 1 }],
-      { duration: 320, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' });
+    each(['on']);
+    layers.forEach(function (l) {
+      $('.con', l).animate([{ transform: 'translate(-50%,60px)', opacity: 0 }, { transform: 'translate(-50%,0)', opacity: 1 }],
+        { duration: 320, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' });
+    });
 
-    // cart scaled to the slot width, centred on it; it hovers, touches the slot edge, then slides in
+    // cart scaled to the slot width, centred on it; it hovers, touches the slot edge, then slides down into it.
+    // Everything below the slot's top edge is clipped away, so the cart vanishes into the slot.
     var s = (m.width * cfg.fit) / r.width, w = r.width * s, h = r.height * s;
-    var x = m.left + m.width / 2 - w / 2 - r.left, depth = h * cfg.depth, hover = 34;
-    var edge = cfg.dir === 'down' ? m.top : m.bottom;            // the line the cart disappears behind
-    var touchY = cfg.dir === 'down' ? edge - h : edge;            // cart top when it touches that line
-    var sign = cfg.dir === 'down' ? 1 : -1;
-    var clipIn = cfg.dir === 'down' ? 'inset(0 0 ' + (depth / h * 100) + '% 0)' : 'inset(' + (depth / h * 100) + '% 0 0 0)';
+    var x = m.left + m.width / 2 - w / 2 - r.left, depth = h * cfg.depth;
+    var touchY = m.top - h;                                       // cart top when its bottom reaches the slot
+    var hover = cfg.above ? m.top - conTop + 24 : 34;             // 'above': bottom edge waits 24px over the console
+    // behind a front layer the last part of the way is hidden anyway, so reach the slot later and enter quickly
+    var touchAt = cfg.front ? 0.86 : 0.72;
     var t = function (y) { return 'translate(' + x + 'px,' + (y - r.top) + 'px) scale(' + s + ')'; };
     var anim = clone.animate([
       { transform: 'translate(0,0) scale(1)', clipPath: 'inset(0 0 0 0)', easing: 'cubic-bezier(.5,0,.3,1)' },
-      { transform: t(touchY - sign * hover), clipPath: 'inset(0 0 0 0)', offset: 0.55, easing: 'ease-in' },
-      { transform: t(touchY), clipPath: 'inset(0 0 0 0)', offset: 0.72, easing: 'cubic-bezier(.2,.8,.3,1)' },
-      { transform: t(touchY + sign * depth), clipPath: clipIn }
+      { transform: t(touchY - hover), clipPath: 'inset(0 0 0 0)', offset: 0.55, easing: 'ease-in' },
+      { transform: t(touchY), clipPath: 'inset(0 0 0 0)', offset: touchAt, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: t(touchY + depth), clipPath: 'inset(0 0 ' + (cfg.depth * 100) + '% 0)' }
     ], { duration: 1050, fill: 'forwards' });
     var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
     anim.onfinish = function () {
-      overlay.classList.add('in', 'thunk');
-      setTimeout(function () { overlay.classList.add('power'); }, 200);
-      setTimeout(function () { overlay.classList.add('flash'); }, 200 + cfg.boot);
+      each(['in', 'thunk']);
+      setTimeout(function () { each(['power']); }, 200);
+      setTimeout(function () { each(['flash']); }, 200 + cfg.boot);
       setTimeout(go, 200 + cfg.boot + 200);
     };
     setTimeout(go, 4000); // safety net if the animation never finishes
