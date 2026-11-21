@@ -508,10 +508,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
    once it is out, .turned (.tw-flip turns it over with rotateX to the front side with the info card).
    Leaving: a turned module turns back first and then slides in; one that has not turned yet goes back at once. */
 /* the turned module and its info card reach outside the tower, so nothing may clip them */
-.lay.lay-3{overflow:visible;padding:60px 30px 260px}
+.lay.lay-3{overflow:visible;padding:40px 30px 110px}
 .lay-3 .cart.t-n64{--w:360px}.lay-3 .cart.t-gba{--w:290px}.lay-3 .cart.t-ds{--w:200px}
 /* the stage: one fixed line beside the tower; every selected module flies there, module above it, info below */
-.tw-stage{position:absolute;left:calc(100% + 54px);top:310px;width:1px;height:0;pointer-events:none}
+.tw-stage{position:absolute;left:calc(100% + 54px);top:262px;width:1px;height:0;pointer-events:none}
 .lay-3 .tw-info{width:360px;gap:5px;padding:0 14px 14px}
 .lay-3 .tw-info .tq{margin:0 -14px 6px;padding:7px 14px 6px;font-size:8px}
 .lay-3 .tw-info .tt{font-size:22px}
@@ -555,6 +555,8 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* swap the faces exactly at the half turn; hiding with opacity keeps keyboard focus on the link */
 .tw-it.turned .spine{opacity:0}
 .tw-it.turned .tw-back{pointer-events:auto;opacity:1}
+/* sent back because another module was picked: drop the front side at once */
+.tw-it.gone .tw-back{opacity:0;transition:none}.tw-it.gone .spine{opacity:1;transition:none}
 .tw-it.turned .tw-back .cart{transform:none}
 .tw-feet{position:absolute;left:18%;right:18%;bottom:-14px;height:12px;background:linear-gradient(90deg,var(--ink) 0 22%,transparent 22% 78%,var(--ink) 78%)}
 

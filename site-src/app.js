@@ -95,12 +95,27 @@
   var SLIDE_MS = 140, TURN_MS = 190;
   // a module on the stage waits this long after the pointer leaves, so it can travel from slot to stage
   var GRACE_MS = 220;
+  // only one module may be on the stage: entering one sends any other straight back (no grace, no turn-back pause)
+  var towerItems = [];
   $$('.tw-it').forEach(function (it) {
-    var timer = null, inside = false;
+    var timer = null, inside = false, goneTimer = null;
+    function dismiss() {
+      if (!it.classList.contains('out')) return;
+      inside = false;
+      clearTimeout(timer);
+      it.classList.add('gone'); // front side vanishes at once, the top edge shows again while it flies back
+      it.classList.remove('turned', 'out');
+      clearTimeout(goneTimer);
+      goneTimer = setTimeout(function () { it.classList.remove('gone'); }, 400);
+    }
+    towerItems.push({ el: it, dismiss: dismiss });
     function enter() {
       if (inside) return;
       inside = true;
       clearTimeout(timer);
+      clearTimeout(goneTimer);
+      it.classList.remove('gone');
+      towerItems.forEach(function (o) { if (o.el !== it) o.dismiss(); });
       if (it.classList.contains('turned')) return; // came back within the grace time
       // every module flies to the same stage beside the tower
       var stage = it.closest('.tower') && $('.tw-stage', it.closest('.tower'));
