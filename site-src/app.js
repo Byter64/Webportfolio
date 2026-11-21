@@ -72,36 +72,7 @@
   }
   $$('[data-cart="music"]').forEach(function (e) { e.addEventListener('click', function () { unlock('music'); }); });
 
-  // shelf layout comparison (temporary): buttons plus ?layout=0|1|3 in the URL
-  function setLayout(v) {
-    $$('[data-layout]').forEach(function (e) { e.hidden = e.getAttribute('data-layout') !== v; });
-    $$('[data-layout-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-layout-set') === v)); });
-  }
-  var layoutParam = new URLSearchParams(location.search).get('layout');
-  if (/^[013]$/.test(layoutParam || '')) setLayout(layoutParam);
-  $$('[data-layout-set]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var v = b.getAttribute('data-layout-set');
-      setLayout(v);
-      var u = new URL(location.href); u.searchParams.set('layout', v);
-      history.replaceState(null, '', u);
-    });
-  });
-
-  // steps (layout 1): hovering a fixed hit area highlights its module, clicking it opens the module
-  $$('.st-hit').forEach(function (h) {
-    var it = h.closest('.st-steps').querySelector('.st-it[data-k="' + h.getAttribute('data-k') + '"]');
-    var cart = it && $('.cart', it);
-    if (!cart) return;
-    h.addEventListener('mouseenter', function () { if (!fx) it.classList.add('hl'); });
-    h.addEventListener('mouseleave', function () { it.classList.remove('hl'); });
-    h.addEventListener('click', function (e) {
-      cart.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: e.button,
-        ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey }));
-    });
-  });
-
-  // tower (layout 3): .out slides a module out, .turned turns it to its front once it is out.
+  // tower: .out slides a module out, .turned turns it to its front once it is out.
   // On leave a turned module turns back before it slides in; one that is still sliding goes back at once.
   // pauses between the steps; the steps overlap a little (slide .28s, turn .36s in style.css):
   // turn starts once the module is mostly out, sliding back starts once it has turned past halfway
@@ -239,11 +210,11 @@
   };
 
   // tower layout: the consoles stand in the room; slide the module into the one on the desk instead
-  // of opening the overlay. Returns false when that console is not shown (other layouts, phones).
+  // of opening the overlay. Returns false when that console is not shown (phones).
   // boot: how long the start-up screen runs before the page changes
   var ROOM = { n64: { fit: 0.98, depth: 0.27, boot: 1350, front: true }, gba: { fit: 0.97, depth: 0.6, boot: 1050 }, ds: { fit: 0.92, depth: 1, boot: 1100 } };
   function insertRoom(c, tier) {
-    var con = $('.lay-3:not([hidden]) [data-room-con="' + tier + '"]');
+    var con = $('.lay-3 [data-room-con="' + tier + '"]');
     if (!con || !con.offsetParent || !c.closest('.lay-3')) return false;
     // start from the module's real size, centred where it is seen. Its on-screen box can be squashed while it is
     // still turning on the stage, so only its centre and its width (for the start scale) are taken from it.
@@ -251,8 +222,6 @@
     var W = c.offsetWidth, H = c.offsetHeight, k0 = Math.min(1, Math.max(0.3, vis.width / W));
     var r = { left: vis.left + vis.width / 2 - W / 2, top: vis.top + vis.height / 2 - H / 2, width: W, height: H };
     var clone = c.cloneNode(true);
-    // the flying module does not carry the "already opened" tick
-    clone.querySelectorAll(".done").forEach(function (e) { e.remove(); });
     clone.removeAttribute('href');
     clone.setAttribute('aria-hidden', 'true');
     var cs = getComputedStyle(c);
@@ -302,7 +271,7 @@
       setTimeout(function () {
         con.classList.add('power');
         // the N64 starts up on the TV: its boot screen shows the project's name
-        var tv = tier === 'n64' && $('.lay-3:not([hidden]) .tv');
+        var tv = tier === 'n64' && $('.lay-3 .tv');
         if (tv) { $('.tb-title', tv).textContent = c.getAttribute('aria-label') || ''; tv.classList.add('boot'); }
       }, 200);
       setTimeout(function () { flash.classList.add('flash'); }, 200 + cfg.boot);
@@ -322,12 +291,8 @@
     var con = $('.con', overlay), m = $('.mouth', overlay).getBoundingClientRect(); // measured before the console moves
     var conTop = con.getBoundingClientRect().top;
     var clone = c.cloneNode(true);
-    // the flying module does not carry the "already opened" tick
-    clone.querySelectorAll(".done").forEach(function (e) { e.remove(); });
     clone.removeAttribute('href');
     clone.setAttribute('aria-hidden', 'true');
-    var tag = $('.tag', clone);
-    if (tag) tag.remove(); // the shelf tag stays on the shelf, only the module flies
     // the clone leaves the shelf, so carry over the colours the shelf gave it
     var cs = getComputedStyle(c);
     ['--shell', '--cart-cast'].forEach(function (v) { clone.style.setProperty(v, cs.getPropertyValue(v)); });

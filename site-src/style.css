@@ -88,23 +88,13 @@ p{margin:0}
 .cta-pair .px{color:var(--muted);font-size:8px}
 .cta-pair .btn{min-width:220px;justify-content:center}
 
-/* shelf: projects as cartridges standing on shelf planks, one row per cartridge type
-   (N64 main projects, GBA side projects, DS mini-games; shapes further down).
-   Muted slate board in the page's own hue, darker steps of it for planks and shadows.
-   Flat vector style: solid fills, no lighting, dark ink outlines around every part,
-   hard offset shadow (same language as the buttons).
-   12-column grid; each type spans enough columns that every row fills up, so the
-   plank segments under each slot join into one continuous plank. */
-.shelf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:26px;row-gap:150px;padding:48px 30px 136px;border:2px solid var(--ink);background:var(--line)}
-.slot{position:relative;display:flex;justify-content:center;align-items:flex-end;grid-column:span var(--span,3);min-width:0}
-.slot::after{content:"";position:absolute;left:-13px;right:-13px;bottom:-18px;height:14px;background:#133847;border-block:2px solid var(--ink);box-shadow:0 6px 0 #112C3B}
-
+/* cartridges: the drawn modules of the tower shelf (types further down) */
 .cart{--tint:color-mix(in srgb,var(--shell) 72%,#fff);--deep:color-mix(in srgb,var(--shell) 68%,#000);
   display:block;width:var(--w);max-width:100%;text-decoration:none;color:var(--ink)}
 .cart:focus-visible{outline:none}
 /* the drawn module; its size comes from the real module's aspect ratio (--ar) */
 .cart .body{position:relative;z-index:1;display:block;aspect-ratio:var(--ar);transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
-.slot:hover .cart .body,.cart:focus-visible .body{transform:translateY(-12px)}
+.cart:focus-visible .body{transform:translateY(-12px)}
 /* plastic: the filter draws the ink outline around whatever shape ::before is clipped to, then the hard shadow */
 .cart .shell{position:absolute;inset:0;filter:drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)) drop-shadow(6px 6px 0 var(--cart-cast,var(--blue)))}
 .cart .shell::before{content:"";position:absolute;inset:0;background:var(--shell);border-radius:var(--r,0);clip-path:var(--clip,none)}
@@ -113,35 +103,16 @@ p{margin:0}
 .cart .label{position:absolute;overflow:hidden;background:var(--ink);border:2px solid var(--ink);border-radius:var(--lr,4px)}
 .cart:focus-visible .label{outline:3px solid var(--gold);outline-offset:3px}
 .cart .label img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.slot:hover .label img{transform:scale(1.05)}
 .pixel img,img.pixel{image-rendering:pixelated}
 /* insert arrow, moulded below the label */
 .cart .mark{position:absolute;left:50%;width:0;height:0;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--deep)}
-.cart .badge{position:absolute;top:-10px;left:-8px;z-index:2;font:8px var(--f-pixel);text-transform:uppercase;padding:5px 7px;background:var(--blue-hi);color:var(--ink);border:2px solid var(--ink);transform:rotate(-7deg);box-shadow:3px 3px 0 var(--ink)}
-.cart .done{position:absolute;top:-10px;right:-8px;z-index:2;display:none;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--on-gold);font-size:11px;border:2px solid var(--ink);transform:rotate(8deg);box-shadow:3px 3px 0 var(--ink)}
-.cart.explored .done{display:grid}
-/* tower: the "already opened" tick sits on the module's spine in the collection, not on the big module on the TV */
-.lay-3 .tw-back .cart .done{display:none}
+/* the "already opened" tick sits on the module's spine in the collection */
 .sp-end{position:relative}
 .spine .done{position:absolute;left:50%;top:50%;display:none;place-items:center;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
   background:var(--gold);color:var(--on-gold);font-size:8px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
 .spine.explored .done{display:grid}
 .tw-it.t-n64 .spine .done{background:var(--paper)}
 .music-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--line);font-size:26px;color:var(--blue-soft)}
-
-/* shelf tag: a paper price tag clipped to the front edge of the plank, like in a retro game shop.
-   Coloured band = cartridge type and year, then title, kind and team; roles fold out on hover/focus.
-   It hangs from the slot (not the cart), so it stays put when the cartridge lifts. */
-.cart .tag{position:absolute;left:0;right:0;top:calc(100% + 18px);z-index:2;width:min(100%,290px);margin-inline:auto;display:grid;gap:2px;padding:0 10px 9px;background:var(--paper);border:2px solid var(--ink);border-top:0;box-shadow:4px 4px 0 #112C3B;transition:box-shadow .2s}
-.cart .tag::before{content:"";position:absolute;left:12px;right:12px;top:-9px;height:9px;background:linear-gradient(90deg,var(--ink) 0 12px,transparent 12px calc(100% - 12px),var(--ink) calc(100% - 12px))}
-.slot:hover .tag,.cart:focus-visible .tag{box-shadow:4px 4px 0 var(--cart-cast)}
-.cart .tq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;margin:0 -10px 5px;padding:6px 10px 5px;background:var(--shell);border-bottom:2px solid var(--ink);color:var(--ink);font-size:7px;line-height:1}
-.cart .tq span{white-space:nowrap}
-.cart .tag h3{font-size:16px;line-height:1.15;color:var(--ink)}
-.cart .meta{font:10px/1.4 var(--f-mono);color:#515662}
-.cart .roles{display:flex;flex-wrap:wrap;gap:4px;max-height:0;overflow:hidden;transition:max-height .25s,margin .25s}
-.slot:hover .roles,.cart:focus-visible .roles{max-height:64px;margin-top:5px}
-.cart .roles span{font:7px/1 var(--f-pixel);text-transform:uppercase;padding:4px 5px;background:var(--gold);color:var(--on-gold)}
 
 /* insert-into-slot transition (app.js), same flat outlined style */
 .slot-fx{position:fixed;inset:0;z-index:60;pointer-events:none;background:rgba(11,17,32,0);transition:background .25s}
@@ -260,20 +231,10 @@ p{margin:0}
   .nav{display:none}
   .feat-grid,.sheet,.music-grid,.p-body{grid-template-columns:minmax(0,1fr)}
   .pcard{position:static;max-width:420px}
-  .shelf{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 @media (max-width:640px){
   body{font-size:16px}
   .stats{grid-template-columns:minmax(0,1fr)}
-  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:130px;padding:30px 16px 120px}
-  .slot::after{left:-8px;right:-8px}
-  .slot{--span:1}
-  .cart .tag{padding:0 7px 7px}
-  .cart .tq{margin:0 -7px 4px;padding:5px 7px 4px;font-size:6px}
-  .cart .tag h3{font-size:13px}
-  .cart .meta{font-size:8.5px}
-  .cart .roles{display:none}
-  .cart .badge{font-size:7px;padding:5px 6px}
   .cta-pair .btn{min-width:200px}
   .xp .lbl,.xp-bar{display:none}
   .logo span{display:none}
@@ -323,9 +284,6 @@ p{margin:0}
 /* section labels alternate down the page */
 main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.accent{color:var(--blue-hi)}
 
-/* shelf: on hover the cast shadow flips to the other accent */
-.cart .roles span:nth-child(even){background:var(--blue-hi);color:var(--ink)}
-
 /* featured specs and stats: groups alternate between the two accents */
 .specs dt:nth-of-type(even){color:var(--blue-hi)}
 .stat-group:nth-child(even) .pips i.on{background:var(--blue-hi);border-color:var(--blue-hi)}
@@ -347,17 +305,12 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pager a.r:hover{border-color:var(--gold)}
 
 /* ---------- cartridge types (N64 / GBA / DS by importance) ----------
-   One shelf row per type: main projects on top, side projects, then mini-games.
    Proportions follow the real modules (116 x 76.6 mm, 57 x 35 mm, 33 x 35 mm, label areas measured
    from front photos); only the sizes between the types are evened out so small carts stay readable.
    Flat like the rest: solid fills, 2px ink outlines, one hard cast shadow per body. */
-.n-n64{--span:6}.n-gba,.n-ds{--span:4}
 .cart.t-n64{--shell:var(--gold);--cart-cast:var(--blue-hi)}
 .cart.t-gba{--shell:var(--blue-soft);--cart-cast:var(--gold)}
 .cart.t-ds{--shell:#B2C2CA;--cart-cast:#112C3B}
-.slot:hover .cart.t-n64{--cart-cast:var(--gold-deep)}
-.slot:hover .cart.t-gba{--cart-cast:var(--blue-hi)}
-.slot:hover .cart.t-ds{--cart-cast:var(--gold)}
 
 /* N64: traced from a front photo of a PAL Super Mario 64 module (cartridge 538 x 365 px in the photo).
    The whole top edge is one continuous arc, highest in the middle and 16 % lower at the outer edges,
@@ -392,15 +345,6 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .t-ds .label{left:9.7%;right:9.4%;top:5%;bottom:12.8%;--lr:5px}
 .t-ds .mark{bottom:3%;border-width:5px 5px 0;border-top-color:var(--ink)}
 .t-ds .music-art{font-size:20px;gap:4px}
-
-@media (max-width:980px){
-  .n-n64{--span:3}.n-gba,.n-ds{--span:2}
-}
-@media (max-width:640px){
-  .n-n64{--span:2}.n-gba,.n-ds{--span:1}
-  /* keep the real width ratio between GBA and DS when both shrink to half the shelf */
-  .t-gba{--w:100%}.t-ds{--w:58%}
-}
 
 /* while a module is being inserted (body.fx-busy, set by app.js) the page takes no more input */
 .fx-busy *{pointer-events:none!important}
@@ -473,16 +417,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .slot-fx.power .con-ds .tap{animation:blink .5s steps(2) .25s infinite}
 @keyframes blink{0%{opacity:1}100%{opacity:0}}
 
-/* ---------- layout experiments (temporary, see build.mjs shelfLayouts) ---------- */
-.layout-switch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-12px 0 18px}
-.layout-switch .px{color:var(--muted);margin-right:4px}
-.layout-switch button{font:600 14px/1 var(--f-display);padding:8px 12px;color:var(--fg);background:var(--surface);border:2px solid var(--line);cursor:pointer}
-.layout-switch button:hover{border-color:var(--fg)}
-.layout-switch button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);border-color:var(--gold);box-shadow:3px 3px 0 var(--blue-hi)}
-.shelf[hidden],.lay[hidden]{display:none}
+/* ---------- tower shelf ---------- */
 .lay{border:2px solid var(--ink);background:var(--line);overflow:hidden}
 
-/* info card for the hovered module, same paper look as the shelf tags */
+/* info card for the hovered module */
 .pinfo{--shell:#B2C2CA;display:grid;gap:3px;width:260px;padding:0 10px 10px;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 #112C3B;color:var(--ink);text-align:left}
 .pinfo.t-n64{--shell:var(--gold)}.pinfo.t-gba{--shell:var(--blue-soft)}
 .pinfo .tq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;margin:0 -10px 5px;padding:6px 10px 5px;background:var(--shell);border-bottom:2px solid var(--ink);font-size:7px;line-height:1}
@@ -492,39 +430,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pinfo .meta{font:10px/1.4 var(--f-mono);color:#515662}
 .pinfo .sum{font-size:13px;line-height:1.45;color:#2B303B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
-/* 1 · stepped stands: one per type, each module one step higher and further back */
-.lay-1{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:200px 60px;padding:56px 30px 170px}
-.lay-1 .t-n64{--w:230px}.lay-1 .t-gba{--w:170px}.lay-1 .t-ds{--w:104px}
-.stand{display:flex;flex-direction:column;align-items:center;min-width:260px}
-/* body = the stand itself: modules, side frame and front plate; the info card hangs below it */
-.st-body{position:relative;isolation:isolate;display:flex;flex-direction:column}
-/* --step: how much higher each module stands, --dx: how far it moves back to the right (along the stair) */
-.st-n64{--step:58px;--dx:18px}.st-gba{--step:38px;--dx:14px}.st-ds{--step:44px;--dx:12px}
-/* size of a module at rest (same as .lay-1 --w and the module's aspect ratio), for the hit areas */
-.st-n64{--hw:230px;--har:538/365}.st-gba{--hw:170px;--har:57/35}.st-ds{--hw:104px;--har:33/35}
-.st-steps{display:grid;align-items:end;justify-items:start;padding:calc(var(--step) * (var(--n) - 1) + 28px) calc(var(--dx) * (var(--n) - 1) + 26px) 0 14px}
-.st-it{grid-area:1/1;display:flex;flex-direction:column;pointer-events:none;--x:calc(var(--k) * var(--dx));--y:calc(var(--k) * var(--step) * -1)}
-.st-it .cart{pointer-events:none;transform:translate(var(--x),var(--y));transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
-.st-it .cart .body{filter:brightness(calc(1 - var(--k) * .08))}
-/* hovered module comes to the front of the stand, lifts further and grows, so its picture is fully visible
-   even when it stands behind others */
-.st-it .cart{transform-origin:50% 100%}
-.st-it.hl,.st-it:focus-within{z-index:3}
-.st-it.hl .cart,.st-it:focus-within .cart{transform:translate(var(--x),calc(var(--y) - 40px)) scale(1.15)}
-.st-it.hl .cart .body,.st-it:focus-within .cart .body{filter:none}
-/* the pointer only ever meets these: invisible boxes where the modules stand at rest (app.js sets .hl and
-   forwards clicks); the front one lies on top, so each module is hit only where it is visible at rest */
-.st-hit{grid-area:1/1;z-index:4;align-self:end;width:var(--hw);aspect-ratio:var(--har);margin-bottom:8px;cursor:pointer;
-  transform:translate(calc(var(--k) * var(--dx)),calc(var(--k) * var(--step) * -1))}
-/* each module stands on its own tread; tread ends plus their risers draw the stair on the right */
-.st-tread{position:relative;height:10px;width:calc(100% + var(--dx) + 8px);margin-top:-2px;background:var(--ink);border-radius:0 4px 0 0;transform:translate(var(--x),var(--y))}
-.st-tread::after{content:"";position:absolute;right:0;top:0;width:10px;height:calc(var(--k) * var(--step) + 10px);background:var(--ink)}
-.st-plate{position:relative;z-index:2;align-self:stretch;margin-top:-16px;padding:9px 12px 8px;background:var(--ink);border-radius:0 0 6px 6px;text-align:center;color:#B2C2CA}
-.st-n64 .st-plate{color:var(--gold)}.st-gba .st-plate{color:var(--blue-soft)}
-.st-info{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);display:none;z-index:3}
-.st-it.hl .st-info,.st-it:focus-within .st-info,.stand:not(:hover):not(:focus-within) .st-it.front .st-info{display:grid}
-
-/* 3 · tower: modules lie on their side, top edge with the end label (keywords) facing out.
+/* tower: modules lie on their side, top edge with the end label (keywords) facing out.
    app.js sets two states on .tw-it: .out (hover/focus: .tw-fly slides the module out to the right) and,
    once it is out, .turned (.tw-flip turns it over with rotateX to the front side with the info card).
    Leaving: a turned module turns back first and then slides in; one that has not turned yet goes back at once. */
@@ -575,7 +481,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-head::before{left:8px}.tw-head::after{right:8px}
 .tw-head .px{color:var(--gold)}
 .tw-head b{font:700 15px var(--f-display);letter-spacing:.04em;text-transform:uppercase}
-.tw-stack{display:grid;gap:4px;margin-top:16px}
+.tw-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:16px}
 .tw-it{position:relative;height:var(--sh);--shell:#B2C2CA;--sh:32px}
 .tw-it.t-n64{--shell:var(--gold);--sh:54px}.tw-it.t-gba{--shell:var(--blue-soft);--sh:40px}
 .tw-it::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:70px}
@@ -754,7 +660,6 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 @keyframes thunk-room{35%{transform:translateY(3px) scaleY(.97)}}
 
 @media (max-width:760px){
-  .lay-1{padding-bottom:190px}
   .tower{margin:0 auto}
   .tw-it{height:auto}.tw-it::after,.tw-slot{display:none}
   .tw-fly{position:relative;inset:auto;transform:none!important;perspective:none}

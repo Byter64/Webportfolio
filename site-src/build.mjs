@@ -65,8 +65,8 @@ const T = {
     kicker: ['Technical Game Designer', 'Systems · Gameplay · Game Feel'],
     tagline: ['B.Sc. Games Engineering, M.Sc. in Copenhagen.', 'I build systems that feel good to play.'],
     ctaStartCap: 'Open cartridges to earn XP', ctaStart: 'Press start', ctaPdfCap: 'In a rush? Everything on one PDF', ctaPdf: 'Portfolio PDF',
-    shelfTitle: 'Cartridge shelf', shelfCopy: 'Every project at a glance. Hover for roles, open a cartridge for the full story.',
-    team: 'Team', solo: 'Solo', featured: 'Featured', music: 'Music', musicKind: 'Reaper · OSTs & arrangements',
+    shelfTitle: 'Cartridge shelf', shelfCopy: 'Every project at a glance. Point at a cartridge for details, open it for the full story.',
+    team: 'Team', solo: 'Solo', music: 'Music', musicKind: 'Reaper · OSTs & arrangements',
     featLabel: 'Featured cartridge', featCta: 'Read the case study',
     statsLabel: 'Character sheet', statsTitle: 'Stats', statsCopy: 'Every stat is backed by a project. Hover or focus a stat to see where it was used.',
     proven: 'Proven in', cls: 'Class', base: 'Base', origin: 'Origin', quest: 'Quest', perks: 'Perks', years: 'yrs',
@@ -84,8 +84,8 @@ const T = {
     kicker: ['Technischer Game Designer', 'Systeme · Gameplay · Game Feel'],
     tagline: ['B.Sc. Games Engineering, M.Sc. in Kopenhagen.', 'Ich baue Systeme, die sich gut spielen.'],
     ctaStartCap: 'Cartridges öffnen, XP sammeln', ctaStart: 'Press start', ctaPdfCap: 'Wenig Zeit? Alles als PDF', ctaPdf: 'Portfolio-PDF',
-    shelfTitle: 'Cartridge-Regal', shelfCopy: 'Alle Projekte auf einen Blick. Darüberfahren zeigt die Rollen, eine Cartridge öffnet die ganze Geschichte.',
-    team: 'Team', solo: 'Allein', featured: 'Highlight', music: 'Musik', musicKind: 'Reaper · OSTs & Arrangements',
+    shelfTitle: 'Cartridge-Regal', shelfCopy: 'Alle Projekte auf einen Blick. Darüberfahren zeigt Details, eine Cartridge öffnet die ganze Geschichte.',
+    team: 'Team', solo: 'Allein', music: 'Musik', musicKind: 'Reaper · OSTs & Arrangements',
     featLabel: 'Highlight-Cartridge', featCta: 'Zur Fallstudie',
     statsLabel: 'Charakterbogen', statsTitle: 'Werte', statsCopy: 'Jeder Wert ist mit einem Projekt belegt. Darüberfahren oder antippen zeigt, wo er eingesetzt wurde.',
     proven: 'Belegt in', cls: 'Klasse', base: 'Basis', origin: 'Herkunft', quest: 'Quest', perks: 'Perks', years: 'J.',
@@ -160,33 +160,7 @@ function footer(t, rel, lang) {
 }
 
 // ---------- index ----------
-// A project as a cartridge seen from the front, plus a shelf tag hanging from the plank below it.
-// The type (TIER) sets shape, size and colour. The module itself only carries the game's picture:
-// .body is the drawn cartridge (.shell plastic, .d1/.d2 moulded details, .label the picture, .mark insert arrow);
-// .tag holds quest type, year, title, kind/team and (on hover/focus) the roles.
-function cartShell(id, href, art, title, year, meta, roles, extra, lang) {
-  const tr = TIER[id];
-  return `<div class="slot n-${tr}"><a class="cart t-${tr}" href="${href}" data-cart="${id}" data-tier="${tr}">
-<span class="body"><span class="shell" aria-hidden="true"></span><span class="d1" aria-hidden="true"></span><span class="d2" aria-hidden="true"></span>
-<span class="label">${art}</span><span class="mark" aria-hidden="true"></span>${extra}</span>
-<span class="tag">${year ? `<span class="tq px"><span>${year}</span></span>` : '<span class="tq px"></span>'}
-<h3>${title}</h3><span class="meta">${meta}</span><span class="roles">${roles}</span></span></a></div>`;
-}
-function tile(id, t, rel, lang) {
-  if (id === 'music') {
-    const roles = `<span>${lang === 'de' ? 'Komponist' : 'Composer'}</span><span>${lang === 'de' ? 'Arrangeur' : 'Arranger'}</span>`;
-    return cartShell('music', '#music', '<span class="music-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></span>', t.music, '', t.musicKind, roles, '', lang);
-  }
-  const p = proj(id), m = MEDIA[id];
-  const roles = L(p.roles, lang).slice(0, 3).map(r => `<span>${esc(r)}</span>`).join('');
-  const art = m.pixel ? img(m.tile, rel, '', 'pixel') : img(m.tile, rel, '');
-  const meta = `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(teamTxt(p, t))}`;
-  const extra = `${p.featured ? `<span class="badge">${t.featured}</span>` : ''}<span class="done px" aria-hidden="true">✓</span>`;
-  return cartShell(id, projUrl(id, rel), art, esc(p.title), esc(p.year), meta, roles, extra, lang);
-}
-
-// ---------- layout experiments (temporary; switched with the "Layout" buttons, ?layout=0..4) ----------
-// Everything a layout needs to know about one project.
+// A project as a cartridge in the tower shelf. Everything the tower needs to know about one project.
 function info(id, t, rel, lang) {
   const tr = TIER[id], de = lang === 'de';
   if (id === 'music') return { id, tr, href: '#music', title: t.music, year: '',
@@ -199,31 +173,15 @@ function info(id, t, rel, lang) {
     kw: p.tech.map(esc), meta: `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(teamTxt(p, t))} · ${esc(L(p.time, lang))}`,
     sum: esc(L(p.summary, lang)) };
 }
-// just the drawn module as a link (no shelf tag); same markup the insert animation clones
+// just the drawn module as a link; same markup the insert animation clones
 const cartOnly = (g, cls = '') => `<a class="cart t-${g.tr}${cls}" href="${g.href}" data-cart="${g.id}" data-tier="${g.tr}" aria-label="${g.title}">
 <span class="body"><span class="shell" aria-hidden="true"></span><span class="d1" aria-hidden="true"></span><span class="d2" aria-hidden="true"></span>
-<span class="label">${g.art}</span><span class="mark" aria-hidden="true"></span><span class="done px" aria-hidden="true">✓</span></span></a>`;
+<span class="label">${g.art}</span><span class="mark" aria-hidden="true"></span></span></a>`;
 const kwHtml = g => `<span class="kw">${g.kw.map(k => `<span>${k}</span>`).join('')}</span>`;
 // info card shown for the hovered / focused module
 const infoCard = (g, cls = '', more = true) => `<div class="pinfo t-${g.tr} ${cls}" aria-hidden="true"><span class="tq px">${g.year ? `<span>${g.year}</span>` : ''}</span>
 <b class="tt">${g.title}</b>${kwHtml(g)}${more ? `<span class="meta">${g.meta}</span><span class="sum">${g.sum}</span>` : ''}</div>`;
-const byTier = (all, tr) => all.filter(g => g.tr === tr);
-
-// 1 · stepped stand per type: each module stands one step higher and further back than the one before
-function layoutSteps(all, t, lang) {
-  return ['n64', 'gba', 'ds'].map(tr => {
-    const gs = byTier(all, tr), n = gs.length;
-    // back to front in the DOM so the front module paints on top
-    const items = gs.map((g, i) => ({ g, k: i })).reverse()
-      .map(({ g, k }) => `<div class="st-it${k === 0 ? ' front' : ''}" data-k="${k}" style="--k:${k}">${cartOnly(g)}<span class="st-tread" aria-hidden="true"></span>${infoCard(g, 'st-info', false)}</div>`).join('');
-    // fixed hit areas in the resting positions, above all modules: a lifted, enlarged module never covers the others
-    const hits = gs.map((g, k) => k).reverse().map(k => `<span class="st-hit" data-k="${k}" style="--k:${k}" aria-hidden="true"></span>`).join('');
-    return `<div class="stand st-${tr}" style="--n:${n}"><div class="st-body"><div class="st-steps">${items}${hits}</div>
-<div class="st-plate" aria-hidden="true"></div></div></div>`;
-  }).join('');
-}
-
-// 3 · tower: modules lie on their side, top edge with its end label (keywords) facing out.
+// tower: modules lie on their side, top edge with its end label (keywords) facing out.
 // Hover/focus: the module slides out of the tower to the right, then turns over to show its front and the info.
 // .tw-fly carries the slide, .tw-flip the turn; .sp is the top edge, .tw-back the module's front side.
 // .tw-infobox is the info card: it does not fly or turn, it appears at once on the stage under the module.
@@ -242,16 +200,8 @@ function layoutTower(all, t, lang) {
 <div class="room-con rc-ds" data-room-con="ds" aria-hidden="true"><span class="mouth"></span><svg class="rc-svg" viewBox="372 39 536 560" preserveAspectRatio="none"><path class="d-shell" d="M375 338 H905 Q908 338 908 341 V586 Q908 598 896 598 H384 Q372 598 372 586 V341 Q372 338 375 338 Z"/><rect class="d-frame" x="494" y="350" width="286" height="216" rx="4"/><path class="d-btn" d="M420 398 H446 V423 H471 V449 H446 V474 H420 V449 H395 V423 H420 Z"/><circle class="d-btn" cx="845" cy="393" r="14"/><circle class="d-btn" cx="815" cy="424" r="14"/><circle class="d-btn" cx="875" cy="424" r="14"/><circle class="d-btn" cx="845" cy="455" r="14"/><circle class="d-dark" cx="805" cy="523" r="7"/><circle class="d-dark" cx="805" cy="554" r="7"/><path class="d-shell" d="M384 40 H896 Q908 40 908 52 V295 Q908 298 905 298 H375 Q372 298 372 295 V52 Q372 40 384 40 Z"/><rect class="d-frame" x="500" y="66" width="280" height="216" rx="4"/><circle class="d-hole" cx="416" cy="168" r="3.2"/><circle class="d-hole" cx="416" cy="188" r="3.2"/><circle class="d-hole" cx="436" cy="168" r="3.2"/><circle class="d-hole" cx="436" cy="188" r="3.2"/><circle class="d-hole" cx="456" cy="168" r="3.2"/><circle class="d-hole" cx="456" cy="188" r="3.2"/><circle class="d-hole" cx="824" cy="168" r="3.2"/><circle class="d-hole" cx="824" cy="188" r="3.2"/><circle class="d-hole" cx="844" cy="168" r="3.2"/><circle class="d-hole" cx="844" cy="188" r="3.2"/><circle class="d-hole" cx="864" cy="168" r="3.2"/><circle class="d-hole" cx="864" cy="188" r="3.2"/><rect class="d-dark" x="372" y="300" width="536" height="40" rx="20"/></svg><span class="rc-scr t"><span class="logo-ys">YS</span></span><span class="rc-scr b"><span class="ds-tap"></span></span></div></div>`;
 }
 
-function shelfLayouts(t, rel, lang) {
-  const all = SHELF.map(id => info(id, t, rel, lang));
-  const names = lang === 'de'
-    ? [[0, 'Aktuell · Regalbretter'], [1, '1 · Treppe'], [3, '3 · Turm']]
-    : [[0, 'Current · shelf planks'], [1, '1 · Steps'], [3, '3 · Tower']];
-  const bar = `<div class="layout-switch" role="group" aria-label="Shelf layout (comparison, temporary)"><span class="px">Layout</span>${names.map(([i, n]) => `<button type="button" data-layout-set="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>`;
-  return `${bar}
-<div class="shelf" data-layout="0">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
-<div class="lay lay-1" data-layout="1" hidden>${layoutSteps(all, t, lang)}</div>
-<div class="lay lay-3" data-layout="3" hidden>${layoutTower(all, t, lang)}</div>`;
+function shelf(t, rel, lang) {
+  return `<div class="lay lay-3">${layoutTower(SHELF.map(id => info(id, t, rel, lang)), t, lang)}</div>`;
 }
 
 function statsHtml(t, rel, lang) {
@@ -287,7 +237,7 @@ ${hud(t, rel, home, altHref)}
 
 <section id="shelf" class="sec"><div class="wrap">
   <div class="sec-head"><h2>${t.shelfTitle}</h2><p>${t.shelfCopy}</p></div>
-  ${shelfLayouts(t, rel, lang)}
+  ${shelf(t, rel, lang)}
 </div></section>
 
 <section class="sec feat"><div class="wrap feat-grid">
