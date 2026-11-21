@@ -1,0 +1,9 @@
+key: wuehans-photo-2
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/wuehans-photo-2.webp
+alt:
+  en: wuehans photo 2
+  de: wuehans photo 2
+pixel: false

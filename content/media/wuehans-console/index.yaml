@@ -1,0 +1,9 @@
+key: wuehans-console
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/wuehans-console.webp
+alt:
+  en: wuehans console
+  de: wuehans console
+pixel: false

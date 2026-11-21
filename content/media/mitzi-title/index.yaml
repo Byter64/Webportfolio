@@ -1,0 +1,9 @@
+key: mitzi-title
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/mitzi-title.webp
+alt:
+  en: mitzi title
+  de: mitzi title
+pixel: false

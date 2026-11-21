@@ -1,0 +1,9 @@
+key: tony-plan
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/tony-plan.webp
+alt:
+  en: tony plan
+  de: tony plan
+pixel: false

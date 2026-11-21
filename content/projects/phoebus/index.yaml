@@ -1,0 +1,60 @@
+key: phoebus
+name: The Phoebus Cartell
+visible: true
+order: 50
+cartridgeType: gba
+year: "2026"
+time:
+  en: 2 days
+  de: 2 Tage
+team: 3
+kind:
+  en: Unity · Prototype · KADK
+  de: Unity · Prototyp · KADK
+tech:
+  - Unity
+  - C#
+  - WebGL
+roles:
+  en:
+    - Core idea
+    - Gameplay loop
+    - Controls
+    - Visuals
+  de:
+    - Grundidee
+    - Gameplay-Loop
+    - Steuerung
+    - Grafiken
+summary:
+  en: You work for the light-bulb cartel. Shoot out as many bulbs as you can so
+    people buy new ones, but never in a room where someone is watching.
+  de: Man arbeitet für das Glühbirnenkartell. Möglichst viele Birnen
+    kaputtschießen, damit neue gekauft werden, aber nie in einem Raum, in dem
+    jemand ist.
+credits:
+  en: Dimitrios Stylianos Gounaridis, Martin Jacobsen, Yannik Stamm
+  de: Dimitrios Stylianos Gounaridis, Martin Jacobsen, Yannik Stamm
+storyType: review
+sections:
+  - key: section-1
+    heading:
+      en: History as a game mechanic.
+      de: Geschichte als Spielmechanik.
+    useForHighlight: false
+  - key: section-2
+    heading:
+      en: Two days, one loop.
+      de: Zwei Tage, ein Loop.
+    useForHighlight: false
+cover: phoebus-gameplay
+hero: phoebus-gameplay
+highlightImage: null
+gallery: []
+specs: []
+links:
+  - label:
+      en: Play in browser
+      de: Play in browser
+    url: https://byter64.itch.io/the-phoebus-cartell
+    primary: true

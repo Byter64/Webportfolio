@@ -1,0 +1,21 @@
+---
+import '../styles/global.css';
+interface Props { html: string; noindex?: boolean }
+const {html,noindex=false}=Astro.props;
+const lang=html.match(/<html lang="([^"]+)"/)?.[1]||'en';
+const head=html.match(/<head>([\s\S]*?)<\/head>/)?.[1].replace(/<script defer[^>]*><\/script>/,'').replace(/<link rel="stylesheet"[^>]*>/g,'')||'';
+const body=html.match(/<body[^>]*>([\s\S]*?)<\/body>/)?.[1]||'';
+const page=html.match(/data-page="([^"]+)"/)?.[1];
+const project=html.match(/data-project="([^"]+)"/)?.[1];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Fragment set:html={head} />
+    {noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body data-lang={lang} data-page={page} data-project={project}>
+    <Fragment set:html={body} />
+    <script src="../scripts/app.js"></script>
+  </body>
+</html>

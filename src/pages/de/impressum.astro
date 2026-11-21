@@ -1,0 +1,8 @@
+---
+import Page from '../../components/Page.astro';
+import {loadContent} from '../../lib/content';
+import {createPages} from '../../lib/pages';
+const c=await loadContent();
+const html=createPages(c,'de').legalPage();
+---
+<Page html={html} />

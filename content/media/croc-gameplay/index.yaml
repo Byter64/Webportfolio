@@ -1,0 +1,9 @@
+key: croc-gameplay
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/croc-gameplay.webp
+alt:
+  en: croc gameplay
+  de: croc gameplay
+pixel: false

@@ -1,6 +1,6 @@
 # Rohmaterial, zu groß fürs Repo (Web-Versionen landen in media/)
-TonyBlob_Build/
-WueHans/
+/TonyBlob_Build/
+/WueHans/
 Yannik.jpeg
 
 # Render-Zwischenstände
@@ -8,6 +8,12 @@ showcase_out/
 *.ARW
 
 # Build-Ausgabe und Rohbilder
-site/
+/site/
 media/raw/
 Freundliches*.png
+
+node_modules/
+.astro/
+playwright-report/
+test-results/
+dist/

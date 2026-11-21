@@ -1,0 +1,48 @@
+visible: true
+order: 80
+cartridgeType: ds
+summary:
+  en: Music in the style of video games, mostly for video games, plus orchestral
+    and piano arrangements.
+  de: Musik im Stil von Videospielen, meist für Videospiele, dazu Orchester- und
+    Klavier-Arrangements.
+keywords:
+  en:
+    - Reaper
+    - Composition
+    - Arrangements
+  de:
+    - Reaper
+    - Komposition
+    - Arrangements
+links:
+  - label:
+      en: Crocodile Invasion OST
+      de: Crocodile Invasion OST
+    url: https://youtu.be/vR241HJ-DG0
+    primary: false
+  - label:
+      en: Tony Blob's Pro Bouncer OST
+      de: Tony Blob's Pro Bouncer OST
+    url: https://www.youtube.com/watch?v=2d14ZWxVkBs
+    primary: false
+  - label:
+      en: Bowser's Inside Story – In The Final (orchestral)
+      de: Bowser's Inside Story – In The Final (orchestral)
+    url: https://www.youtube.com/watch?v=M6DZFPn9jDU
+    primary: false
+  - label:
+      en: Skylanders – Rumbletown (piano)
+      de: Skylanders – Rumbletown (piano)
+    url: https://www.youtube.com/watch?v=T-kaeOyEeH8
+    primary: false
+  - label:
+      en: Kirby's Dreamland medley (strings + piano)
+      de: Kirby's Dreamland medley (strings + piano)
+    url: https://www.youtube.com/watch?v=0TqLxuXdzoU
+    primary: false
+  - label:
+      en: SoundCloud
+      de: SoundCloud
+    url: https://soundcloud.com/user-569467534
+    primary: false

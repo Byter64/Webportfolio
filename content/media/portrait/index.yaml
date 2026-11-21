@@ -1,0 +1,9 @@
+key: portrait
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/portrait.webp
+alt:
+  en: portrait
+  de: portrait
+pixel: false

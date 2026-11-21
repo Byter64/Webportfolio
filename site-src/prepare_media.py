@@ -1,10 +1,10 @@
-# Converts raw project media into web-ready WebP files in site-src/public/img.
+# Converts raw project media into web-ready WebP files in public/assets/img.
 # Run from the repo root: python site-src/prepare_media.py   (needs Pillow; raw folders are gitignored)
 import os, shutil
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "site-src", "public", "img")
+OUT = os.path.join(ROOT, "public", "assets", "img")
 os.makedirs(OUT, exist_ok=True)
 PROMO = os.path.join(ROOT, "WueHans", "Promo", "Promomaterial")
 RAW = os.path.join(ROOT, "media", "raw")

@@ -1,0 +1,9 @@
+key: mitzi-cover
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/mitzi-cover.webp
+alt:
+  en: mitzi cover
+  de: mitzi cover
+pixel: false

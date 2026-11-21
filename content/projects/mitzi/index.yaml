@@ -1,0 +1,81 @@
+key: mitzi
+name: Mitzi the Batective
+visible: true
+order: 40
+cartridgeType: gba
+year: 2025/26
+time:
+  en: 3 weeks
+  de: 3 Wochen
+team: 3
+kind:
+  en: Unity · Semester project · KADK
+  de: Unity · Semesterprojekt · KADK
+tech:
+  - Unity
+  - C#
+  - WebGL
+roles:
+  en:
+    - Character controller
+    - Inventory
+    - Music
+    - Dialogue supervision
+  de:
+    - Character Controller
+    - Inventar
+    - Musik
+    - Betreuung Dialogsystem
+summary:
+  en: A bat new to the barn turns detective to find out who stole the eldest's
+    scarf. Walk, climb, glide and borrow other animals' bodies.
+  de: Eine Fledermaus, neu in der Scheune, ermittelt, wer den Schal des Ältesten
+    gestohlen hat. Laufen, klettern, gleiten und andere Tiere übernehmen.
+credits:
+  en: Yannik Stamm (player controller, inventory, music) · Ditta Gémes (3D/2D art,
+    animation, dialogue) · Lluc Gauxachs (dialogue system, shaders, narrative
+    and level design)
+  de: Yannik Stamm (Player Controller, Inventar, Musik) · Ditta Gémes (3D/2D-Art,
+    Animation, Dialoge) · Lluc Gauxachs (Dialogsystem, Shader, Narrative und
+    Level Design)
+storyType: review
+sections:
+  - key: section-1
+    heading:
+      en: A controller that does four jobs.
+      de: Ein Controller, vier Aufgaben.
+    useForHighlight: false
+  - key: section-2
+    heading:
+      en: Animal-Crossing chatter.
+      de: Gebrabbel wie bei Animal Crossing.
+    useForHighlight: false
+  - key: section-3
+    heading:
+      en: Teaching on the side.
+      de: Nebenbei unterrichten.
+    useForHighlight: false
+cover: mitzi-title
+hero: mitzi-title
+highlightImage: null
+gallery:
+  - media: mitzi-cover
+    caption:
+      en: Key art.
+      de: Key Art.
+  - media: mitzi-character
+    caption:
+      en: One of the barn’s residents.
+      de: Eine Bewohnerin der Scheune.
+specs: []
+links:
+  - label:
+      en: Play in browser
+      de: Play in browser
+    url: https://byter64.itch.io/mitzi-the-bat
+    primary: true
+  - label:
+      en: Gameplay
+      de: Gameplay
+    url: https://www.youtube.com/watch?v=-RWA4pu_Jvg
+    primary: false

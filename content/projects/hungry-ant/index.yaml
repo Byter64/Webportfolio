@@ -1,0 +1,73 @@
+key: hungry-ant
+name: Hungry Hungry Ant
+visible: true
+order: 60
+cartridgeType: ds
+year: "2024"
+time:
+  en: 48 hours
+  de: 48 Stunden
+team: 2
+kind:
+  en: Unity · Franken Game Jam 2024 · Theme “End Where You Started”
+  de: Unity · Franken Game Jam 2024 · Thema „End Where You Started“
+tech:
+  - Unity
+  - C#
+  - WebGL
+roles:
+  en:
+    - Puzzle design
+    - Level design
+    - Paper prototype
+    - Programming
+  de:
+    - Rätseldesign
+    - Level Design
+    - Papierprototyp
+    - Programmierung
+summary:
+  en: You never control the ant. Place arrows and stones, press start, and hope
+    she collects every leaf and makes it back to the colony.
+  de: Die Ameise steuert man nie selbst. Pfeile und Steine setzen, Start drücken
+    und hoffen, dass sie jedes Blatt einsammelt und zurück zum Bau findet.
+credits:
+  en: Yannik Stamm & Miklas Neely
+  de: Yannik Stamm & Miklas Neely
+storyType: review
+sections:
+  - key: section-1
+    heading:
+      en: The theme is the win condition.
+      de: Das Thema ist die Siegbedingung.
+    useForHighlight: false
+  - key: section-2
+    heading:
+      en: Level design on paper.
+      de: Level Design auf Papier.
+    useForHighlight: false
+cover: ant-cover
+hero: ant-gameplay
+highlightImage: null
+gallery:
+  - media: ant-cover
+    caption:
+      en: Title screen.
+      de: Titelbild.
+specs: []
+links:
+  - label:
+      en: Play in browser
+      de: Play in browser
+    url: https://miggli.itch.io/hungry-hungry-ant
+    primary: true
+  - label:
+      en: Gameplay
+      de: Gameplay
+    url: https://youtu.be/VfeMmp9UzM8
+    primary: false
+  - label:
+      en: Jam entry
+      de: Jam entry
+    url: https://itch.io/jam/franken-game-jam-2024/rate/3115697
+    primary: false

@@ -1,0 +1,104 @@
+import { createReader } from '@keystatic/core/reader';
+import Markdoc from '@markdoc/markdoc';
+import fs from 'node:fs';
+import path from 'node:path';
+import config from '../../keystatic.config';
+export const reader = createReader(process.cwd(), config);
+export const esc = (s: unknown) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+export const localized = (value: any, lang: string): any => {
+    if (!value || typeof value !== 'object' || Array.isArray(value))
+        return value ?? '';
+    const candidate = value[lang];
+    return (typeof candidate === 'string' ? candidate.trim() : Array.isArray(candidate) ? (candidate.length ? candidate : null) : candidate) || value.en || '';
+};
+export const projectUrl = (id: string, lang: string) => `${lang === 'de' ? '/de' : ''}/projects/${id}.html`;
+export const homeUrl = (lang: string) => lang === 'de' ? '/de/index.html' : '/index.html';
+export const sortProjects = <T extends {
+    id: string;
+    order: number;
+}>(projects: T[]) => [...projects].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id, 'en'));
+export const visibleProjects = (projects: any[]) => sortProjects(projects.filter(p => p.visible));
+export const safeJson = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
+function rich(value: any, fallback?: any) {
+    if (!value?.node || !Markdoc.renderers.html(Markdoc.transform(value.node)).replace(/<[^>]*>/g, '').trim())
+        value = fallback;
+    if (!value?.node)
+        return '';
+    const errors = Markdoc.validate(value.node);
+    if (errors.length)
+        throw new Error('Ungültiger Markdoc-Text: ' + JSON.stringify(errors));
+    return Markdoc.renderers.html(Markdoc.transform(value.node));
+}
+export async function loadContent() {
+    const [projectEntries, mediaEntries, site, skills, music, legal, ui] = await Promise.all([
+        reader.collections.projects.all({ resolveLinkedFiles: true }), reader.collections.media.all(),
+        reader.singletons.site.read(), reader.singletons.skills.read(), reader.singletons.music.read(),
+        reader.singletons.legal.read({ resolveLinkedFiles: true }), reader.singletons.interface.read(),
+    ]);
+    if (!site || !skills || !music || !legal || !ui)
+        throw new Error('Eine Einstellungsseite fehlt.');
+    const warnings: string[] = [];
+    const file = (field: any, where: string, required = true) => {
+        const raw = field?.value;
+        if (!raw) {
+            if (required)
+                throw new Error(where + ': Datei fehlt');
+            return '';
+        }
+        const url = field.discriminant === 'existing' ? '/' + raw.replaceAll('\\', '/').replace(/^public\//, '') : raw;
+        const absolute = path.resolve('public', '.' + url);
+        if (!url.startsWith('/assets/') || !absolute.startsWith(path.resolve('public') + path.sep) || !fs.existsSync(absolute))
+            throw new Error(where + ': Datei nicht gefunden: ' + url);
+        return url;
+    };
+    const media = Object.fromEntries(mediaEntries.map(({ slug, entry: m }) => [slug, { ...m, id: slug,
+            url: m.kind === 'image' ? file(m.image, slug) : m.kind === 'pdf' ? file(m.pdf, slug) : file(m.mp4, slug),
+            webmUrl: m.kind === 'video' ? file(m.webm, slug, false) : '',
+        }]));
+    const asset = (id: string, types: string[], where: string) => { const m = media[id]; if (!m || !types.includes(m.kind))
+        throw new Error(where + ': ungültige Medienreferenz ' + id); return m; };
+    for (const m of Object.values(media) as any[])
+        if (m.kind === 'video')
+            m.posterUrl = asset(m.poster, ['image'], m.id).url;
+    const projects = sortProjects(projectEntries.map(({ slug, entry: p }) => {
+        const where = 'content/projects/' + slug;
+        if (!/^[a-z0-9-]+$/.test(slug))
+            throw new Error(where + ': ungültige ID');
+        if (!p.summary.en.trim())
+            throw new Error(where + ': englische Zusammenfassung fehlt');
+        if (p.sections.filter(s => s.useForHighlight).length > 1)
+            throw new Error(where + ': mehrere Highlight-Abschnitte');
+        const keys = new Set();
+        const sections = p.sections.map(s => {
+            if (keys.has(s.key))
+                throw new Error(where + ': doppelte Abschnitt-ID ' + s.key);
+            keys.add(s.key);
+            if (!rich(s.bodyEn))
+                throw new Error(where + '/' + s.key + ': englischer Text fehlt');
+            if (!rich(s.bodyDe))
+                warnings.push(where + '/' + s.key + ': Deutsch verwendet Englisch');
+            return { ...s, html: { en: rich(s.bodyEn), de: rich(s.bodyDe, s.bodyEn) }, fallbackDe: !rich(s.bodyDe) };
+        });
+        return { ...p, id: slug, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), highlightAsset: p.highlightImage ? asset(p.highlightImage, ['image'], where) : null,
+            gallery: p.gallery.map(g => ({ ...g, asset: asset(g.media, ['image', 'video'], where) })) };
+    }));
+    const active = visibleProjects(projects);
+    const activeIds = new Set(active.map(p => p.id));
+    const allIds = new Set(projects.map(p => p.id));
+    const cleanSkills = { ...skills, groups: skills.groups.map(g => ({ ...g, items: g.items.map(s => ({ ...s, proof: s.proof.filter(id => { if (!allIds.has(id))
+                    warnings.push('Skill-Beleg fehlt: ' + id); return activeIds.has(id); }) })) })) };
+    const featured = active.find(p => p.id === site.featuredProject) || null;
+    if (site.featuredProject && !featured)
+        warnings.push('Highlight nicht öffentlich verfügbar: ' + site.featuredProject);
+    const badgeIds = new Set(ui.achievements.map(a => a.id));
+    for (const p of projects)
+        if (p.badge?.id) {
+            if (badgeIds.has(p.badge.id))
+                throw new Error('Doppelte Achievement-ID: ' + p.badge.id);
+            badgeIds.add(p.badge.id);
+        }
+    asset(site.portrait, ['image'], 'Porträt');
+    asset(site.pdf, ['pdf'], 'Portfolio-PDF');
+    asset(site.socialImage, ['image'], 'SEO-Bild');
+    return { projects, active, media, site, skills: cleanSkills, music, legal: { ...legal, html: { en: rich(legal.bodyEn), de: rich(legal.bodyDe, legal.bodyEn) } }, ui, featured, warnings };
+}

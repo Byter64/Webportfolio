@@ -1,0 +1,9 @@
+key: wuehans-cowshooter
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/wuehans-cowshooter.webp
+alt:
+  en: wuehans cowshooter
+  de: wuehans cowshooter
+pixel: false

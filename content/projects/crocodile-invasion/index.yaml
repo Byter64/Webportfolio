@@ -1,0 +1,88 @@
+key: crocodile-invasion
+name: Crocodile Invasion
+visible: true
+order: 30
+cartridgeType: gba
+year: 2023–2024
+time:
+  en: Sep 2023 – Jul 2024
+  de: Sep 2023 – Jul 2024
+team: 1
+kind:
+  en: C++ / OpenGL · Custom engine · Local co-op · University
+  de: C++ / OpenGL · Eigene Engine · Lokaler Koop · Uni
+tech:
+  - C++17
+  - OpenGL
+  - GLFW
+  - GLM
+  - TinyGLTF
+  - CMake
+roles:
+  en:
+    - Solo
+    - Engine
+    - Game design
+    - Enemy design
+  de:
+    - Solo
+    - Engine
+    - Game Design
+    - Gegnerdesign
+summary:
+  en: A two-player dungeon shooter on a custom C++ engine. Two crocodiles raid a
+    five-level dungeon, and most enemies are built to be beaten together.
+  de: Ein Dungeon-Shooter für zwei Spieler auf eigener C++-Engine. Zwei Krokodile
+    plündern einen Dungeon mit fünf Ebenen, und die meisten Gegner sind auf
+    Teamwork ausgelegt.
+credits:
+  en: Yannik Stamm (solo)
+  de: Yannik Stamm (allein)
+storyType: review
+sections:
+  - key: section-1
+    heading:
+      en: Enemies that force a conversation.
+      de: Gegner, die zum Reden zwingen.
+    useForHighlight: false
+  - key: section-2
+    heading:
+      en: Greed has a clock.
+      de: Gier mit Uhr.
+    useForHighlight: false
+  - key: section-3
+    heading:
+      en: Built from nothing.
+      de: Aus dem Nichts gebaut.
+    useForHighlight: false
+  - key: section-4
+    heading:
+      en: Mod it with Paint.
+      de: Modden mit Paint.
+    useForHighlight: false
+cover: croc-gameplay
+hero: croc-gameplay
+highlightImage: null
+gallery: []
+specs: []
+links:
+  - label:
+      en: Play on itch.io
+      de: Play on itch.io
+    url: https://byter64.itch.io/crocodile-invasion
+    primary: true
+  - label:
+      en: Source
+      de: Source
+    url: https://github.com/Byter64/GameLab3
+    primary: false
+  - label:
+      en: Gameplay
+      de: Gameplay
+    url: https://youtu.be/X1_4EwguKQA
+    primary: false
+  - label:
+      en: OST
+      de: OST
+    url: https://youtu.be/vR241HJ-DG0
+    primary: false

@@ -1,0 +1,9 @@
+key: wuehans-jam-poster
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/wuehans-jam-poster.webp
+alt:
+  en: wuehans jam poster
+  de: wuehans jam poster
+pixel: false

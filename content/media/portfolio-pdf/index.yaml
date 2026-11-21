@@ -1,0 +1,8 @@
+key: portfolio-pdf
+kind: pdf
+pdf:
+  discriminant: existing
+  value: public/assets/Yannik-Stamm-Portfolio.pdf
+alt:
+  en: Portfolio PDF
+  de: Portfolio PDF

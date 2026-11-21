@@ -1,0 +1,9 @@
+key: wuehans-talk
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/wuehans-talk.webp
+alt:
+  en: wuehans talk
+  de: wuehans talk
+pixel: false

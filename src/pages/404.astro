@@ -1,0 +1,8 @@
+---
+import Page from '../components/Page.astro';
+import {loadContent,esc} from '../lib/content';
+import {createPages} from '../lib/pages';
+const c=await loadContent(), pages=createPages(c,'en');
+const html=pages.notFoundPage();
+---
+<Page html={html} noindex />

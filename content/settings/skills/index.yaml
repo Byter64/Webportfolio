@@ -1,0 +1,150 @@
+groups:
+  - name:
+      en: Languages & Engines
+      de: Sprachen & Engines
+    items:
+      - name:
+          en: Unity / C#
+          de: Unity / C#
+        lv: 8
+        years: 6
+        proof:
+          - mitzi
+          - tony-blob
+          - hungry-ant
+          - phoebus
+          - cityplan
+      - name:
+          en: C++
+          de: C++
+        lv: 7
+        years: 3
+        proof:
+          - crocodile-invasion
+          - wuehans
+      - name:
+          en: OpenGL
+          de: OpenGL
+        lv: 4
+        years: 1
+        proof:
+          - crocodile-invasion
+      - name:
+          en: SystemVerilog / FPGA
+          de: SystemVerilog / FPGA
+        lv: 6
+        proof:
+          - wuehans
+  - name:
+      en: Design
+      de: Design
+    items:
+      - name:
+          en: Systems & gameplay programming
+          de: Systeme & Gameplay-Programmierung
+        lv: 8
+        proof:
+          - mitzi
+          - crocodile-invasion
+          - tony-blob
+      - name:
+          en: Game feel & character control
+          de: Game Feel & Charaktersteuerung
+        lv: 8
+        proof:
+          - tony-blob
+          - mitzi
+      - name:
+          en: Enemy & co-op design
+          de: Gegner- & Koop-Design
+        lv: 6
+        proof:
+          - crocodile-invasion
+      - name:
+          en: Rapid prototyping
+          de: Rapid Prototyping
+        lv: 7
+        proof:
+          - phoebus
+          - cityplan
+          - hungry-ant
+      - name:
+          en: Playtesting & paper prototypes
+          de: Playtesting & Papierprototypen
+        lv: 6
+        proof:
+          - hungry-ant
+  - name:
+      en: Tech & Tools
+      de: Technik & Tools
+    items:
+      - name:
+          en: Engine architecture (ECS)
+          de: Engine-Architektur (ECS)
+        lv: 7
+        proof:
+          - crocodile-invasion
+      - name:
+          en: Tools & SDKs
+          de: Tools & SDKs
+        lv: 6
+        proof:
+          - wuehans
+          - crocodile-invasion
+      - name:
+          en: Blender
+          de: Blender
+        lv: 3
+        years: 1
+        proof: []
+      - name:
+          en: Reaper
+          de: Reaper
+        lv: 7
+        years: 5
+        proof:
+          - tony-blob
+          - crocodile-invasion
+          - mitzi
+      - name:
+          en: Audacity
+          de: Audacity
+        lv: 5
+        years: 4
+        proof:
+          - mitzi
+  - name:
+      en: Team
+      de: Team
+    items:
+      - name:
+          en: Project lead
+          de: Projektleitung
+        lv: 7
+        proof:
+          - wuehans
+      - name:
+          en: Mentoring & code review
+          de: Betreuung & Code-Review
+        lv: 5
+        proof:
+          - mitzi
+      - name:
+          en: Running a game jam
+          de: Gamejam organisieren
+        lv: 5
+        proof:
+          - wuehans
+perks:
+  en:
+    - Team-oriented & goal-driven
+    - "Interdisciplinary: 3D, levels, music, sound"
+    - German (native)
+    - English (fluent)
+    - Learning Danish
+  de:
+    - Teamorientiert & zielstrebig
+    - "Interdisziplinär: 3D, Level, Musik, Sound"
+    - Deutsch (Muttersprache)
+    - Englisch (fließend)
+    - Lernt Dänisch

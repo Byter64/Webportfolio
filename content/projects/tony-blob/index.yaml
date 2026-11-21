@@ -1,0 +1,111 @@
+key: tony-blob
+name: Tony Blob's Pro Bouncer
+visible: true
+order: 20
+cartridgeType: n64
+year: "2023"
+time:
+  en: 2 weeks
+  de: 2 Wochen
+team: 2
+kind:
+  en: Unity · IGU Summer Jam 2023 · Theme “Change”
+  de: Unity · IGU Summer Jam 2023 · Thema „Change“
+tech:
+  - Unity
+  - C#
+  - Reaper
+roles:
+  en:
+    - Player movement
+    - Bounce mode
+    - Design
+    - Music
+  de:
+    - Spielerbewegung
+    - Bounce-Modus
+    - Design
+    - Musik
+summary:
+  en: Bounce through a toy-box sandbox and finish more tasks than you have time
+    for. The tasks reshuffle every minute.
+  de: Durch einen Sandkasten im Spielzeugformat hüpfen und mehr Aufgaben
+    erledigen, als Zeit ist. Jede Minute wechseln die Aufgaben.
+credits:
+  en: "Programming & design: Yannik Stamm & Miklas Neely · Music: Yannik Stamm ·
+    Art: Miklas Neely"
+  de: "Programmierung & Design: Yannik Stamm & Miklas Neely · Musik: Yannik Stamm
+    · Art: Miklas Neely"
+storyType: review
+sections:
+  - key: section-1
+    heading:
+      en: The menu is the tutorial.
+      de: Das Menü ist das Tutorial.
+    useForHighlight: false
+  - key: section-2
+    heading:
+      en: Bounce mode is the hook.
+      de: Der Bounce-Modus trägt das Spiel.
+    useForHighlight: false
+  - key: section-3
+    heading:
+      en: A toy box under time pressure.
+      de: Spielzeugkiste unter Zeitdruck.
+    useForHighlight: false
+  - key: section-4
+    heading:
+      en: Jam humour, done with a straight face.
+      de: Gamejam-Humor mit ernster Miene.
+    useForHighlight: false
+cover: tony-title
+hero: tonyblob-showreel
+highlightImage: null
+heroCaption:
+  en: "Showcase capture: camera and route in most shots are scripted with a custom
+    mod; the cannon shot uses the game’s real physics."
+  de: "Showcase-Aufnahmen: Kamera und Route sind in den meisten Szenen per eigenem
+    Mod gescriptet, die Kanonen-Szene nutzt die echte Spielphysik."
+gallery:
+  - media: tony-orbit
+    caption:
+      en: "The sandbox: a chain-link pen in an oversized living room."
+      de: "Der Sandkasten: ein Drahtgehege in einem riesigen Wohnzimmer."
+  - media: tony-slowmo
+    caption:
+      en: Squash and stretch in slow motion.
+      de: Squash & Stretch in Zeitlupe.
+  - media: tony-cannon
+    caption:
+      en: Two cannons in a row send Tony across the room.
+      de: Zwei Kanonen schicken Tony quer durch den Raum.
+  - media: tony-plan
+    caption:
+      en: Level layout from above.
+      de: Das Level von oben.
+specs: []
+links:
+  - label:
+      en: Play on itch.io
+      de: Play on itch.io
+    url: https://miggli.itch.io/tony-blobs-pro-bouncer
+    primary: true
+  - label:
+      en: Gameplay
+      de: Gameplay
+    url: https://www.youtube.com/watch?v=PJgUzdxnO3s
+    primary: false
+  - label:
+      en: OST
+      de: OST
+    url: https://www.youtube.com/watch?v=2d14ZWxVkBs
+    primary: false
+badge:
+  id: bounce
+  icon: ●
+  title:
+    en: Bounce Master
+    de: Bounce-Meister
+  hint:
+    en: Open Tony Blob’s Pro Bouncer
+    de: Tony Blob’s Pro Bouncer öffnen

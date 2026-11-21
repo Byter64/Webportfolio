@@ -1,0 +1,9 @@
+key: tony-orbit
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/tony-orbit.webp
+alt:
+  en: tony orbit
+  de: tony orbit
+pixel: false

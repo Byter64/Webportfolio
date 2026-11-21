@@ -1,0 +1,9 @@
+key: wuehans-tennis
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/wuehans-tennis.webp
+alt:
+  en: wuehans tennis
+  de: wuehans tennis
+pixel: false

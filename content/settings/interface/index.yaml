@@ -1,0 +1,193 @@
+en:
+  explored: Explored
+  nav:
+    - target: "#shelf"
+      label: Projects
+    - target: "#stats"
+      label: Stats
+    - target: "#music"
+      label: Music
+    - target: "#contact"
+      label: Contact
+  kicker:
+    - Technical Game Designer
+    - Systems · Gameplay · Game Feel
+  tagline:
+    - B.Sc. Games Engineering, M.Sc. in Copenhagen.
+    - I build systems that feel good to play.
+  ctaStartCap: Open cartridges to earn XP
+  ctaStart: Press start
+  ctaPdfCap: In a rush? Everything on one PDF
+  ctaPdf: Portfolio PDF
+  shelfTitle: Projects
+  team: Team
+  solo: Solo
+  music: Music
+  musicKind: Reaper · OSTs & arrangements
+  featLabel: Featured cartridge
+  featCta: Read the case study
+  statsLabel: Character sheet
+  statsTitle: Stats
+  statsCopy: Every stat is backed by a project. Hover or focus a stat to see where
+    it was used.
+  proven: Proven in
+  cls: Class
+  base: Base
+  origin: Origin
+  quest: Quest
+  perks: Perks
+  years: yrs
+  achLabel: Achievements
+  achTitle: Small rewards
+  achCopy: Explore the site to unlock them. They never get in the way, and you can
+    reset them at the bottom of the page.
+  musicLabel: Side quest
+  musicTitle: Music
+  musicCopy: I also write music, mostly in the style of video games and mostly for
+    video games, plus orchestral and piano arrangements of game music I love.
+  contactLabel: Press start
+  contactTitle: Let’s make games
+  contactCopy: Looking for a technical game designer or gameplay programmer? Write me.
+  copy: Copy
+  copied: Copied
+  back: Projects
+  year: Year
+  time: Time
+  roles: Role
+  tech: Tech
+  credits: Credits
+  links: Links
+  next: Next cartridge
+  prev: Previous cartridge
+  specs: Specs
+  gallery: Gallery
+  reviewNote: Playtest notes
+  caseNote: Case study
+  reset: Reset progress
+  legal: Legal notice
+  privacy: Privacy
+  secret: Press ↑↑↓↓←→←→BA
+  toastSmall: Achievement unlocked
+  xp: XP
+  skip: Skip to content
+  collection: Project collection
+  insert: Insert cartridge
+  notFound: Page not found
+de:
+  explored: Erkundet
+  nav:
+    - target: "#shelf"
+      label: Projekte
+    - target: "#stats"
+      label: Werte
+    - target: "#music"
+      label: Musik
+    - target: "#contact"
+      label: Kontakt
+  kicker:
+    - Technischer Game Designer
+    - Systeme · Gameplay · Game Feel
+  tagline:
+    - B.Sc. Games Engineering, M.Sc. in Kopenhagen.
+    - Ich baue Systeme, die sich gut spielen.
+  ctaStartCap: Cartridges öffnen, XP sammeln
+  ctaStart: Press start
+  ctaPdfCap: Wenig Zeit? Alles als PDF
+  ctaPdf: Portfolio-PDF
+  shelfTitle: Projekte
+  team: Team
+  solo: Allein
+  music: Musik
+  musicKind: Reaper · OSTs & Arrangements
+  featLabel: Highlight-Cartridge
+  featCta: Zur Fallstudie
+  statsLabel: Charakterbogen
+  statsTitle: Werte
+  statsCopy: Jeder Wert ist mit einem Projekt belegt. Darüberfahren oder antippen
+    zeigt, wo er eingesetzt wurde.
+  proven: Belegt in
+  cls: Klasse
+  base: Basis
+  origin: Herkunft
+  quest: Quest
+  perks: Perks
+  years: J.
+  achLabel: Achievements
+  achTitle: Kleine Belohnungen
+  achCopy: Beim Erkunden der Seite schaltest du sie frei. Sie stören nie und
+    lassen sich unten auf der Seite zurücksetzen.
+  musicLabel: Nebenquest
+  musicTitle: Musik
+  musicCopy: Ich schreibe auch Musik, meist im Stil von Videospielen und meist für
+    Videospiele, dazu Orchester- und Klavier-Arrangements von Spielemusik, die
+    ich mag.
+  contactLabel: Press Start
+  contactTitle: Lass uns Spiele machen
+  contactCopy: Du suchst einen Technical Game Designer oder
+    Gameplay-Programmierer? Schreib mir.
+  copy: Kopieren
+  copied: Kopiert
+  back: Projekte
+  year: Jahr
+  time: Dauer
+  roles: Rolle
+  tech: Technik
+  credits: Credits
+  links: Links
+  next: Nächste Cartridge
+  prev: Vorherige Cartridge
+  specs: Specs
+  gallery: Galerie
+  reviewNote: Playtest-Notizen
+  caseNote: Fallstudie
+  reset: Fortschritt zurücksetzen
+  legal: Impressum
+  privacy: Datenschutz
+  secret: Drück ↑↑↓↓←→←→BA
+  toastSmall: Achievement freigeschaltet
+  xp: XP
+  skip: Zum Inhalt
+  collection: Projektsammlung
+  insert: Cartridge einlegen
+  notFound: Seite nicht gefunden
+achievements:
+  - id: boot
+    icon: ▶
+    title:
+      en: First Boot
+      de: Erster Start
+    hint:
+      en: Open your first cartridge
+      de: Erste Cartridge öffnen
+  - id: music
+    icon: ♪
+    title:
+      en: Composer
+      de: Komponist
+    hint:
+      en: Visit the music section
+      de: Den Musikbereich besuchen
+  - id: stats
+    icon: ↑
+    title:
+      en: Stat Check
+      de: Werte geprüft
+    hint:
+      en: Inspect a stat
+      de: Einen Wert ansehen
+  - id: all
+    icon: ★
+    title:
+      en: Completionist
+      de: Komplettist
+    hint:
+      en: Open all {count} cartridges
+      de: Alle {count} Cartridges öffnen
+  - id: egg
+    icon: "?"
+    title:
+      en: Secret Bounce
+      de: Geheimer Sprung
+    hint:
+      en: Find the secret code
+      de: Den Geheimcode finden

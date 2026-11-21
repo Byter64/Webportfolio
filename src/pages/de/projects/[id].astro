@@ -1,0 +1,12 @@
+---
+import Page from '../../../components/Page.astro';
+import {loadContent} from '../../../lib/content';
+import {createPages} from '../../../lib/pages';
+export async function getStaticPaths(){const c=await loadContent();return c.projects.map(p=>({params:{id:p.id}}));}
+const c=await loadContent();
+const p=c.projects.find(p=>p.id===Astro.params.id);
+if (!p) Astro.response.status=404;
+const pages=createPages(c,'de');
+const html=p ? pages.projectPage(p) : pages.notFoundPage();
+---
+<Page html={html} noindex={!p?.visible} />

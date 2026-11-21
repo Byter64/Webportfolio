@@ -1,0 +1,9 @@
+key: ant-cover
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/ant-cover.webp
+alt:
+  en: ant cover
+  de: ant cover
+pixel: false

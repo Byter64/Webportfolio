@@ -1,0 +1,173 @@
+key: wuehans
+name: wueHans
+visible: true
+order: 10
+cartridgeType: n64
+year: 2024–2025
+time:
+  en: Sep 2024 – Jul 2025
+  de: Sep 2024 – Jul 2025
+team: 3
+kind:
+  en: FPGA game console · Hobby
+  de: FPGA-Spielkonsole · Hobby
+tech:
+  - SystemVerilog
+  - Verilog
+  - RISC-V (VexRiscv)
+  - C++
+  - CMake
+  - raylib
+  - ULX3S / ECP5
+roles:
+  en:
+    - Project lead
+    - GPU
+    - APU
+    - Bootloader
+    - SDK
+  de:
+    - Projektleitung
+    - GPU
+    - APU
+    - Bootloader
+    - SDK
+summary:
+  en: "A video game console built from scratch on an FPGA: RISC-V CPU, custom GPU
+    and audio unit, games written in C++ and loaded from an SD card."
+  de: "Eine Spielkonsole, von Grund auf auf einem FPGA gebaut: RISC-V-CPU, eigene
+    GPU und Audioeinheit, Spiele in C++ von der SD-Karte."
+credits:
+  en: Yannik Stamm (lead, GPU, audio, bootloader, SDK), Timo Grundheber (CPU
+    integration), Jonathan Hager (build system)
+  de: Yannik Stamm (Leitung, GPU, Audio, Bootloader, SDK), Timo Grundheber
+    (CPU-Einbindung), Jonathan Hager (Buildsystem)
+storyType: case-study
+sections:
+  - key: section-1
+    heading:
+      en: The pitch
+      de: Die Idee
+    useForHighlight: false
+  - key: section-2
+    heading:
+      en: What Yannik built
+      de: Was Yannik gebaut hat
+    useForHighlight: true
+  - key: section-3
+    heading:
+      en: Made for other developers
+      de: Gebaut für andere Entwickler
+    useForHighlight: false
+  - key: section-4
+    heading:
+      en: The game jam
+      de: Der Gamejam
+    useForHighlight: false
+  - key: section-5
+    heading:
+      en: What's next
+      de: Wie es weitergeht
+    useForHighlight: false
+cover: wuehans-desk
+hero: wuehans-desk
+highlightImage: wuehans-photo-2
+gallery:
+  - media: wuehans-console
+    caption:
+      en: "The wueHans console: 3D-printed case, screen and speakers."
+      de: "Die wueHans-Konsole: 3D-gedrucktes Gehäuse, Bildschirm und Lautsprecher."
+  - media: wuehans-photo-2
+    caption:
+      en: wueHans running a game.
+      de: wueHans mit laufendem Spiel.
+  - media: wuehans-htd
+    caption:
+      en: Hans Tower Defence, made by jam participants.
+      de: Hans Tower Defence, von Jam-Teilnehmern.
+  - media: wuehans-cowshooter
+    caption:
+      en: Cow Shooter, Yannik’s own game for the console.
+      de: Cow Shooter, Yanniks eigenes Spiel für die Konsole.
+  - media: wuehans-jam-poster
+    caption:
+      en: Poster for the wueHans game jam.
+      de: Plakat zum wueHans-Gamejam.
+  - media: wuehans-talk
+    caption:
+      en: "Talk: “Zur eigenen Spielekonsole” (German)."
+      de: "Vortrag: „Zur eigenen Spielekonsole“."
+specs:
+  - label:
+      en: CPU
+      de: CPU
+    value:
+      en: VexRiscv · RV32IMF · 50 MHz · 4 kB I/D cache
+      de: VexRiscv · RV32IMF · 50 MHz · 4 kB I/D cache
+  - label:
+      en: Video
+      de: Video
+    value:
+      en: 400×240 · R5G5B5A1 · sprites, scaling, mirroring, colour tables · double
+        buffered · HDMI 800×480
+      de: 400×240 · R5G5B5A1 · sprites, scaling, mirroring, colour tables · double
+        buffered · HDMI 800×480
+  - label:
+      en: Audio
+      de: Audio
+    value:
+      en: 8 channels · 32 kHz · 16 bit · stereo pairs · I2S
+      de: 8 channels · 32 kHz · 16 bit · stereo pairs · I2S
+  - label:
+      en: Memory
+      de: Memory
+    value:
+      en: 32 kB BRAM · 32 MB SDRAM · SD card up to 2 GB
+      de: 32 kB BRAM · 32 MB SDRAM · SD card up to 2 GB
+  - label:
+      en: Input
+      de: Input
+    value:
+      en: 2 × SNES controller
+      de: 2 × SNES controller
+  - label:
+      en: Board
+      de: Board
+    value:
+      en: ULX3S · Lattice ECP5 85F · OSS CAD Suite
+      de: ULX3S · Lattice ECP5 85F · OSS CAD Suite
+links:
+  - label:
+      en: Repository
+      de: Repository
+    url: https://github.com/Byter64/wueHans
+    primary: false
+  - label:
+      en: Wiki
+      de: Wiki
+    url: https://github.com/Byter64/wueHans/wiki
+    primary: false
+  - label:
+      en: Talk (German)
+      de: Talk (German)
+    url: https://www.youtube.com/watch?v=huyaFkeakHw
+    primary: false
+  - label:
+      en: Cow Shooter gameplay
+      de: Cow Shooter gameplay
+    url: https://www.youtube.com/watch?v=B-wMZS0atJ4
+    primary: false
+  - label:
+      en: Software template
+      de: Software template
+    url: https://github.com/Byter64/Hans2SoftwareTemplate
+    primary: false
+badge:
+  id: hw
+  icon: ⚙
+  title:
+    en: Hardware Hacker
+    de: Hardware-Hacker
+  hint:
+    en: Open wueHans
+    de: wueHans öffnen

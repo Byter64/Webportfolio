@@ -1,0 +1,42 @@
+name: Yannik Stamm
+initials: YS
+role:
+  en: Technical Game Designer
+  de: Technischer Game Designer
+location:
+  en: Copenhagen, Denmark
+  de: Kopenhagen, Dänemark
+origin:
+  en: Hausen, Germany
+  de: Hausen, Deutschland
+level: 23
+quest: M.Sc. Visual Game & Media Design
+portrait: portrait
+portraitNote:
+  en: "Portrait: AI-generated placeholder"
+  de: "Porträt: KI-generierter Platzhalter"
+email: yannik.stamm@gmx.net
+socials:
+  - label:
+      en: itch.io
+      de: itch.io
+    url: https://byter64.itch.io
+    primary: false
+  - label:
+      en: GitHub
+      de: GitHub
+    url: https://github.com/Byter64
+    primary: false
+  - label:
+      en: SoundCloud
+      de: SoundCloud
+    url: https://soundcloud.com/user-569467534
+    primary: false
+pdf: portfolio-pdf
+featuredProject: wuehans
+socialImage: wuehans-desk
+seo:
+  en: "Portfolio of Yannik Stamm, technical game designer: systems, gameplay, game
+    feel. Projects from Unity games to a custom FPGA game console."
+  de: "Portfolio von Yannik Stamm, Technischer Game Designer: Systeme, Gameplay,
+    Game Feel. Projekte von Unity-Spielen bis zur eigenen FPGA-Spielkonsole."

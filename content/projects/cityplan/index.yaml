@@ -1,0 +1,50 @@
+key: cityplan
+name: Cityplan Masters
+visible: true
+order: 70
+cartridgeType: ds
+year: "2026"
+time:
+  en: 2 days
+  de: 2 Tage
+team: 2
+kind:
+  en: Unity · Prototype · KADK
+  de: Unity · Prototyp · KADK
+tech:
+  - Unity
+  - C#
+  - WebGL
+roles:
+  en:
+    - Co-design
+    - Programming
+  de:
+    - Co-Design
+    - Programmierung
+summary:
+  en: "Small traffic puzzles: build roads and get everyone from home to work as
+    fast as possible."
+  de: "Kleine Verkehrsrätsel: Straßen bauen und alle so schnell wie möglich von zu
+    Hause zur Arbeit bringen."
+credits:
+  en: Yilin An, Yannik Stamm
+  de: Yilin An, Yannik Stamm
+storyType: review
+sections:
+  - key: section-1
+    heading:
+      en: Two days, all of the code.
+      de: Zwei Tage, der ganze Code.
+    useForHighlight: false
+cover: cityplan-cover
+hero: cityplan-cover
+highlightImage: null
+gallery: []
+specs: []
+links:
+  - label:
+      en: Play in browser
+      de: Play in browser
+    url: https://byter64.itch.io/traffic-manager
+    primary: true

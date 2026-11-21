@@ -1,0 +1,9 @@
+key: tony-chase
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/tony-chase.webp
+alt:
+  en: tony chase
+  de: tony chase
+pixel: false

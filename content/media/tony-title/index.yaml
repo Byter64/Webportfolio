@@ -1,0 +1,9 @@
+key: tony-title
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/tony-title.webp
+alt:
+  en: tony title
+  de: tony title
+pixel: false

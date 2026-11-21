@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadContent, localized, visibleProjects, projectUrl } from '../src/lib/content';
+import { createPages } from '../src/lib/pages';
+import { evaluate, readProgress, sanitize } from '../src/scripts/progress.mjs';
+import fs from 'node:fs';
+import { parse, stringify } from 'yaml';
+test('translations, order and language URLs', () => {
+    assert.equal(localized({ en: 'Hello', de: '  ' }, 'de'), 'Hello');
+    assert.deepEqual(visibleProjects([{ id: 'b', order: 10, visible: true }, { id: 'a', order: 10, visible: true }, { id: 'c', order: 1, visible: false }]).map(p => p.id), ['a', 'b']);
+    assert.equal(projectUrl('tony-blob', 'de'), '/de/projects/tony-blob.html');
+});
+test('saved content changes update references and new routes; invalid media fail', async () => {
+    const file = 'content/projects/wuehans/index.yaml', before = fs.readFileSync(file, 'utf8'), entry = parse(before);
+    const created = 'content/projects/migration-test';
+    assert.ok(!fs.existsSync(created), 'Test-ID muss frei sein');
+    try {
+        fs.writeFileSync(file, stringify({ ...entry, visible: false }));
+        let c = await loadContent();
+        assert.ok(!c.active.some(p => p.id === 'wuehans'));
+        assert.equal(c.featured, null);
+        assert.ok(c.skills.groups.every(g => g.items.every(s => !s.proof.includes('wuehans'))));
+        assert.ok(c.projects.some(p => p.id === 'wuehans'));
+        fs.mkdirSync(created);
+        fs.writeFileSync(created + '/index.yaml', stringify({ ...entry, key: 'migration-test', name: 'New project', order: 5, sections: [], badge: {} }));
+        c = await loadContent();
+        assert.equal(c.active[0].id, 'migration-test');
+        assert.ok(createPages(c, 'de').indexPage().includes('/de/projects/migration-test.html'));
+        fs.writeFileSync(file, stringify({ ...entry, hero: 'missing-media' }));
+        await assert.rejects(loadContent(), /Medienreferenz/);
+    }
+    finally {
+        fs.writeFileSync(file, before);
+        if (fs.existsSync(created + '/index.yaml'))
+            fs.unlinkSync(created + '/index.yaml');
+        if (fs.existsSync(created))
+            fs.rmdirSync(created);
+    }
+});
+test('progress migration and current eligibility', () => {
+    const m = { projects: ['a'], achievements: [{ id: 'boot' }, { id: 'all' }, { id: 'hw', project: 'a' }, { id: 'music' }] };
+    const state = { explored: ['a', 'a', 'deleted'], ach: ['music', 'music', 'hw', 'all'] };
+    assert.deepEqual(sanitize(state).explored, ['a', 'deleted']);
+    assert.equal(evaluate(state, m).xp, 300);
+    assert.equal(evaluate(state, { ...m, projects: ['b'] }).count, 0);
+    assert.equal(evaluate(state, { ...m, projects: [] }).percent, 0);
+    assert.ok(!evaluate(state, { ...m, projects: [] }).unlocked.includes('all'));
+    assert.deepEqual(readProgress({ getItem: () => '{broken' }), sanitize(null));
+    assert.deepEqual(readProgress({ getItem: () => { throw Error(); } }), sanitize(null));
+});
+test('all pages, hidden/deleted highlight, one and zero projects', async () => {
+    const c = await loadContent();
+    assert.equal(c.projects.length, 7);
+    for (const lang of ['en', 'de']) {
+        const html = createPages(c, lang).indexPage();
+        assert.ok(html.includes('tony-blob'));
+        assert.ok(!html.includes('undefined'));
+        for (const p of c.projects)
+            assert.ok(createPages(c, lang).projectPage(p).includes(p.name));
+    }
+    const p = c.projects[0];
+    p.visible = false;
+    c.active = c.active.filter(x => x.id !== p.id);
+    c.featured = null;
+    assert.ok(!createPages(c, 'en').projectPage(p).includes('class="pager"'));
+    assert.ok(!createPages(c, 'en').indexPage().includes('class="sec feat"'));
+    c.active = [];
+    assert.ok(createPages(c, 'en').indexPage().includes('0/0'));
+    c.active = [c.projects[1]];
+    assert.ok(!createPages(c, 'en').projectPage(c.projects[1]).includes('class="pager"'));
+});

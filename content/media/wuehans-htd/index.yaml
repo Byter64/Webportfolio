@@ -1,0 +1,9 @@
+key: wuehans-htd
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/wuehans-htd.webp
+alt:
+  en: wuehans htd
+  de: wuehans htd
+pixel: true

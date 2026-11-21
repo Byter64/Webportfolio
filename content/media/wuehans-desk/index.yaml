@@ -1,0 +1,9 @@
+key: wuehans-desk
+kind: image
+image:
+  discriminant: existing
+  value: public/assets/img/wuehans-desk.webp
+alt:
+  en: wuehans desk
+  de: wuehans desk
+pixel: false
