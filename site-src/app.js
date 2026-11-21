@@ -240,7 +240,8 @@
 
   // tower layout: the consoles stand in the room; slide the module into the one on the desk instead
   // of opening the overlay. Returns false when that console is not shown (other layouts, phones).
-  var ROOM = { n64: { fit: 0.98, depth: 0.27, boot: 380, front: true }, gba: { fit: 0.97, depth: 0.6, boot: 650 }, ds: { fit: 0.92, depth: 1, boot: 650 } };
+  // boot: how long the start-up screen runs before the page changes
+  var ROOM = { n64: { fit: 0.98, depth: 0.27, boot: 1350, front: true }, gba: { fit: 0.97, depth: 0.6, boot: 1050 }, ds: { fit: 0.92, depth: 1, boot: 1100 } };
   function insertRoom(c, tier) {
     var con = $('.lay-3:not([hidden]) [data-room-con="' + tier + '"]');
     if (!con || !con.offsetParent || !c.closest('.lay-3')) return false;
@@ -256,7 +257,8 @@
     clone.setAttribute('aria-hidden', 'true');
     var cs = getComputedStyle(c);
     ['--shell', '--cart-cast'].forEach(function (v) { clone.style.setProperty(v, cs.getPropertyValue(v)); });
-    clone.style.cssText += ';position:fixed;margin:0;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height +
+    // placed in page coordinates (not fixed to the window), so it scrolls together with the console
+    clone.style.cssText += ';position:absolute;margin:0;left:' + (r.left + scrollX) + 'px;top:' + (r.top + scrollY) + 'px;width:' + r.width + 'px;height:' + r.height +
       'px;z-index:61;transform-origin:0 0;transition:none;pointer-events:none';
     document.body.appendChild(clone);
     dropCast(clone);
@@ -272,12 +274,13 @@
       front = con.cloneNode(true);
       front.removeAttribute('data-room-con');
       $$('.mouth, .n-top, .n-pwr, .n-pwr-slot', front).forEach(function (e) { e.remove(); });
-      front.style.cssText = 'position:fixed;margin:0;left:' + cr.left + 'px;top:' + cr.top + 'px;width:' + cr.width + 'px;height:' + cr.height +
+      front.style.cssText = 'position:absolute;margin:0;left:' + (cr.left + scrollX) + 'px;top:' + (cr.top + scrollY) + 'px;width:' + cr.width + 'px;height:' + cr.height +
         'px;bottom:auto;z-index:62;pointer-events:none';
       $('.rc-svg', front).style.filter = 'none';
       document.body.appendChild(front);
     }
     fx = { layers: front ? [flash, front] : [flash], clone: clone, src: c };
+    document.body.classList.add('fx-' + tier); // fx-n64: the TV stops showing the info card, it is about to boot
     document.body.classList.add('fx-busy');
     // same flight as the overlay: hover above the slot, touch it, slide in while the part inside is clipped away
     var s = (m.width * cfg.fit) / r.width, w = r.width * s, h = r.height * s;
@@ -296,11 +299,16 @@
       rideAlong(clone, con, $('.mouth', con), 3, s);
       con.classList.add('in', 'thunk');
       if (front) front.classList.add('in', 'thunk');
-      setTimeout(function () { con.classList.add('power'); }, 200);
+      setTimeout(function () {
+        con.classList.add('power');
+        // the N64 starts up on the TV: its boot screen shows the project's name
+        var tv = tier === 'n64' && $('.lay-3:not([hidden]) .tv');
+        if (tv) { $('.tb-title', tv).textContent = c.getAttribute('aria-label') || ''; tv.classList.add('boot'); }
+      }, 200);
       setTimeout(function () { flash.classList.add('flash'); }, 200 + cfg.boot);
       setTimeout(go, 200 + cfg.boot + 200);
     };
-    setTimeout(go, 4000); // safety net if the animation never finishes
+    setTimeout(go, 1050 + 200 + cfg.boot + 200 + 1500); // safety net if the animation never finishes (leaves room for the boot screen)
     return true;
   }
 
@@ -384,8 +392,9 @@
   });
   addEventListener('pageshow', function () {
     if (fx) { fx.src.style.visibility = ''; clearFx(); }
-    document.body.classList.remove('fx-busy');
+    document.body.classList.remove('fx-busy', 'fx-n64', 'fx-gba', 'fx-ds');
     $$('.room-con').forEach(function (r) { r.classList.remove('in', 'thunk', 'power'); });
+    $$('.tv').forEach(function (t) { t.classList.remove('boot'); });
   });
 
   // copy e-mail
