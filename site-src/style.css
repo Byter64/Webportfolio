@@ -120,6 +120,13 @@ p{margin:0}
 .cart .badge{position:absolute;top:-10px;left:-8px;z-index:2;font:8px var(--f-pixel);text-transform:uppercase;padding:5px 7px;background:var(--blue-hi);color:var(--ink);border:2px solid var(--ink);transform:rotate(-7deg);box-shadow:3px 3px 0 var(--ink)}
 .cart .done{position:absolute;top:-10px;right:-8px;z-index:2;display:none;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--on-gold);font-size:11px;border:2px solid var(--ink);transform:rotate(8deg);box-shadow:3px 3px 0 var(--ink)}
 .cart.explored .done{display:grid}
+/* tower: the "already opened" tick sits on the module's spine in the collection, not on the big module on the TV */
+.lay-3 .tw-back .cart .done{display:none}
+.sp-end{position:relative}
+.spine .done{position:absolute;left:50%;top:50%;display:none;place-items:center;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
+  background:var(--gold);color:var(--on-gold);font-size:8px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.spine.explored .done{display:grid}
+.tw-it.t-n64 .spine .done{background:var(--paper)}
 .music-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--line);font-size:26px;color:var(--blue-soft)}
 
 /* shelf tag: a paper price tag clipped to the front edge of the plank, like in a retro game shop.

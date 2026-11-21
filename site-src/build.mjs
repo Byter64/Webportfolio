@@ -229,8 +229,8 @@ function layoutSteps(all, t, lang) {
 // .tw-infobox is the info card: it does not fly or turn, it appears at once on the stage under the module.
 function layoutTower(all, t, lang) {
   const items = all.map(g => `<div class="tw-it t-${g.tr}"><span class="tw-slot" aria-hidden="true"></span>
-<div class="tw-fly"><div class="tw-flip"><a class="spine" href="${g.href}" aria-label="${g.title}"><span class="sp-end" aria-hidden="true"></span>
-<span class="sp-label"><span class="sp-art" aria-hidden="true">${g.art}</span><span class="sp-kw">${g.kw.join(' · ')}</span></span><span class="sp-end" aria-hidden="true"></span></a>
+<div class="tw-fly"><div class="tw-flip"><a class="spine" href="${g.href}" data-cart="${g.id}" aria-label="${g.title}"><span class="sp-end" aria-hidden="true"></span>
+<span class="sp-label"><span class="sp-art" aria-hidden="true">${g.art}</span><span class="sp-kw">${g.kw.join(' · ')}</span></span><span class="sp-end" aria-hidden="true"><span class="done px">✓</span></span></a>
 <div class="tw-back"><div class="tw-face tw-cartface">${cartOnly(g)}</div></div></div></div><div class="tw-infobox">${infoCard(g, 'tw-info')}</div></div>`).join('');
   return `<div class="tower"><span class="tw-lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="tw-head"><span class="px">YS</span><b>${lang === 'de' ? 'Projektsammlung' : 'Project collection'}</b></div><div class="tw-stack">${items}</div>
 <div class="tw-base" aria-hidden="true"><span class="tw-grill"></span><span class="tw-count px">${String(all.length).padStart(2, '0')} ${lang === 'de' ? 'Module' : 'carts'}</span><span class="tw-led"></span><span class="tw-grill"></span></div><div class="tw-feet" aria-hidden="true"></div><span class="tw-stage" aria-hidden="true"></span>
