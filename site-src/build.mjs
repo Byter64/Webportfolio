@@ -216,8 +216,8 @@ function layoutSteps(all, t, lang) {
     // back to front in the DOM so the front module paints on top
     const items = gs.map((g, i) => ({ g, k: i })).reverse()
       .map(({ g, k }) => `<div class="st-it${k === 0 ? ' front' : ''}" style="--k:${k}">${cartOnly(g)}${infoCard(g, 'st-info', false)}</div>`).join('');
-    return `<div class="stand st-${tr}" style="--n:${n}"><div class="st-steps">${items}<span class="st-side" aria-hidden="true"></span></div>
-<div class="st-plate" aria-hidden="true"></div></div>`;
+    return `<div class="stand st-${tr}" style="--n:${n}"><div class="st-body"><div class="st-steps">${items}</div><span class="st-side" aria-hidden="true"></span>
+<div class="st-plate" aria-hidden="true"></div></div></div>`;
   }).join('');
 }
 

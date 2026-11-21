@@ -88,6 +88,35 @@
     });
   });
 
+  // tower (layout 3): .out slides a module out, .turned turns it to its front once it is out.
+  // On leave a turned module turns back before it slides in; one that is still sliding goes back at once.
+  var SLIDE_MS = 150, TURN_MS = 200;
+  $$('.tw-it').forEach(function (it) {
+    var timer = null, inside = false;
+    function enter() {
+      if (inside) return;
+      inside = true;
+      clearTimeout(timer);
+      it.classList.add('out');
+      if (!it.classList.contains('turned')) timer = setTimeout(function () { it.classList.add('turned'); }, SLIDE_MS);
+    }
+    function leave() {
+      if (!inside) return;
+      inside = false;
+      clearTimeout(timer);
+      if (it.classList.contains('turned')) {
+        it.classList.remove('turned');
+        timer = setTimeout(function () { it.classList.remove('out'); }, TURN_MS);
+      } else {
+        it.classList.remove('out');
+      }
+    }
+    it.addEventListener('mouseenter', enter);
+    it.addEventListener('mouseleave', function () { if (!it.contains(document.activeElement)) leave(); });
+    it.addEventListener('focusin', enter);
+    it.addEventListener('focusout', function (e) { if (!it.contains(e.relatedTarget) && !it.matches(':hover')) leave(); });
+  });
+
   // insert a cartridge into its console before opening its project page
   var fx = null;
   function clearFx() { if (fx) { fx.layers.forEach(function (l) { l.remove(); }); fx.clone.remove(); fx = null; } }
