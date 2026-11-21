@@ -65,7 +65,7 @@ const T = {
     kicker: ['Technical Game Designer', 'Systems · Gameplay · Game Feel'],
     tagline: ['B.Sc. Games Engineering, M.Sc. in Copenhagen.', 'I build systems that feel good to play.'],
     ctaStartCap: 'Open cartridges to earn XP', ctaStart: 'Press start', ctaPdfCap: 'In a rush? Everything on one PDF', ctaPdf: 'Portfolio PDF',
-    shelfTitle: 'Cartridge shelf', shelfCopy: 'Every project at a glance. Point at a cartridge for details, open it for the full story.',
+    shelfTitle: 'Projects',
     team: 'Team', solo: 'Solo', music: 'Music', musicKind: 'Reaper · OSTs & arrangements',
     featLabel: 'Featured cartridge', featCta: 'Read the case study',
     statsLabel: 'Character sheet', statsTitle: 'Stats', statsCopy: 'Every stat is backed by a project. Hover or focus a stat to see where it was used.',
@@ -84,7 +84,7 @@ const T = {
     kicker: ['Technischer Game Designer', 'Systeme · Gameplay · Game Feel'],
     tagline: ['B.Sc. Games Engineering, M.Sc. in Kopenhagen.', 'Ich baue Systeme, die sich gut spielen.'],
     ctaStartCap: 'Cartridges öffnen, XP sammeln', ctaStart: 'Press start', ctaPdfCap: 'Wenig Zeit? Alles als PDF', ctaPdf: 'Portfolio-PDF',
-    shelfTitle: 'Cartridge-Regal', shelfCopy: 'Alle Projekte auf einen Blick. Darüberfahren zeigt Details, eine Cartridge öffnet die ganze Geschichte.',
+    shelfTitle: 'Projekte',
     team: 'Team', solo: 'Allein', music: 'Musik', musicKind: 'Reaper · OSTs & Arrangements',
     featLabel: 'Highlight-Cartridge', featCta: 'Zur Fallstudie',
     statsLabel: 'Charakterbogen', statsTitle: 'Werte', statsCopy: 'Jeder Wert ist mit einem Projekt belegt. Darüberfahren oder antippen zeigt, wo er eingesetzt wurde.',
@@ -236,7 +236,7 @@ ${hud(t, rel, home, altHref)}
 </div></section>
 
 <section id="shelf" class="sec"><div class="wrap">
-  <div class="sec-head"><h2>${t.shelfTitle}</h2><p>${t.shelfCopy}</p></div>
+  <div class="sec-head"><h2>${t.shelfTitle}</h2></div>
   ${shelf(t, rel, lang)}
 </div></section>
 
