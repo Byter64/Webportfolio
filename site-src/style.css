@@ -504,9 +504,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
    app.js sets two states on .tw-it: .out (hover/focus: .tw-fly slides the module out to the right) and,
    once it is out, .turned (.tw-flip turns it over with rotateX to the front side with the info card).
    Leaving: a turned module turns back first and then slides in; one that has not turned yet goes back at once. */
-.lay-3{padding:40px 30px 60px}
+/* the turned module and its info card reach outside the tower, so nothing may clip them */
+.lay.lay-3{overflow:visible;padding:110px 30px 150px}
 .lay-3 .cart.t-n64{--w:280px}.lay-3 .cart.t-gba{--w:220px}.lay-3 .cart.t-ds{--w:150px}
-.tower{position:relative;width:min(380px,100%);margin-left:max(0px,calc(50% - 360px));padding:20px 16px 18px;background:var(--ink);border:2px solid var(--ink);border-radius:70px 70px 8px 8px/36px 36px 8px 8px;box-shadow:6px 6px 0 #112C3B}
+.tower{position:relative;width:min(380px,100%);margin-left:max(0px,calc(50% - 500px));padding:20px 16px 18px;background:var(--ink);border:2px solid var(--ink);border-radius:70px 70px 8px 8px/36px 36px 8px 8px;box-shadow:6px 6px 0 #112C3B}
 .tw-head{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;width:fit-content;padding:8px 14px;background:#112C3B;border:2px solid #2A4552;border-radius:10px;color:var(--fg)}
 .tw-head .px{color:var(--gold)}
 .tw-head b{font:700 15px var(--f-display);letter-spacing:.04em;text-transform:uppercase}
@@ -516,9 +517,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-it::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:70px}
 /* the empty slot that shows while the module is out */
 .tw-slot{display:block;height:100%;border-radius:14px/50%;background:#06090F;box-shadow:inset 0 0 0 2px #112C3B}
-.tw-fly{position:absolute;inset:0;z-index:1;perspective:900px;transition:transform .16s cubic-bezier(.2,.8,.3,1)}
-.tw-flip{position:relative;height:100%;transform-style:preserve-3d;transition:transform .22s cubic-bezier(.2,.9,.3,1)}
-.spine{position:relative;display:flex;height:100%;background:var(--shell);border:2px solid var(--line);border-radius:14px/50%;text-decoration:none;backface-visibility:hidden;transition:opacity 0s linear .11s}
+.tw-fly{position:absolute;inset:0;z-index:1;perspective:900px;transition:transform .28s cubic-bezier(.25,.8,.3,1)}
+.tw-flip{position:relative;height:100%;transform-style:preserve-3d;transition:transform .36s cubic-bezier(.45,0,.25,1)}
+.spine{position:relative;display:flex;height:100%;background:var(--shell);border:2px solid var(--line);border-radius:14px/50%;text-decoration:none;backface-visibility:hidden;transition:opacity 0s linear .14s}
 .sp-end{flex:0 0 14%}
 .sp-label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;margin:4px 0;background:var(--paper);border:2px solid var(--ink);border-radius:4px;overflow:hidden}
 .sp-art{position:relative;align-self:stretch;flex:0 0 26%;border-right:2px solid var(--ink);background:var(--ink);overflow:hidden}
@@ -527,9 +528,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .sp-kw{font:11px/1.2 var(--f-mono);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
 .tw-it.t-ds .sp-kw{font-size:10px}
 /* front side: starts turned away, centred on the module */
-.tw-back{position:absolute;left:0;top:50%;display:flex;align-items:center;gap:16px;width:max-content;transform:translateY(-50%) rotateX(180deg);backface-visibility:hidden;pointer-events:none;opacity:0;transition:opacity 0s linear .11s}
+.tw-back{position:absolute;left:0;top:50%;display:flex;align-items:center;gap:16px;width:max-content;transform:translateY(-50%) rotateX(180deg);backface-visibility:hidden;pointer-events:none;opacity:0;transition:opacity 0s linear .14s}
 /* the module grows from its spine size while it turns, so the picture is easy to see */
-.tw-back .cart{transform:scale(.55);transform-origin:left center;transition:transform .24s cubic-bezier(.3,1.4,.5,1)}
+.tw-back .cart{transform:scale(.55);transform-origin:left center;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
 .tw-it.out .tw-fly{z-index:5;transform:translateX(calc(100% + 54px))}
 .tw-it.turned .tw-flip{transform:rotateX(180deg)}
 /* swap the faces exactly at the half turn; hiding with opacity keeps keyboard focus on the link */
@@ -555,7 +556,12 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .lg-hinge{width:46%;height:9px;background:var(--ink);border-radius:0 0 5px 5px}
 
 /* not enough room beside the tower: info card under the turned module */
-@media (max-width:1100px){.tw-back{flex-direction:column;align-items:flex-start;gap:10px}}
+/* not enough room for module and card side by side: card under the module, and the whole front side
+   hangs down from the slot (built upside down so the turn mirrors it into place) */
+@media (max-width:1100px){
+  .tw-back{flex-direction:column;align-items:flex-start;gap:10px;top:auto;bottom:0;transform:rotateX(180deg)}
+  .lay.lay-3{padding-bottom:420px}
+}
 @media (max-width:760px){
   .lay-1{padding-bottom:190px}
   .tower{margin:0 auto}
