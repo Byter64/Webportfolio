@@ -188,6 +188,15 @@
   function sunk(depth) { return 'inset(-10px -10px ' + (depth * 100) + '% -10px)'; }
   // the hard shadow under a module slides in under it and fades out as the module lifts off, so it does
   // not go into the console with the module. Only the last drop-shadow (the cast) changes; the outline stays.
+  // the console bumps down when the module is in (CSS "thunk": down by `push` px and squashed to 97 % around
+  // its centre, peak at 35 %). The module rides along by the same amount its slot line moves, so it does not
+  // hang in the air. Added on top of the module's own end position; `k` is the module's scale.
+  function rideAlong(clone, con, mouth, push, k) {
+    var cr = con.getBoundingClientRect(), mt = mouth.getBoundingClientRect().top;
+    var dy = (push + (cr.top + cr.height / 2 - mt) * 0.03) / k, E = 'cubic-bezier(.3,1.6,.5,1)';
+    clone.animate([{ transform: 'translateY(0)', easing: E }, { transform: 'translateY(' + dy + 'px)', offset: 0.35, easing: E },
+      { transform: 'translateY(0)' }], { duration: 280, composite: 'add' });
+  }
   function dropCast(clone) {
     var sh = clone.querySelector('.shell');
     if (!sh || !sh.animate) return;
@@ -271,6 +280,7 @@
     var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
     mine.go = go;
     anim.onfinish = function () {
+      rideAlong(clone, con, $('.mouth', con), 3, s);
       con.classList.add('in', 'thunk');
       setTimeout(function () { con.classList.add('power'); }, 200);
       setTimeout(function () { flash.classList.add('flash'); }, 200 + cfg.boot);
@@ -339,6 +349,7 @@
     var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
     mine.go = go;
     anim.onfinish = function () {
+      rideAlong(clone, con, $('.mouth', overlay), 5, s);
       each(['in', 'thunk']);
       setTimeout(function () { each(['power']); }, 200);
       setTimeout(function () { each(['flash']); }, 200 + cfg.boot);
