@@ -677,16 +677,22 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* the cartridge slot sits on top behind the hump: 118 mm of 260 */
 .rc-n64 .mouth{left:27.3%;right:27.3%;top:2px;height:1px}
 .rc-gba{left:calc(100% + 8px + var(--tvw) + 16px);width:116px;height:66px}
-.rc-gba .rc-sh{top:-5px;width:24%;height:12px;background:var(--grey-d);border:2px solid var(--ink);border-radius:7px 7px 0 0}
-.rc-gba .rc-sh.l{left:6%}.rc-gba .rc-sh.r{right:6%}
-.rc-gba .rc-body{inset:0;background:var(--grey);border:2px solid var(--ink);border-radius:16px 16px 28px 28px/14px 14px 24px 24px;box-shadow:4px 4px 0 var(--blue-hi)}
-/* slot 59 mm of 144.5 */
-.rc-gba .mouth{left:29.6%;right:29.6%;top:-3px;height:5px;background:var(--ink);border-radius:2px}
-.rc-gba .rc-bez{left:25.8%;right:25.8%;top:14.6%;bottom:19.5%;background:var(--ink);border-radius:3px 3px 9px 3px}
+/* slot 59 mm of 144.5, on the top edge */
+.rc-gba .mouth{left:29.6%;right:29.6%;top:3px;height:1px}
+.rc-gba .rc-svg{filter:drop-shadow(4px 4px 0 var(--blue-hi))}
+.rc-svg .g-body{fill:var(--grey)}
+.rc-svg .g-sh{fill:var(--grey-l)}
+.rc-svg .g-bez{fill:var(--ink)}
+.rc-svg .g-txt{font:3.2px/1 var(--f-pixel);fill:var(--muted);stroke:none}
+.rc-svg .g-pad{fill:#C9D3D8}
+.rc-svg .g-btn{fill:#C9D3D8}
+.rc-svg .g-spk{stroke-width:1.5;stroke-linecap:round}
+.rc-svg .g-led{fill:var(--gold-deep);transition:fill .2s}
+.rc-gba.in .g-led{fill:#3DDC84}
+/* the screen inside the bezel (an HTML layer so it can light up like the other consoles) */
+.rc-gba .rc-scr{inset:auto;left:28.4%;right:28%;top:20.7%;bottom:27%;border:1.5px solid #2A4552}
 .rc-scr{position:absolute;inset:4px 5px;display:grid;place-items:center;background:#16303D;transition:background .15s}
 .rc-scr .logo-ys{font:6px/1 var(--f-pixel);color:var(--gold);opacity:0}
-.rc-gba .rc-pad{left:8%;top:36%;width:15px;height:15px;background:linear-gradient(var(--ink),var(--ink)) center/5px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 5px no-repeat}
-.rc-gba .rc-ab{right:7%;top:32%;width:18px;height:16px;background:radial-gradient(circle at 70% 30%,var(--gold) 0 3.5px,transparent 4.5px),radial-gradient(circle at 30% 70%,var(--blue-hi) 0 3.5px,transparent 4.5px)}
 /* the DS stands unfolded, both halves face-on (84.7 mm each). The card slides down behind the
    top screen, into the slot above the lower half. */
 .rc-ds{left:calc(100% + 8px + var(--tvw) + 16px + 116px + 12px);width:119px;height:138px}
