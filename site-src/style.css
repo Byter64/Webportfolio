@@ -521,7 +521,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* the turned module and its info card reach outside the tower, so nothing may clip them */
 /* the frame is a little game room: pegboard wall and a desk the tower and the TV stand on;
    the TV is the stage (module lands on top, info shows on the screen) */
-.lay.lay-3{position:relative;overflow:visible;padding:86px 30px 110px;
+.lay.lay-3{position:relative;overflow:visible;padding:110px 30px 110px;
   background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
 .lay.lay-3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
 .lay-3 .cart.t-n64{--w:360px}.lay-3 .cart.t-gba{--w:290px}.lay-3 .cart.t-ds{--w:200px}
@@ -529,7 +529,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .lay-3 .tw-it.t-n64{--ch:calc(360px * 365 / 538)}.lay-3 .tw-it.t-gba{--ch:calc(290px * 35 / 57)}.lay-3 .tw-it.t-ds{--ch:calc(200px * 35 / 33)}
 /* the info card always sits at the same spot (top left anchor): under the tallest module (N64).
    Smaller modules land lower by --sdy, so every module's bottom edge meets that same line. */
-.lay-3 .tower{--chmax:calc(360px * 365 / 538);--tvh:286px;--tvw:420px}
+.lay-3 .tower{--chmax:calc(360px * 365 / 538);--tvh:310px;--tvw:420px;margin-left:0}
 .lay-3 .tw-it{--sdy:calc((var(--chmax) - var(--ch)) / 2)}
 /* the stage: one fixed line beside the tower; every selected module flies there, module above it, info below */
 /* stage line = centre of the tallest module, which stands on top of the TV */
@@ -590,15 +590,53 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* TV next to the tower, standing on the desk; its screen shows the info card, the module lands on top.
    Idle (no module out): "Insert cartridge" with a blinking arrow towards the tower. */
 .tv{position:absolute;z-index:0;left:calc(100% + 8px);bottom:-14px;width:var(--tvw);height:var(--tvh);padding:16px 16px 0;background:#B2C2CA;border:2px solid var(--ink);border-radius:18px 18px 10px 10px;box-shadow:6px 6px 0 #112C3B}
-.tv-screen{position:relative;height:calc(100% - 52px);background:#0E2632;border:3px solid var(--ink);border-radius:22px/16px;overflow:hidden;
+.tv-screen{position:relative;height:calc(100% - 76px);background:#0E2632;border:3px solid var(--ink);border-radius:22px/16px;overflow:hidden;
   background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,200,255,.06) 3px 4px)}
-.tv-panel{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:36px;padding:0 6px}
+/* the lower part of the TV hides behind the N64 console standing in front of it; only the power LED shows */
+.tv-panel{display:flex;align-items:flex-start;justify-content:flex-end;gap:10px;height:60px;padding:5px 6px 0}
 .tv-panel i{width:18px;height:18px;border-radius:50%;background:#7E8D96;border:2px solid var(--ink)}
 .tv-panel b{order:-1;margin-right:auto;width:10px;height:10px;border-radius:50%;background:var(--gold-deep);border:2px solid var(--ink);transition:background .1s}
 .tower:has(.tw-it.info) .tv-panel b{background:var(--blue-hi)}
 .tv-idle{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--gold);font-size:11px;line-height:2.2;transition:opacity .1s}
 .tv-arrow{display:inline-block;animation:blink 1s steps(2) infinite}
 .tower:has(.tw-it.info) .tv-idle{opacity:0}
+
+/* the three consoles in the room: N64 in front of the TV, GBA and DS on the desk beside it.
+   Clicking a module slides it into its console here (app.js), instead of the overlay console.
+   .mouth marks the line the module disappears behind (for the DS: the top edge of the open lid). */
+.room-con{position:absolute;z-index:1;bottom:-14px}
+.room-con>span{position:absolute;display:block}
+.rc-n64{left:calc(100% + 8px + (var(--tvw) - 300px) / 2);width:300px;height:62px}
+.rc-n64 .rc-deck{left:24%;right:24%;top:-16px;height:28px;background:var(--surface-2);border:2px solid var(--ink);border-radius:12px 12px 0 0}
+.rc-n64 .rc-body{inset:0;background:var(--surface-2);border:2px solid var(--ink);border-radius:14px 14px 20px 20px;box-shadow:5px 5px 0 var(--gold)}
+.rc-n64 .mouth{left:31%;right:31%;top:-9px;height:8px;background:var(--ink);border-radius:2px}
+.rc-n64 .rc-pwr{left:14px;top:12px;width:34px;height:10px;background:var(--ink);border-radius:5px}
+.rc-n64 .rc-pwr i{position:absolute;left:2px;top:2px;width:13px;height:6px;border-radius:3px;background:var(--muted);transition:transform .2s,background .2s}
+.rc-n64 .rc-led{left:56px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--gold-deep);border:2px solid var(--ink);transition:background .2s}
+.rc-n64 .rc-ports{left:20%;right:20%;bottom:9px;height:18px;display:flex;justify-content:space-between}
+.rc-n64 .rc-ports i{width:19%;height:100%;background:var(--bg);border:2px solid var(--ink);border-radius:6px 6px 3px 3px}
+.rc-n64.in .rc-pwr i{transform:translateX(17px);background:var(--gold)}
+.rc-n64.in .rc-led{background:var(--blue-hi)}
+.rc-gba{left:calc(100% + 8px + var(--tvw) + 20px);width:150px;height:72px}
+.rc-gba .rc-sh{top:-6px;width:26%;height:14px;background:var(--surface-2);border:2px solid var(--ink);border-radius:8px 8px 0 0}
+.rc-gba .rc-sh.l{left:7%}.rc-gba .rc-sh.r{right:7%}
+.rc-gba .rc-body{inset:0;background:var(--surface-2);border:2px solid var(--ink);border-radius:20px 20px 34px 34px/18px 18px 30px 30px;box-shadow:4px 4px 0 var(--blue-hi)}
+.rc-gba .mouth{left:33%;right:33%;top:-3px;height:6px;background:var(--ink);border-radius:2px}
+.rc-gba .rc-bez{left:28%;right:28%;top:10px;bottom:14px;background:var(--ink);border-radius:4px 4px 10px 4px}
+.rc-scr{position:absolute;inset:5px 6px;display:grid;place-items:center;background:#16303D;transition:background .15s}
+.rc-scr .logo-ys{font:7px/1 var(--f-pixel);color:var(--gold);opacity:0}
+.rc-gba .rc-pad{left:9%;top:38%;width:18px;height:18px;background:linear-gradient(var(--ink),var(--ink)) center/6px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 6px no-repeat}
+.rc-gba .rc-ab{right:8%;top:34%;width:22px;height:18px;background:radial-gradient(circle at 70% 30%,var(--gold) 0 4px,transparent 5px),radial-gradient(circle at 30% 70%,var(--blue-hi) 0 4px,transparent 5px)}
+.rc-ds{left:calc(100% + 8px + var(--tvw) + 20px + 150px + 14px);width:80px;height:118px}
+.rc-ds .rc-lid{left:3%;right:3%;top:0;height:46%;background:var(--surface-2);border:2px solid var(--ink);border-radius:9px 9px 3px 3px;box-shadow:4px 4px 0 var(--gold)}
+.rc-ds .rc-hinge{left:9%;right:9%;top:46%;height:5%;background:var(--ink);border-radius:2px}
+.rc-ds .rc-base{left:0;right:0;top:51%;bottom:0;background:var(--surface-2);border:2px solid var(--ink);border-radius:3px 3px 10px 10px;box-shadow:4px 4px 0 var(--gold)}
+.rc-ds .rc-scr{inset:7px 16px;border:2px solid var(--ink)}
+.rc-ds .mouth{left:34%;right:34%;top:0;height:1px}
+.room-con.power .rc-scr{background:var(--paper)}
+.room-con.power .logo-ys{animation:logodrop .45s cubic-bezier(.3,1.5,.5,1) .05s forwards}
+.room-con.thunk{animation:thunk-room .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thunk-room{35%{transform:translateY(3px) scaleY(.97)}}
 
 @media (max-width:760px){
   .lay-1{padding-bottom:190px}
@@ -614,5 +652,5 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .tw-it.out .tw-back{display:flex}
   .tw-infobox{position:static;display:none;margin:0 0 8px;transform:none}
   .tw-it.info .tw-infobox{display:block}
-  .tv{display:none}
+  .tv,.room-con{display:none}
 }

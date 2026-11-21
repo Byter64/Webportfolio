@@ -201,6 +201,52 @@
       front: '<div class="con con-ds"><div class="lid"><div class="scr"><span class="logo-ys">YS</span></div></div><div class="hinge"></div></div>' }
   };
 
+  // tower layout: the consoles stand in the room; slide the module into the one on the desk instead
+  // of opening the overlay. Returns false when that console is not shown (other layouts, phones).
+  var ROOM = { n64: { fit: 0.92, depth: 0.55, boot: 380 }, gba: { fit: 0.96, depth: 0.6, boot: 650 }, ds: { fit: 0.9, depth: 1, boot: 650 } };
+  function insertRoom(c, tier) {
+    var con = $('.lay-3:not([hidden]) [data-room-con="' + tier + '"]');
+    if (!con || !con.offsetParent || !c.closest('.lay-3')) return false;
+    // start from the module's real size, centred where it is seen. Its on-screen box can be squashed while it is
+    // still turning on the stage, so only its centre and its width (for the start scale) are taken from it.
+    var cfg = ROOM[tier], href = c.href, vis = c.getBoundingClientRect(), m = $('.mouth', con).getBoundingClientRect();
+    var W = c.offsetWidth, H = c.offsetHeight, k0 = Math.min(1, Math.max(0.3, vis.width / W));
+    var r = { left: vis.left + vis.width / 2 - W / 2, top: vis.top + vis.height / 2 - H / 2, width: W, height: H };
+    var clone = c.cloneNode(true);
+    clone.removeAttribute('href');
+    clone.setAttribute('aria-hidden', 'true');
+    var cs = getComputedStyle(c);
+    ['--shell', '--cart-cast'].forEach(function (v) { clone.style.setProperty(v, cs.getPropertyValue(v)); });
+    clone.style.cssText += ';position:fixed;margin:0;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height +
+      'px;z-index:61;transform-origin:0 0;transition:none;pointer-events:none';
+    document.body.appendChild(clone);
+    c.style.visibility = 'hidden';
+    var flash = document.createElement('div');
+    flash.className = 'slot-fx';
+    document.body.appendChild(flash);
+    fx = { layers: [flash], clone: clone, src: c };
+    // same flight as the overlay: hover above the slot, touch it, slide in while the part inside is clipped away
+    var s = (m.width * cfg.fit) / r.width, w = r.width * s, h = r.height * s;
+    var x = m.left + m.width / 2 - w / 2 - r.left, depth = h * cfg.depth, touchY = m.top - h;
+    var t = function (y) { return 'translate(' + x + 'px,' + (y - r.top) + 'px) scale(' + s + ')'; };
+    var start = 'translate(' + (W * (1 - k0) / 2) + 'px,' + (H * (1 - k0) / 2) + 'px) scale(' + k0 + ')';
+    var anim = clone.animate([
+      { transform: start, clipPath: 'inset(0 0 0 0)', easing: 'cubic-bezier(.5,0,.3,1)' },
+      { transform: t(touchY - 30), clipPath: 'inset(0 0 0 0)', offset: 0.55, easing: 'ease-in' },
+      { transform: t(touchY), clipPath: 'inset(0 0 0 0)', offset: 0.72, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: t(touchY + depth), clipPath: 'inset(0 0 ' + (cfg.depth * 100) + '% 0)' }
+    ], { duration: 1050, fill: 'forwards' });
+    var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
+    anim.onfinish = function () {
+      con.classList.add('in', 'thunk');
+      setTimeout(function () { con.classList.add('power'); }, 200);
+      setTimeout(function () { flash.classList.add('flash'); }, 200 + cfg.boot);
+      setTimeout(go, 200 + cfg.boot + 200);
+    };
+    setTimeout(go, 4000); // safety net if the animation never finishes
+    return true;
+  }
+
   function insert(c, cfg) {
     var href = c.href, r = c.getBoundingClientRect();
     var overlay = document.createElement('div');
@@ -268,10 +314,14 @@
       if (reduced || fx || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !c.animate) return;
       e.preventDefault();
       var cfg = CONSOLES[c.getAttribute('data-tier')];
+      if (cfg && insertRoom(c, c.getAttribute('data-tier'))) return;
       if (cfg) insert(c, cfg); else location.href = c.href;
     });
   });
-  addEventListener('pageshow', function () { if (fx) { fx.src.style.visibility = ''; clearFx(); } });
+  addEventListener('pageshow', function () {
+    if (fx) { fx.src.style.visibility = ''; clearFx(); }
+    $$('.room-con').forEach(function (r) { r.classList.remove('in', 'thunk', 'power'); });
+  });
 
   // copy e-mail
   $$('[data-copy]').forEach(function (b) {

@@ -234,7 +234,13 @@ function layoutTower(all, t, lang) {
 <div class="tw-back"><div class="tw-face tw-cartface">${cartOnly(g)}</div></div></div></div><div class="tw-infobox">${infoCard(g, 'tw-info')}</div></div>`).join('');
   return `<div class="tower"><div class="tw-head"><span class="px">YS</span><b>${lang === 'de' ? 'Spielesammlung' : 'Game collection'}</b></div><div class="tw-stack">${items}</div><div class="tw-feet" aria-hidden="true"></div><span class="tw-stage" aria-hidden="true"></span>
 <div class="tv" aria-hidden="true"><div class="tv-screen"><span class="tv-idle px">Insert cartridge<br><span class="tv-arrow">&#9664;</span></span></div>
-<div class="tv-panel"><i></i><i></i><b></b></div></div></div>`;
+<div class="tv-panel"><i></i><i></i><b></b></div></div>
+<div class="room-con rc-n64" data-room-con="n64" aria-hidden="true"><span class="rc-deck"></span><span class="rc-body"></span><span class="mouth"></span>
+<span class="rc-led"></span><span class="rc-pwr"><i></i></span><span class="rc-ports"><i></i><i></i><i></i><i></i></span></div>
+<div class="room-con rc-gba" data-room-con="gba" aria-hidden="true"><span class="rc-sh l"></span><span class="rc-sh r"></span><span class="rc-body"></span><span class="mouth"></span>
+<span class="rc-bez"><span class="rc-scr"><span class="logo-ys">YS</span></span></span><span class="rc-pad"></span><span class="rc-ab"></span></div>
+<div class="room-con rc-ds" data-room-con="ds" aria-hidden="true"><span class="rc-base"><span class="rc-scr"></span></span><span class="rc-hinge"></span>
+<span class="rc-lid"><span class="rc-scr"><span class="logo-ys">YS</span></span></span><span class="mouth"></span></div></div>`;
 }
 
 function shelfLayouts(t, rel, lang) {
