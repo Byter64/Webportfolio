@@ -90,7 +90,9 @@
 
   // tower (layout 3): .out slides a module out, .turned turns it to its front once it is out.
   // On leave a turned module turns back before it slides in; one that is still sliding goes back at once.
-  var SLIDE_MS = 260, TURN_MS = 340; // match the .tw-fly / .tw-flip transitions in style.css
+  // pauses between the steps; the steps overlap a little (slide .28s, turn .36s in style.css):
+  // turn starts once the module is mostly out, sliding back starts once it has turned past halfway
+  var SLIDE_MS = 140, TURN_MS = 190;
   $$('.tw-it').forEach(function (it) {
     var timer = null, inside = false;
     function enter() {
