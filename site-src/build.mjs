@@ -215,8 +215,10 @@ function layoutSteps(all, t, lang) {
     const gs = byTier(all, tr), n = gs.length;
     // back to front in the DOM so the front module paints on top
     const items = gs.map((g, i) => ({ g, k: i })).reverse()
-      .map(({ g, k }) => `<div class="st-it${k === 0 ? ' front' : ''}" style="--k:${k}">${cartOnly(g)}<span class="st-tread" aria-hidden="true"></span>${infoCard(g, 'st-info', false)}</div>`).join('');
-    return `<div class="stand st-${tr}" style="--n:${n}"><div class="st-body"><div class="st-steps">${items}</div>
+      .map(({ g, k }) => `<div class="st-it${k === 0 ? ' front' : ''}" data-k="${k}" style="--k:${k}">${cartOnly(g)}<span class="st-tread" aria-hidden="true"></span>${infoCard(g, 'st-info', false)}</div>`).join('');
+    // fixed hit areas in the resting positions, above all modules: a lifted, enlarged module never covers the others
+    const hits = gs.map((g, k) => k).reverse().map(k => `<span class="st-hit" data-k="${k}" style="--k:${k}" aria-hidden="true"></span>`).join('');
+    return `<div class="stand st-${tr}" style="--n:${n}"><div class="st-body"><div class="st-steps">${items}${hits}</div>
 <div class="st-plate" aria-hidden="true"></div></div></div>`;
   }).join('');
 }

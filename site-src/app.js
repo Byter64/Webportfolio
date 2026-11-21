@@ -88,6 +88,19 @@
     });
   });
 
+  // steps (layout 1): hovering a fixed hit area highlights its module, clicking it opens the module
+  $$('.st-hit').forEach(function (h) {
+    var it = h.closest('.st-steps').querySelector('.st-it[data-k="' + h.getAttribute('data-k') + '"]');
+    var cart = it && $('.cart', it);
+    if (!cart) return;
+    h.addEventListener('mouseenter', function () { it.classList.add('hl'); });
+    h.addEventListener('mouseleave', function () { it.classList.remove('hl'); });
+    h.addEventListener('click', function (e) {
+      cart.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: e.button,
+        ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey }));
+    });
+  });
+
   // tower (layout 3): .out slides a module out, .turned turns it to its front once it is out.
   // On leave a turned module turns back before it slides in; one that is still sliding goes back at once.
   // pauses between the steps; the steps overlap a little (slide .28s, turn .36s in style.css):
