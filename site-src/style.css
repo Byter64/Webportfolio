@@ -678,7 +678,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .rc-n64 .mouth{left:27.3%;right:27.3%;top:2px;height:1px}
 .rc-gba{left:calc(100% + 8px + var(--tvw) + 16px);width:116px;height:66px}
 /* slot 59 mm of 144.5, on the top edge */
-.rc-gba .mouth{left:29.6%;right:29.6%;top:3px;height:1px}
+.rc-gba .mouth{left:29.6%;right:29.6%;top:0;height:1px}
 .rc-gba .rc-svg{filter:drop-shadow(4px 4px 0 var(--blue-hi))}
 .rc-svg .g-body{fill:var(--grey)}
 .rc-svg .g-sh{fill:var(--grey-l)}
@@ -690,7 +690,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .rc-svg .g-led{fill:var(--gold-deep);transition:fill .2s}
 .rc-gba.in .g-led{fill:#3DDC84}
 /* the screen inside the bezel (an HTML layer so it can light up like the other consoles) */
-.rc-gba .rc-scr{inset:auto;left:28.4%;right:28%;top:20.7%;bottom:27%;border:1.5px solid #2A4552}
+.rc-gba .rc-scr{inset:auto;left:28.5%;right:28.3%;top:19.6%;bottom:30.1%;border:1.5px solid #2A4552}
 .rc-scr{position:absolute;inset:4px 5px;display:grid;place-items:center;background:#16303D;transition:background .15s}
 .rc-scr .logo-ys{font:6px/1 var(--f-pixel);color:var(--gold);opacity:0}
 /* the DS stands unfolded, both halves face-on (84.7 mm each). The card slides down behind the
