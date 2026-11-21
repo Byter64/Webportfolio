@@ -674,8 +674,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .rc-svg .n-led{fill:var(--gold-deep);transition:fill .2s}
 .rc-n64.in .n-pwr{transform:translateX(9px);fill:var(--gold)}
 .rc-n64.in .n-led{fill:#FF4D4D}
-/* the cartridge slot sits on top behind the hump: 118 mm of 260 */
-.rc-n64 .mouth{left:27.3%;right:27.3%;top:2px;height:1px}
+/* the cartridge slot sits in the top deck behind the hump: 118 mm of 260. The module is cut off just under
+   the hump (24 mm from the top); above that, a copy of the console's front covers it (app.js) */
+.rc-n64 .mouth{left:27.3%;right:27.3%;top:calc(100% * 24 / 73);height:1px}
 .rc-gba{left:calc(100% + 8px + var(--tvw) + 16px);width:116px;height:66px}
 /* slot 59 mm of 144.5, on the top edge */
 .rc-gba .mouth{left:29.6%;right:29.6%;top:0;height:1px}

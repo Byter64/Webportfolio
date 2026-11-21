@@ -240,7 +240,7 @@
 
   // tower layout: the consoles stand in the room; slide the module into the one on the desk instead
   // of opening the overlay. Returns false when that console is not shown (other layouts, phones).
-  var ROOM = { n64: { fit: 0.98, depth: 0.55, boot: 380 }, gba: { fit: 0.97, depth: 0.6, boot: 650 }, ds: { fit: 0.92, depth: 1, boot: 650 } };
+  var ROOM = { n64: { fit: 0.98, depth: 0.27, boot: 380, front: true }, gba: { fit: 0.97, depth: 0.6, boot: 650 }, ds: { fit: 0.92, depth: 1, boot: 650 } };
   function insertRoom(c, tier) {
     var con = $('.lay-3:not([hidden]) [data-room-con="' + tier + '"]');
     if (!con || !con.offsetParent || !c.closest('.lay-3')) return false;
@@ -264,7 +264,20 @@
     var flash = document.createElement('div');
     flash.className = 'slot-fx';
     document.body.appendChild(flash);
-    fx = { layers: [flash], clone: clone, src: c };
+    // N64: the module goes in behind the curved hump. A copy of the console's front (without the top deck
+    // the module stands in) lies over the module, so its visible lower edge follows the hump's curve.
+    var front = null;
+    if (cfg.front) {
+      var cr = con.getBoundingClientRect();
+      front = con.cloneNode(true);
+      front.removeAttribute('data-room-con');
+      $$('.mouth, .n-top, .n-pwr, .n-pwr-slot', front).forEach(function (e) { e.remove(); });
+      front.style.cssText = 'position:fixed;margin:0;left:' + cr.left + 'px;top:' + cr.top + 'px;width:' + cr.width + 'px;height:' + cr.height +
+        'px;bottom:auto;z-index:62;pointer-events:none';
+      $('.rc-svg', front).style.filter = 'none';
+      document.body.appendChild(front);
+    }
+    fx = { layers: front ? [flash, front] : [flash], clone: clone, src: c };
     document.body.classList.add('fx-busy');
     // same flight as the overlay: hover above the slot, touch it, slide in while the part inside is clipped away
     var s = (m.width * cfg.fit) / r.width, w = r.width * s, h = r.height * s;
@@ -282,6 +295,7 @@
     anim.onfinish = function () {
       rideAlong(clone, con, $('.mouth', con), 3, s);
       con.classList.add('in', 'thunk');
+      if (front) front.classList.add('in', 'thunk');
       setTimeout(function () { con.classList.add('power'); }, 200);
       setTimeout(function () { flash.classList.add('flash'); }, 200 + cfg.boot);
       setTimeout(go, 200 + cfg.boot + 200);
