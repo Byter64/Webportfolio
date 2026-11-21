@@ -400,6 +400,8 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .slot-fx.power .con-gba .scr{background:var(--paper)}
 .slot-fx.power .con-gba .logo-ys{animation:logodrop .45s cubic-bezier(.3,1.5,.5,1) .1s forwards}
 @keyframes logodrop{0%{opacity:1;transform:translateY(-40px)}100%{opacity:1;transform:none}}
+/* the logo falls in from above the screen: every console screen clips it, so it only shows inside the screen */
+.room-con .rc-scr,.con-gba .scr,.con-ds .scr{overflow:hidden}
 
 /* dual-screen handheld, opened: card slot on the bottom edge, the card goes in from below */
 .con-ds{bottom:24vh;width:min(250px,62vw);height:min(310px,44vh)}
