@@ -185,6 +185,9 @@
       if (t !== 'auxclick' && fx.go) fx.go();
     }, true);
   });
+  // an insert's delayed steps only run while that insert is still on: not after the page was left (a skip) and
+  // not after coming back with the back button, where the page returns with its waiting timers still pending
+  function alive(run) { return fx === run && !run.gone; }
   function clearFx() { if (fx) { fx.layers.forEach(function (l) { l.remove(); }); fx.clone.remove(); fx = null; } }
 
   // each cartridge type (data-tier) goes into its own console; every cart slides down into its slot.
@@ -265,16 +268,18 @@
     var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
     mine.go = go;
     anim.onfinish = function () {
+      if (!alive(mine)) return;
       rideAlong(clone, con, $('.mouth', con), 3, s);
       con.classList.add('in', 'thunk');
       if (front) front.classList.add('in', 'thunk');
       setTimeout(function () {
+        if (!alive(mine)) return;
         con.classList.add('power');
         // the N64 starts up on the TV: its boot screen shows the project's name
         var tv = tier === 'n64' && $('.lay-3 .tv');
         if (tv) { $('.tb-title', tv).textContent = c.getAttribute('aria-label') || ''; tv.classList.add('boot'); }
       }, 200);
-      setTimeout(function () { flash.classList.add('flash'); }, 200 + cfg.boot);
+      setTimeout(function () { if (alive(mine)) flash.classList.add('flash'); }, 200 + cfg.boot);
       setTimeout(go, 200 + cfg.boot + 200);
     };
     setTimeout(go, 1050 + 200 + cfg.boot + 200 + 1500); // safety net if the animation never finishes (leaves room for the boot screen)
@@ -336,10 +341,11 @@
     var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
     mine.go = go;
     anim.onfinish = function () {
+      if (!alive(mine)) return;
       rideAlong(clone, con, $('.mouth', overlay), 5, s);
       each(['in', 'thunk']);
-      setTimeout(function () { each(['power']); }, 200);
-      setTimeout(function () { each(['flash']); }, 200 + cfg.boot);
+      setTimeout(function () { if (alive(mine)) each(['power']); }, 200);
+      setTimeout(function () { if (alive(mine)) each(['flash']); }, 200 + cfg.boot);
       setTimeout(go, 200 + cfg.boot + 200);
     };
     setTimeout(go, 4000); // safety net if the animation never finishes
