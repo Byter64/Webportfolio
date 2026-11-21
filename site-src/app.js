@@ -106,13 +106,16 @@
   // pauses between the steps; the steps overlap a little (slide .28s, turn .36s in style.css):
   // turn starts once the module is mostly out, sliding back starts once it has turned past halfway
   var SLIDE_MS = 140, TURN_MS = 190;
-  // a module on the stage waits this long after the pointer leaves, so it can travel from slot to stage
+  // a module on the stage (and the info card) waits this long after the pointer leaves,
+  // so the pointer can travel from the slot to the stage
   var GRACE_MS = 220;
   // only one module may be on the stage: entering one sends any other straight back (no grace, no turn-back pause)
   var towerItems = [];
   $$('.tw-it').forEach(function (it) {
-    var timer = null, inside = false, goneTimer = null;
+    var timer = null, inside = false, goneTimer = null, infoTimer = null;
     function dismiss() {
+      clearTimeout(infoTimer);
+      it.classList.remove('info'); // another module was picked: its card replaces this one at once
       if (!it.classList.contains('out')) return;
       inside = false;
       clearTimeout(timer);
@@ -127,6 +130,7 @@
       inside = true;
       clearTimeout(timer);
       clearTimeout(goneTimer);
+      clearTimeout(infoTimer);
       it.classList.remove('gone');
       towerItems.forEach(function (o) { if (o.el !== it) o.dismiss(); });
       if (it.classList.contains('turned')) return; // came back within the grace time
@@ -136,13 +140,15 @@
         var s = $('.tw-slot', it).getBoundingClientRect(), st = stage.getBoundingClientRect();
         it.style.setProperty('--fy', Math.round(st.top - (s.top + s.height / 2)) + 'px');
       }
-      it.classList.add('out');
+      it.classList.add('out', 'info'); // the info card shows right away, the module follows with its animation
       if (!it.classList.contains('turned')) timer = setTimeout(function () { it.classList.add('turned'); }, SLIDE_MS);
     }
     function leave() {
       if (!inside) return;
       inside = false;
       clearTimeout(timer);
+      clearTimeout(infoTimer);
+      infoTimer = setTimeout(function () { it.classList.remove('info'); }, GRACE_MS);
       if (it.classList.contains('turned')) {
         timer = setTimeout(function () {
           it.classList.remove('turned');

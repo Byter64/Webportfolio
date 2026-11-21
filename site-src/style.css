@@ -540,7 +540,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-it.t-n64{--shell:var(--gold);--sh:54px}.tw-it.t-gba{--shell:var(--blue-soft);--sh:40px}
 .tw-it::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:70px}
 /* while a module is on the stage, the invisible bridge reaches up and down to it */
-.tw-it.turned::after{top:calc(min(0px, var(--fy, 0px) - 320px));bottom:calc(min(0px, -1 * var(--fy, 0px) - 320px))}
+.tw-it.turned::after,.tw-it.info::after{top:calc(min(0px, var(--fy, 0px) - 320px));bottom:calc(min(0px, -1 * var(--fy, 0px) - 320px))}
 /* the empty slot that shows while the module is out */
 .tw-slot{display:block;height:100%;border-radius:14px/50%;background:#06090F;box-shadow:inset 0 0 0 2px #112C3B}
 .tw-fly{position:absolute;inset:0;z-index:1;perspective:900px;transition:transform .28s cubic-bezier(.25,.8,.3,1)}
@@ -560,7 +560,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-back{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;opacity:0;transition:opacity 0s linear .14s}
 .tw-face{position:absolute;left:0;width:max-content;transform:rotateX(180deg);backface-visibility:hidden}
 .tw-cartface{top:50%;transform:translateY(-50%) rotateX(180deg)}
-.tw-infoface{bottom:calc(50% + var(--ch) / 2 + 10px)}
+/* info card: no flight, no turn; it fades in at once at its place on the stage, under where the module lands */
+.tw-infobox{position:absolute;z-index:6;left:calc(100% + 54px);top:calc(50% + var(--fy, 0px) + var(--ch) / 2 + 10px);
+  opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .1s,transform .12s,visibility 0s linear .1s}
+.tw-it.info .tw-infobox{opacity:1;visibility:visible;transform:none;transition:opacity .1s,transform .12s}
 /* the module grows from its spine size while it turns, so the picture is easy to see */
 .tw-back .cart{transform:scale(.55);transform-origin:left center;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
 /* --fy (set by app.js) is the distance from this slot to the stage line */
@@ -586,4 +589,6 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .tw-back .cart{transform:none}
   .tw-it.turned .spine{opacity:1}
   .tw-it.out .tw-back{display:flex}
+  .tw-infobox{position:static;display:none;margin:0 0 8px;transform:none}
+  .tw-it.info .tw-infobox{display:block}
 }
