@@ -72,6 +72,22 @@
   }
   $$('[data-cart="music"]').forEach(function (e) { e.addEventListener('click', function () { unlock('music'); }); });
 
+  // shelf layout comparison (temporary): buttons plus ?layout=0..4 in the URL
+  function setLayout(v) {
+    $$('[data-layout]').forEach(function (e) { e.hidden = e.getAttribute('data-layout') !== v; });
+    $$('[data-layout-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-layout-set') === v)); });
+  }
+  var layoutParam = new URLSearchParams(location.search).get('layout');
+  if (/^[0-4]$/.test(layoutParam || '')) setLayout(layoutParam);
+  $$('[data-layout-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-layout-set');
+      setLayout(v);
+      var u = new URL(location.href); u.searchParams.set('layout', v);
+      history.replaceState(null, '', u);
+    });
+  });
+
   // insert a cartridge into its console before opening its project page
   var fx = null;
   function clearFx() { if (fx) { fx.layers.forEach(function (l) { l.remove(); }); fx.clone.remove(); fx = null; } }

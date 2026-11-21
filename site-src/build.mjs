@@ -183,6 +183,77 @@ function tile(id, t, rel, lang) {
   return cartShell(id, projUrl(id, rel), art, esc(p.title), esc(p.year), meta, roles, extra, lang);
 }
 
+// ---------- layout experiments (temporary; switched with the "Layout" buttons, ?layout=0..4) ----------
+// Everything a layout needs to know about one project.
+function info(id, t, rel, lang) {
+  const tr = TIER[id], de = lang === 'de';
+  if (id === 'music') return { id, tr, href: '#music', title: t.music, year: '', quest: TIER_TAG[tr][de ? 1 : 0],
+    art: '<span class="music-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></span>',
+    kw: ['Reaper', de ? 'Komposition' : 'Composition', 'Arrangements'], meta: t.musicKind,
+    sum: de ? 'Musik im Stil von Videospielen, meist für Videospiele, dazu Orchester- und Klavier-Arrangements.' : 'Music in the style of video games, mostly for video games, plus orchestral and piano arrangements.' };
+  const p = proj(id), m = MEDIA[id];
+  return { id, tr, href: projUrl(id, rel), title: esc(p.title), year: esc(p.year), quest: TIER_TAG[tr][de ? 1 : 0],
+    art: m.pixel ? img(m.tile, rel, '', 'pixel') : img(m.tile, rel, ''),
+    kw: p.tech.map(esc), meta: `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(teamTxt(p, t))} · ${esc(L(p.time, lang))}`,
+    sum: esc(L(p.summary, lang)) };
+}
+// just the drawn module as a link (no shelf tag); same markup the insert animation clones
+const cartOnly = (g, cls = '') => `<a class="cart t-${g.tr}${cls}" href="${g.href}" data-cart="${g.id}" data-tier="${g.tr}" aria-label="${g.title}">
+<span class="body"><span class="shell" aria-hidden="true"></span><span class="d1" aria-hidden="true"></span><span class="d2" aria-hidden="true"></span>
+<span class="label">${g.art}</span><span class="mark" aria-hidden="true"></span><span class="done px" aria-hidden="true">✓</span></span></a>`;
+const kwHtml = g => `<span class="kw">${g.kw.map(k => `<span>${k}</span>`).join('')}</span>`;
+// info card shown for the hovered / focused module
+const infoCard = (g, cls = '', more = true) => `<div class="pinfo t-${g.tr} ${cls}" aria-hidden="true"><span class="tq px"><span>${g.quest}</span>${g.year ? `<span>${g.year}</span>` : ''}</span>
+<b class="tt">${g.title}</b>${kwHtml(g)}${more ? `<span class="meta">${g.meta}</span><span class="sum">${g.sum}</span>` : ''}</div>`;
+const byTier = (all, tr) => all.filter(g => g.tr === tr);
+
+// 1 · stepped stand per type: each module stands one step higher and further back than the one before
+function layoutSteps(all, t, lang) {
+  return ['n64', 'gba', 'ds'].map(tr => {
+    const gs = byTier(all, tr), n = gs.length;
+    // back to front in the DOM so the front module paints on top
+    const items = gs.map((g, i) => ({ g, k: i })).reverse()
+      .map(({ g, k }) => `<div class="st-it${k === 0 ? ' front' : ''}" style="--k:${k}">${cartOnly(g)}${infoCard(g, 'st-info', false)}</div>`).join('');
+    return `<div class="stand st-${tr}" style="--n:${n}"><div class="st-steps">${items}<span class="st-side" aria-hidden="true"></span></div>
+<div class="st-plate px">${TIER_TAG[tr][lang === 'de' ? 1 : 0]}</div></div>`;
+  }).join('');
+}
+
+// 2 · one stand with two tiers: main projects in the raised back row, everything else in front
+function layoutTiers(all, t, lang) {
+  const row = (gs, cls) => `<div class="tr-row ${cls}">${gs.map((g, i) => `<div class="tr-it${cls === 'back' && i === 0 ? ' front' : ''}">${cartOnly(g)}${infoCard(g, 'tr-info')}</div>`).join('')}</div>`;
+  return `<div class="tiers"><div class="tr-rows">${row(byTier(all, 'n64'), 'back')}${row([...byTier(all, 'gba'), ...byTier(all, 'ds')], 'fore')}</div>
+<div class="tr-plate"><span class="px">${lang === 'de' ? 'Hauptquests hinten · Neben- und Minispiele vorne' : 'Main quests at the back · side quests and mini-games in front'}</span></div></div>`;
+}
+
+// 3 · tower: modules lie on their side, top edge with its end label facing out; hover pulls one out
+function layoutTower(all, t, lang) {
+  const items = all.map(g => `<div class="tw-it t-${g.tr}"><a class="spine" href="${g.href}" data-cart-spine="${g.id}"><span class="sp-end" aria-hidden="true"></span>
+<span class="sp-label"><span class="sp-art" aria-hidden="true">${g.art}</span><span class="sp-title">${g.title}</span></span><span class="sp-end" aria-hidden="true"></span></a>
+<div class="tw-panel">${cartOnly(g)}${infoCard(g, 'tw-info')}</div></div>`).join('');
+  return `<div class="tower"><div class="tw-head"><span class="px">YS</span><b>${lang === 'de' ? 'Spielesammlung' : 'Game collection'}</b></div><div class="tw-stack">${items}</div><div class="tw-feet" aria-hidden="true"></div></div>`;
+}
+
+// 4 · wall ledges: modules stand close together, info appears on a little handheld screen above the hovered one
+function layoutLedges(all, t, lang) {
+  return ['n64', 'gba', 'ds'].map(tr => `<div class="ledge lg-${tr}"><div class="lg-row">${byTier(all, tr).map(g => `<div class="lg-it">${cartOnly(g)}
+<div class="lg-pop" aria-hidden="true"><div class="lg-scr">${infoCard(g, 'lg-info')}</div><span class="lg-hinge"></span></div></div>`).join('')}</div><div class="lg-board"><span class="px">${TIER_TAG[tr][lang === 'de' ? 1 : 0]}</span></div></div>`).join('');
+}
+
+function shelfLayouts(t, rel, lang) {
+  const all = SHELF.map(id => info(id, t, rel, lang));
+  const names = lang === 'de'
+    ? ['Aktuell · Regalbretter', '1 · Treppe', '2 · Zwei Reihen', '3 · Turm', '4 · Wandleisten']
+    : ['Current · shelf planks', '1 · Steps', '2 · Two rows', '3 · Tower', '4 · Wall ledges'];
+  const bar = `<div class="layout-switch" role="group" aria-label="Shelf layout (comparison, temporary)"><span class="px">Layout</span>${names.map((n, i) => `<button type="button" data-layout-set="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>`;
+  return `${bar}
+<div class="shelf" data-layout="0">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
+<div class="lay lay-1" data-layout="1" hidden>${layoutSteps(all, t, lang)}</div>
+<div class="lay lay-2" data-layout="2" hidden>${layoutTiers(all, t, lang)}</div>
+<div class="lay lay-3" data-layout="3" hidden>${layoutTower(all, t, lang)}</div>
+<div class="lay lay-4" data-layout="4" hidden>${layoutLedges(all, t, lang)}</div>`;
+}
+
 function statsHtml(t, rel, lang) {
   return skills.groups.map(g => `<div class="stat-group"><h3>${esc(L(g.name, lang))}<span class="px">LV</span></h3>${g.items.map(s => {
     const nm = L(s.name, lang);
@@ -216,7 +287,7 @@ ${hud(t, rel, home, altHref)}
 
 <section id="shelf" class="sec"><div class="wrap">
   <div class="sec-head"><h2>${t.shelfTitle}</h2><p>${t.shelfCopy}</p></div>
-  <div class="shelf">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
+  ${shelfLayouts(t, rel, lang)}
 </div></section>
 
 <section class="sec feat"><div class="wrap feat-grid">
