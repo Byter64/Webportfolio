@@ -216,7 +216,7 @@
 
   // tower layout: the consoles stand in the room; slide the module into the one on the desk instead
   // of opening the overlay. Returns false when that console is not shown (other layouts, phones).
-  var ROOM = { n64: { fit: 0.92, depth: 0.55, boot: 380 }, gba: { fit: 0.96, depth: 0.6, boot: 650 }, ds: { fit: 0.9, depth: 1, boot: 650 } };
+  var ROOM = { n64: { fit: 0.98, depth: 0.55, boot: 380 }, gba: { fit: 0.97, depth: 0.6, boot: 650 }, ds: { fit: 0.92, depth: 1, boot: 650 } };
   function insertRoom(c, tier) {
     var con = $('.lay-3:not([hidden]) [data-room-con="' + tier + '"]');
     if (!con || !con.offsetParent || !c.closest('.lay-3')) return false;

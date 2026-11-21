@@ -610,33 +610,50 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
    .mouth marks the line the module disappears behind (for the DS: the top edge of the open lid). */
 .room-con{position:absolute;z-index:1;bottom:-14px}
 .room-con>span{position:absolute;display:block}
-.rc-n64{left:calc(100% + 8px + (var(--tvw) - 300px) / 2);width:300px;height:62px}
-.rc-n64 .rc-deck{left:24%;right:24%;top:-16px;height:28px;background:var(--surface-2);border:2px solid var(--ink);border-radius:12px 12px 0 0}
-.rc-n64 .rc-body{inset:0;background:var(--surface-2);border:2px solid var(--ink);border-radius:14px 14px 20px 20px;box-shadow:5px 5px 0 var(--gold)}
-.rc-n64 .mouth{left:31%;right:31%;top:-9px;height:8px;background:var(--ink);border-radius:2px}
-.rc-n64 .rc-pwr{left:14px;top:12px;width:34px;height:10px;background:var(--ink);border-radius:5px}
-.rc-n64 .rc-pwr i{position:absolute;left:2px;top:2px;width:13px;height:6px;border-radius:3px;background:var(--muted);transition:transform .2s,background .2s}
-.rc-n64 .rc-led{left:56px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--gold-deep);border:2px solid var(--ink);transition:background .2s}
-.rc-n64 .rc-ports{left:20%;right:20%;bottom:9px;height:18px;display:flex;justify-content:space-between}
-.rc-n64 .rc-ports i{width:19%;height:100%;background:var(--bg);border:2px solid var(--ink);border-radius:6px 6px 3px 3px}
-.rc-n64.in .rc-pwr i{transform:translateX(17px);background:var(--gold)}
-.rc-n64.in .rc-led{background:var(--blue-hi)}
-.rc-gba{left:calc(100% + 8px + var(--tvw) + 20px);width:150px;height:72px}
-.rc-gba .rc-sh{top:-6px;width:26%;height:14px;background:var(--surface-2);border:2px solid var(--ink);border-radius:8px 8px 0 0}
-.rc-gba .rc-sh.l{left:7%}.rc-gba .rc-sh.r{right:7%}
-.rc-gba .rc-body{inset:0;background:var(--surface-2);border:2px solid var(--ink);border-radius:20px 20px 34px 34px/18px 18px 30px 30px;box-shadow:4px 4px 0 var(--blue-hi)}
-.rc-gba .mouth{left:33%;right:33%;top:-3px;height:6px;background:var(--ink);border-radius:2px}
-.rc-gba .rc-bez{left:28%;right:28%;top:10px;bottom:14px;background:var(--ink);border-radius:4px 4px 10px 4px}
-.rc-scr{position:absolute;inset:5px 6px;display:grid;place-items:center;background:#16303D;transition:background .15s}
-.rc-scr .logo-ys{font:7px/1 var(--f-pixel);color:var(--gold);opacity:0}
-.rc-gba .rc-pad{left:9%;top:38%;width:18px;height:18px;background:linear-gradient(var(--ink),var(--ink)) center/6px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 6px no-repeat}
-.rc-gba .rc-ab{right:8%;top:34%;width:22px;height:18px;background:radial-gradient(circle at 70% 30%,var(--gold) 0 4px,transparent 5px),radial-gradient(circle at 30% 70%,var(--blue-hi) 0 4px,transparent 5px)}
-.rc-ds{left:calc(100% + 8px + var(--tvw) + 20px + 150px + 14px);width:80px;height:118px}
-.rc-ds .rc-lid{left:3%;right:3%;top:0;height:46%;background:var(--surface-2);border:2px solid var(--ink);border-radius:9px 9px 3px 3px;box-shadow:4px 4px 0 var(--gold)}
-.rc-ds .rc-hinge{left:9%;right:9%;top:46%;height:5%;background:var(--ink);border-radius:2px}
-.rc-ds .rc-base{left:0;right:0;top:51%;bottom:0;background:var(--surface-2);border:2px solid var(--ink);border-radius:3px 3px 10px 10px;box-shadow:4px 4px 0 var(--gold)}
-.rc-ds .rc-scr{inset:7px 16px;border:2px solid var(--ink)}
-.rc-ds .mouth{left:34%;right:34%;top:0;height:1px}
+/* all three consoles share one scale: 0.8 px per real millimetre (N64 260 mm, GBA 144.5 mm, DS 148.7 mm wide);
+   the TV is a 21" set at the same scale */
+.room-con{--grey:#5E6A73;--grey-d:#3D4850;--grey-l:#7C8992}
+.rc-n64{left:calc(100% + 8px + (var(--tvw) - 208px) / 2);width:208px;height:58px}
+.rc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(4px 4px 0 var(--gold))}
+.rc-svg *{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.rc-svg .n-body{fill:var(--grey)}
+.rc-svg .n-top{fill:var(--grey-l)}
+.rc-svg .n-dark,.rc-svg .n-pwr-slot{fill:var(--grey-d)}
+.rc-svg .n-pwr{fill:var(--muted);transition:transform .2s,fill .2s}
+.rc-svg .n-win{fill:#16303D}
+.rc-svg .n-logo{font:7px/1 var(--f-pixel);fill:var(--gold);stroke:none}
+.rc-svg .n-c1{fill:var(--blue-hi)}.rc-svg .n-c2{fill:var(--gold)}.rc-svg .n-c3{fill:#3DDC84}
+.rc-svg .n-c1,.rc-svg .n-c2,.rc-svg .n-c3{stroke-width:1}
+.rc-svg .n-port{fill:#C9D3D8}
+.rc-svg .n-plug{fill:var(--grey)}
+.rc-svg .n-pin{fill:#C9D3D8;stroke:none}
+.rc-svg .n-led{fill:var(--gold-deep);transition:fill .2s}
+.rc-n64.in .n-pwr{transform:translateX(9px);fill:var(--gold)}
+.rc-n64.in .n-led{fill:#FF4D4D}
+/* the cartridge slot sits on top behind the hump: 118 mm of 260 */
+.rc-n64 .mouth{left:27.3%;right:27.3%;top:2px;height:1px}
+.rc-gba{left:calc(100% + 8px + var(--tvw) + 16px);width:116px;height:66px}
+.rc-gba .rc-sh{top:-5px;width:24%;height:12px;background:var(--grey-d);border:2px solid var(--ink);border-radius:7px 7px 0 0}
+.rc-gba .rc-sh.l{left:6%}.rc-gba .rc-sh.r{right:6%}
+.rc-gba .rc-body{inset:0;background:var(--grey);border:2px solid var(--ink);border-radius:16px 16px 28px 28px/14px 14px 24px 24px;box-shadow:4px 4px 0 var(--blue-hi)}
+/* slot 59 mm of 144.5 */
+.rc-gba .mouth{left:29.6%;right:29.6%;top:-3px;height:5px;background:var(--ink);border-radius:2px}
+.rc-gba .rc-bez{left:25.8%;right:25.8%;top:14.6%;bottom:19.5%;background:var(--ink);border-radius:3px 3px 9px 3px}
+.rc-scr{position:absolute;inset:4px 5px;display:grid;place-items:center;background:#16303D;transition:background .15s}
+.rc-scr .logo-ys{font:6px/1 var(--f-pixel);color:var(--gold);opacity:0}
+.rc-gba .rc-pad{left:8%;top:36%;width:15px;height:15px;background:linear-gradient(var(--ink),var(--ink)) center/5px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 5px no-repeat}
+.rc-gba .rc-ab{right:7%;top:32%;width:18px;height:16px;background:radial-gradient(circle at 70% 30%,var(--gold) 0 3.5px,transparent 4.5px),radial-gradient(circle at 30% 70%,var(--blue-hi) 0 3.5px,transparent 4.5px)}
+/* the DS lies open on the desk, seen from the front: the lid stands up, the base shows its front edge.
+   The card slides down behind the lid into the slot at the back of the base. */
+.rc-ds{left:calc(100% + 8px + var(--tvw) + 16px + 116px + 12px);width:119px;height:80px}
+.rc-ds .rc-lid{left:0;right:0;top:0;height:68px;background:var(--grey);border:2px solid var(--ink);border-radius:8px 8px 3px 3px;box-shadow:4px 4px 0 var(--gold);
+  background-image:radial-gradient(circle,var(--ink) 0 1px,transparent 1.5px),radial-gradient(circle,var(--ink) 0 1px,transparent 1.5px);
+  background-size:5px 5px;background-repeat:no-repeat;background-position:12% 50%,88% 50%}
+.rc-ds .rc-lid .rc-scr{inset:auto;left:29.5%;right:29.5%;top:13px;height:37px;border:2px solid var(--ink)}
+.rc-ds .rc-hinge{left:5%;right:5%;top:65px;height:6px;background:var(--grey-d);border:2px solid var(--ink);border-radius:3px}
+.rc-ds .rc-base{left:0;right:0;top:70px;bottom:0;background:var(--grey);border:2px solid var(--ink);border-radius:2px 2px 7px 7px;box-shadow:4px 4px 0 var(--gold)}
+/* DS card 33 mm in a 36 mm slot of 148.7 */
+.rc-ds .mouth{left:37.9%;right:37.9%;top:0;height:1px}
 .room-con.power .rc-scr{background:var(--paper)}
 .room-con.power .logo-ys{animation:logodrop .45s cubic-bezier(.3,1.5,.5,1) .05s forwards}
 .room-con.thunk{animation:thunk-room .28s cubic-bezier(.3,1.6,.5,1)}
