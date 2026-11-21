@@ -93,7 +93,7 @@
     var it = h.closest('.st-steps').querySelector('.st-it[data-k="' + h.getAttribute('data-k') + '"]');
     var cart = it && $('.cart', it);
     if (!cart) return;
-    h.addEventListener('mouseenter', function () { it.classList.add('hl'); });
+    h.addEventListener('mouseenter', function () { if (!fx) it.classList.add('hl'); });
     h.addEventListener('mouseleave', function () { it.classList.remove('hl'); });
     h.addEventListener('click', function (e) {
       cart.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: e.button,
@@ -114,6 +114,7 @@
   $$('.tw-it').forEach(function (it) {
     var timer = null, inside = false, goneTimer = null, infoTimer = null;
     function dismiss() {
+      if (fx) return;
       clearTimeout(infoTimer);
       it.classList.remove('info'); // another module was picked: its card replaces this one at once
       if (!it.classList.contains('out')) return;
@@ -126,6 +127,7 @@
     }
     towerItems.push({ el: it, dismiss: dismiss });
     function enter() {
+      if (fx) return;
       if (inside) return;
       inside = true;
       clearTimeout(timer);
@@ -144,6 +146,7 @@
       if (!it.classList.contains('turned')) timer = setTimeout(function () { it.classList.add('turned'); }, SLIDE_MS);
     }
     function leave() {
+      if (fx) return;
       if (!inside) return;
       inside = false;
       clearTimeout(timer);
@@ -167,6 +170,7 @@
     // no need to move the pointer over to the stage. Clicks on the module itself are handled by the module.
     var front = $('.tw-back .cart', it);
     function openFront(e) {
+      if (fx) { e.preventDefault(); return; }
       if (!front || e.target.closest('.cart')) return;
       e.preventDefault();
       if (e.ctrlKey || e.metaKey || e.shiftKey) { window.open(front.href, '_blank', 'noopener'); return; } // new tab, no animation
@@ -177,6 +181,14 @@
 
   // insert a cartridge into its console before opening its project page
   var fx = null;
+  // while a module is being inserted the whole page is locked: no other link may open
+  // (or skip the animation) until the page change happens
+  ['click', 'auxclick', 'keydown'].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      if (!fx || (t === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault(); e.stopPropagation();
+    }, true);
+  });
   function clearFx() { if (fx) { fx.layers.forEach(function (l) { l.remove(); }); fx.clone.remove(); fx = null; } }
 
   // each cartridge type (data-tier) goes into its own console; every cart slides down into its slot.
@@ -225,6 +237,7 @@
     flash.className = 'slot-fx';
     document.body.appendChild(flash);
     fx = { layers: [flash], clone: clone, src: c };
+    document.body.classList.add('fx-busy');
     // same flight as the overlay: hover above the slot, touch it, slide in while the part inside is clipped away
     var s = (m.width * cfg.fit) / r.width, w = r.width * s, h = r.height * s;
     var x = m.left + m.width / 2 - w / 2 - r.left, depth = h * cfg.depth, touchY = m.top - h;
@@ -276,6 +289,7 @@
     }
     c.style.visibility = 'hidden';
     fx = { layers: layers, clone: clone, src: c };
+    document.body.classList.add('fx-busy');
     var each = function (cls) { layers.forEach(function (l) { l.classList.add.apply(l.classList, cls); }); };
     overlay.getBoundingClientRect();
     each(['on']);
@@ -311,7 +325,8 @@
 
   $$('.cart[href*="projects/"]').forEach(function (c) {
     c.addEventListener('click', function (e) {
-      if (reduced || fx || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !c.animate) return;
+      if (fx) { e.preventDefault(); return; } // a module is already being inserted: the shelf is locked
+      if (reduced || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !c.animate) return;
       e.preventDefault();
       var cfg = CONSOLES[c.getAttribute('data-tier')];
       if (cfg && insertRoom(c, c.getAttribute('data-tier'))) return;
@@ -320,6 +335,7 @@
   });
   addEventListener('pageshow', function () {
     if (fx) { fx.src.style.visibility = ''; clearFx(); }
+    document.body.classList.remove('fx-busy');
     $$('.room-con').forEach(function (r) { r.classList.remove('in', 'thunk', 'power'); });
   });
 

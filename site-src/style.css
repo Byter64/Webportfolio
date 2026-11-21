@@ -395,6 +395,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .t-gba{--w:100%}.t-ds{--w:58%}
 }
 
+/* while a module is being inserted (body.fx-busy, set by app.js) the page takes no more input */
+.fx-busy *{pointer-events:none!important}
+
 /* consoles for the insert animation (app.js builds them inside .slot-fx) */
 .slot-fx .con{position:absolute;left:50%;transform:translateX(-50%)}
 .slot-fx .con *{position:absolute;box-sizing:border-box}
