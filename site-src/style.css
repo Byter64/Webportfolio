@@ -519,21 +519,28 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
    once it is out, .turned (.tw-flip turns it over with rotateX to the front side with the info card).
    Leaving: a turned module turns back first and then slides in; one that has not turned yet goes back at once. */
 /* the turned module and its info card reach outside the tower, so nothing may clip them */
-.lay.lay-3{overflow:visible;padding:40px 30px 110px}
+/* the frame is a little game room: pegboard wall, a desk the tower and the TV stand on,
+   a poster and a controller; the TV is the stage (module lands on top, info shows on the screen) */
+.lay.lay-3{position:relative;overflow:visible;padding:86px 30px 110px;
+  background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
+.lay.lay-3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
 .lay-3 .cart.t-n64{--w:360px}.lay-3 .cart.t-gba{--w:290px}.lay-3 .cart.t-ds{--w:200px}
 /* height of the big module on the stage (width / aspect ratio), so the info card can sit right under it */
 .lay-3 .tw-it.t-n64{--ch:calc(360px * 365 / 538)}.lay-3 .tw-it.t-gba{--ch:calc(290px * 35 / 57)}.lay-3 .tw-it.t-ds{--ch:calc(200px * 35 / 33)}
 /* the info card always sits at the same spot (top left anchor): under the tallest module (N64).
    Smaller modules land lower by --sdy, so every module's bottom edge meets that same line. */
-.lay-3 .tw-it{--chmax:calc(360px * 365 / 538);--sdy:calc((var(--chmax) - var(--ch)) / 2)}
+.lay-3 .tower{--chmax:calc(360px * 365 / 538);--tvh:286px;--tvw:420px}
+.lay-3 .tw-it{--sdy:calc((var(--chmax) - var(--ch)) / 2)}
 /* the stage: one fixed line beside the tower; every selected module flies there, module above it, info below */
-.tw-stage{position:absolute;left:calc(100% + 54px);top:134px;width:1px;height:0;pointer-events:none}
-.lay-3 .tw-info{width:360px;gap:5px;padding:0 14px 14px}
-.lay-3 .tw-info .tq{margin:0 -14px 6px;padding:7px 14px 6px;font-size:8px}
-.lay-3 .tw-info .tt{font-size:22px}
-.lay-3 .tw-info .kw span{font-size:11px;padding:4px 7px}
-.lay-3 .tw-info .meta{font-size:11px}
-.lay-3 .tw-info .sum{font-size:15px;-webkit-line-clamp:4}
+/* stage line = centre of the tallest module, which stands on top of the TV */
+.tw-stage{position:absolute;left:calc(100% + 54px);bottom:calc(var(--tvh) - 14px + var(--chmax) / 2 + 2px);width:1px;height:0;pointer-events:none}
+/* info card as TV picture: light text on the dark screen */
+.lay-3 .tw-info{width:360px;gap:5px;padding:0;background:none;border:0;box-shadow:none;color:var(--fg)}
+.lay-3 .tw-info .tq{margin:0 0 2px;padding:0;background:none;border:0;color:var(--gold);font-size:8px}
+.lay-3 .tw-info .tt{font-size:22px;color:var(--fg)}
+.lay-3 .tw-info .kw span{font-size:11px;padding:3px 7px;background:none;border-color:var(--blue-soft);color:var(--blue-soft)}
+.lay-3 .tw-info .meta{font-size:11px;color:var(--muted)}
+.lay-3 .tw-info .sum{font-size:14px;color:#CFD8E3;-webkit-line-clamp:3}
 .tower{position:relative;width:min(380px,100%);margin-left:max(0px,calc(50% - 500px));padding:20px 16px 18px;background:var(--ink);border:2px solid var(--ink);border-radius:70px 70px 8px 8px/36px 36px 8px 8px;box-shadow:6px 6px 0 #112C3B}
 .tw-head{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;width:fit-content;padding:8px 14px;background:#112C3B;border:2px solid #2A4552;border-radius:10px;color:var(--fg)}
 .tw-head .px{color:var(--gold)}
@@ -564,7 +571,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-face{position:absolute;left:0;width:max-content;transform:rotateX(180deg);backface-visibility:hidden}
 .tw-cartface{top:50%;transform:translateY(-50%) rotateX(180deg)}
 /* info card: no flight, no turn; it fades in at once at its place on the stage, under where the module lands */
-.tw-infobox{position:absolute;z-index:6;cursor:pointer;left:calc(100% + 54px);top:calc(50% + var(--fy, 0px) + var(--chmax) / 2 + 10px);
+.tw-infobox{position:absolute;z-index:6;cursor:pointer;left:calc(100% + 54px);top:calc(50% + var(--fy, 0px) + var(--chmax) / 2 + 2px + 16px + 14px);
   opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .1s,transform .12s,visibility 0s linear .1s}
 .tw-it.info .tw-infobox{opacity:1;visibility:visible;transform:none;transition:opacity .1s,transform .12s}
 /* the module grows from its spine size while it turns, so the picture is easy to see */
@@ -580,6 +587,29 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-it.turned .tw-back .cart{transform:none}
 .tw-feet{position:absolute;left:18%;right:18%;bottom:-14px;height:12px;background:linear-gradient(90deg,var(--ink) 0 22%,transparent 22% 78%,var(--ink) 78%)}
 
+/* TV next to the tower, standing on the desk; its screen shows the info card, the module lands on top.
+   Idle (no module out): "Insert cartridge" with a blinking arrow towards the tower. */
+.tv{position:absolute;z-index:0;left:calc(100% + 8px);bottom:-14px;width:var(--tvw);height:var(--tvh);padding:16px 16px 0;background:#B2C2CA;border:2px solid var(--ink);border-radius:18px 18px 10px 10px;box-shadow:6px 6px 0 #112C3B}
+.tv-screen{position:relative;height:calc(100% - 52px);background:#0E2632;border:3px solid var(--ink);border-radius:22px/16px;overflow:hidden;
+  background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,200,255,.06) 3px 4px)}
+.tv-panel{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:36px;padding:0 6px}
+.tv-panel i{width:18px;height:18px;border-radius:50%;background:#7E8D96;border:2px solid var(--ink)}
+.tv-panel b{order:-1;margin-right:auto;width:10px;height:10px;border-radius:50%;background:var(--gold-deep);border:2px solid var(--ink);transition:background .1s}
+.tower:has(.tw-it.info) .tv-panel b{background:var(--blue-hi)}
+.tv-idle{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--gold);font-size:11px;line-height:2.2;transition:opacity .1s}
+.tv-arrow{display:inline-block;animation:blink 1s steps(2) infinite}
+.tower:has(.tw-it.info) .tv-idle{opacity:0}
+/* wall poster and a controller on the desk, only where there is room for them */
+.room-poster{position:absolute;right:56px;top:58px;display:grid;gap:10px;width:150px;padding:22px 12px 20px;background:var(--gold);border:2px solid var(--ink);box-shadow:5px 5px 0 #112C3B;transform:rotate(2deg);text-align:center;color:var(--ink)}
+.room-poster::before{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--blue-hi);border:2px solid var(--ink)}
+.room-poster .px{font-size:15px}
+.room-pad{position:absolute;z-index:1;right:72px;bottom:88px;width:112px;height:44px;background:#3A3F4B;border:2px solid var(--ink);border-radius:22px;box-shadow:4px 4px 0 #2E2A12}
+.room-pad i{position:absolute;left:16px;top:15px;width:22px;height:8px;background:var(--ink);border-radius:2px}
+.room-pad i::after{content:"";position:absolute;left:7px;top:-7px;width:8px;height:22px;background:var(--ink);border-radius:2px}
+.room-pad b{position:absolute;top:13px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+.room-pad b:last-child{right:16px;background:var(--blue-hi)}.room-pad b:nth-of-type(1){right:36px;top:19px}
+@media (max-width:1180px){.room-poster,.room-pad{display:none}}
+
 @media (max-width:760px){
   .lay-1{padding-bottom:190px}
   .tower{margin:0 auto}
@@ -594,4 +624,5 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .tw-it.out .tw-back{display:flex}
   .tw-infobox{position:static;display:none;margin:0 0 8px;transform:none}
   .tw-it.info .tw-infobox{display:block}
+  .tv{display:none}
 }
