@@ -186,6 +186,16 @@
   // touches the slot (from then on the part below the slot line disappears inside the console).
   var OUT = 'inset(-10px -10px -10px -10px)', TOUCH = 'inset(-10px -10px 0px -10px)';
   function sunk(depth) { return 'inset(-10px -10px ' + (depth * 100) + '% -10px)'; }
+  // the hard shadow under a module slides in under it and fades out as the module lifts off, so it does
+  // not go into the console with the module. Only the last drop-shadow (the cast) changes; the outline stays.
+  function dropCast(clone) {
+    var sh = clone.querySelector('.shell');
+    if (!sh || !sh.animate) return;
+    var f = getComputedStyle(sh).filter, i = f.lastIndexOf('drop-shadow(');
+    if (i < 0) return;
+    sh.animate([{ filter: f }, { filter: f.slice(0, i) + 'drop-shadow(rgba(0, 0, 0, 0) 0px 0px 0px)' }],
+      { duration: 380, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' });
+  }
   // while a module is being inserted the page is locked: no other link opens. A second click
   // anywhere in the window (or Enter / space) skips the rest of the animation and opens the project.
   ['click', 'auxclick', 'keydown'].forEach(function (t) {
@@ -240,6 +250,7 @@
     clone.style.cssText += ';position:fixed;margin:0;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height +
       'px;z-index:61;transform-origin:0 0;transition:none;pointer-events:none';
     document.body.appendChild(clone);
+    dropCast(clone);
     c.style.visibility = 'hidden';
     var flash = document.createElement('div');
     flash.className = 'slot-fx';
@@ -291,6 +302,7 @@
     clone.style.cssText += ';position:fixed;margin:0;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height +
       'px;z-index:61;transform-origin:0 0;transition:none;pointer-events:none';
     document.body.appendChild(clone);
+    dropCast(clone);
     if (cfg.front) {
       var top = document.createElement('div');
       top.className = 'slot-fx front';
