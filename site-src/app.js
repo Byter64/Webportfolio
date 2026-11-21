@@ -72,13 +72,13 @@
   }
   $$('[data-cart="music"]').forEach(function (e) { e.addEventListener('click', function () { unlock('music'); }); });
 
-  // shelf layout comparison (temporary): buttons plus ?layout=0|1|3|4 in the URL
+  // shelf layout comparison (temporary): buttons plus ?layout=0|1|3 in the URL
   function setLayout(v) {
     $$('[data-layout]').forEach(function (e) { e.hidden = e.getAttribute('data-layout') !== v; });
     $$('[data-layout-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-layout-set') === v)); });
   }
   var layoutParam = new URLSearchParams(location.search).get('layout');
-  if (/^[0134]$/.test(layoutParam || '')) setLayout(layoutParam);
+  if (/^[013]$/.test(layoutParam || '')) setLayout(layoutParam);
   $$('[data-layout-set]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-layout-set');

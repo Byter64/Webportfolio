@@ -232,23 +232,16 @@ function layoutTower(all, t, lang) {
   return `<div class="tower"><div class="tw-head"><span class="px">YS</span><b>${lang === 'de' ? 'Spielesammlung' : 'Game collection'}</b></div><div class="tw-stack">${items}</div><div class="tw-feet" aria-hidden="true"></div></div>`;
 }
 
-// 4 · wall ledges: modules stand close together, info appears on a little handheld screen above the hovered one
-function layoutLedges(all, t, lang) {
-  return ['n64', 'gba', 'ds'].map(tr => `<div class="ledge lg-${tr}"><div class="lg-row">${byTier(all, tr).map(g => `<div class="lg-it">${cartOnly(g)}
-<div class="lg-pop" aria-hidden="true"><div class="lg-scr">${infoCard(g, 'lg-info')}</div><span class="lg-hinge"></span></div></div>`).join('')}</div><div class="lg-board" aria-hidden="true"></div></div>`).join('');
-}
-
 function shelfLayouts(t, rel, lang) {
   const all = SHELF.map(id => info(id, t, rel, lang));
   const names = lang === 'de'
-    ? [[0, 'Aktuell · Regalbretter'], [1, '1 · Treppe'], [3, '3 · Turm'], [4, '4 · Wandleisten']]
-    : [[0, 'Current · shelf planks'], [1, '1 · Steps'], [3, '3 · Tower'], [4, '4 · Wall ledges']];
+    ? [[0, 'Aktuell · Regalbretter'], [1, '1 · Treppe'], [3, '3 · Turm']]
+    : [[0, 'Current · shelf planks'], [1, '1 · Steps'], [3, '3 · Tower']];
   const bar = `<div class="layout-switch" role="group" aria-label="Shelf layout (comparison, temporary)"><span class="px">Layout</span>${names.map(([i, n]) => `<button type="button" data-layout-set="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>`;
   return `${bar}
 <div class="shelf" data-layout="0">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
 <div class="lay lay-1" data-layout="1" hidden>${layoutSteps(all, t, lang)}</div>
-<div class="lay lay-3" data-layout="3" hidden>${layoutTower(all, t, lang)}</div>
-<div class="lay lay-4" data-layout="4" hidden>${layoutLedges(all, t, lang)}</div>`;
+<div class="lay lay-3" data-layout="3" hidden>${layoutTower(all, t, lang)}</div>`;
 }
 
 function statsHtml(t, rel, lang) {
