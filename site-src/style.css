@@ -545,7 +545,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* while a module is on the stage, the invisible bridge reaches up and down to it */
 .tw-it.turned::after,.tw-it.info::after{top:calc(min(0px, var(--fy, 0px) - 320px));bottom:calc(min(0px, -1 * var(--fy, 0px) - 320px))}
 /* the empty slot that shows while the module is out */
-.tw-slot{display:block;height:100%;border-radius:14px/50%;background:#06090F;box-shadow:inset 0 0 0 2px #112C3B}
+.tw-slot{display:block;height:100%;border-radius:14px/50%;background:#06090F;box-shadow:inset 0 0 0 2px #112C3B;cursor:pointer}
 .tw-fly{position:absolute;inset:0;z-index:1;perspective:900px;transition:transform .28s cubic-bezier(.25,.8,.3,1)}
 .tw-flip{position:relative;height:100%;transform-style:preserve-3d;transition:transform .36s cubic-bezier(.45,0,.25,1)}
 .spine{position:relative;display:flex;height:100%;background:var(--shell);border:2px solid var(--line);border-radius:14px/50%;text-decoration:none;backface-visibility:hidden;transition:opacity 0s linear .14s}
@@ -564,7 +564,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-face{position:absolute;left:0;width:max-content;transform:rotateX(180deg);backface-visibility:hidden}
 .tw-cartface{top:50%;transform:translateY(-50%) rotateX(180deg)}
 /* info card: no flight, no turn; it fades in at once at its place on the stage, under where the module lands */
-.tw-infobox{position:absolute;z-index:6;left:calc(100% + 54px);top:calc(50% + var(--fy, 0px) + var(--chmax) / 2 + 10px);
+.tw-infobox{position:absolute;z-index:6;cursor:pointer;left:calc(100% + 54px);top:calc(50% + var(--fy, 0px) + var(--chmax) / 2 + 10px);
   opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .1s,transform .12s,visibility 0s linear .1s}
 .tw-it.info .tw-infobox{opacity:1;visibility:visible;transform:none;transition:opacity .1s,transform .12s}
 /* the module grows from its spine size while it turns, so the picture is easy to see */

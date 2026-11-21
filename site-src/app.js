@@ -162,6 +162,17 @@
     it.addEventListener('mouseleave', function () { if (!it.contains(document.activeElement)) leave(); });
     it.addEventListener('focusin', enter);
     it.addEventListener('focusout', function (e) { if (!it.contains(e.relatedTarget) && !it.matches(':hover')) leave(); });
+    // clicking anywhere on this module's place (top edge, empty slot, the module while it is still flying,
+    // or its info card) opens it like clicking the module itself, with the insert animation;
+    // no need to move the pointer over to the stage. Clicks on the module itself are handled by the module.
+    var front = $('.tw-back .cart', it);
+    function openFront(e) {
+      if (!front || e.target.closest('.cart')) return;
+      e.preventDefault();
+      if (e.ctrlKey || e.metaKey || e.shiftKey) { window.open(front.href, '_blank', 'noopener'); return; } // new tab, no animation
+      front.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    }
+    it.addEventListener('click', openFront);
   });
 
   // insert a cartridge into its console before opening its project page
