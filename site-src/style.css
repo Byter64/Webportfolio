@@ -475,10 +475,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-lights{position:absolute;left:50%;top:9px;display:flex;gap:6px;transform:translateX(-50%)}
 .tw-lights i{width:7px;height:7px;border-radius:50%;border:1.5px solid #2A4552;background:var(--gold)}
 .tw-lights i:nth-child(2){background:var(--blue-hi)}.tw-lights i:nth-child(3){background:#3DDC84}
-/* base plate under the slots: vents, cartridge count and a power light */
+/* base plate under the slots: vents and a power light */
 .tw-base{display:flex;align-items:center;gap:8px;margin-top:12px;padding:5px 8px;background:#112C3B;border:2px solid #2A4552;border-radius:6px}
 .tw-grill{flex:1;height:12px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px)}
-.tw-count{font-size:7px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
 .tw-led{width:7px;height:7px;border-radius:50%;background:var(--gold-deep);border:1.5px solid var(--ink)}
 .tower:has(.tw-it.out) .tw-led{background:var(--gold)}
 .tw-head{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;width:fit-content;padding:8px 26px;background:#112C3B;border:2px solid #2A4552;border-radius:10px;color:var(--fg)}
