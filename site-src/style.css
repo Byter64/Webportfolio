@@ -488,13 +488,16 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .stand{display:flex;flex-direction:column;align-items:center;min-width:260px}
 /* body = the stand itself: modules, side frame and front plate; the info card hangs below it */
 .st-body{position:relative;isolation:isolate;display:flex;flex-direction:column}
-.st-n64{--step:58px}.st-gba{--step:38px}.st-ds{--step:44px}
-.st-steps{display:grid;align-items:end;justify-items:center;padding:calc(var(--step) * (var(--n) - 1) + 28px) 38px 0 12px}
-.st-it{grid-area:1/1;pointer-events:none}
-.st-it .cart{pointer-events:auto;transform:translateY(calc(var(--k) * var(--step) * -1));transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+/* --step: how much higher each module stands, --dx: how far it moves back to the right (along the stair) */
+.st-n64{--step:58px;--dx:18px}.st-gba{--step:38px;--dx:14px}.st-ds{--step:44px;--dx:12px}
+.st-steps{display:grid;align-items:end;justify-items:start;padding:calc(var(--step) * (var(--n) - 1) + 28px) calc(var(--dx) * (var(--n) - 1) + 26px) 0 14px}
+.st-it{grid-area:1/1;display:flex;flex-direction:column;pointer-events:none;--x:calc(var(--k) * var(--dx));--y:calc(var(--k) * var(--step) * -1)}
+.st-it .cart{pointer-events:auto;transform:translate(var(--x),var(--y));transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
 .st-it .cart .body{filter:brightness(calc(1 - var(--k) * .08))}
-.st-it:hover .cart,.st-it:focus-within .cart{transform:translateY(calc(var(--k) * var(--step) * -1 - 22px))}
-.st-side{position:absolute;z-index:-1;right:4px;top:22px;bottom:14px;width:30px;background:var(--ink);clip-path:polygon(0 66%,33% 66%,33% 33%,66% 33%,66% 0,100% 0,100% 100%,0 100%)}
+.st-it:hover .cart,.st-it:focus-within .cart{transform:translate(var(--x),calc(var(--y) - 22px))}
+/* each module stands on its own tread; tread ends plus their risers draw the stair on the right */
+.st-tread{position:relative;height:10px;width:calc(100% + var(--dx) + 8px);margin-top:-2px;background:var(--ink);border-radius:0 4px 0 0;transform:translate(var(--x),var(--y))}
+.st-tread::after{content:"";position:absolute;right:0;top:0;width:10px;height:calc(var(--k) * var(--step) + 10px);background:var(--ink)}
 .st-plate{position:relative;z-index:2;align-self:stretch;margin-top:-16px;padding:9px 12px 8px;background:var(--ink);border-radius:0 0 6px 6px;text-align:center;color:#B2C2CA}
 .st-n64 .st-plate{color:var(--gold)}.st-gba .st-plate{color:var(--blue-soft)}
 .st-info{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);display:none;z-index:3}
