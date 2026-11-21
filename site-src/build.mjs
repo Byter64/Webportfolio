@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'site');
@@ -10,6 +11,8 @@ const SRC = path.join(ROOT, 'site-src');
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/projects.json'), 'utf8'));
 const skills = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/skills.json'), 'utf8'));
 const EMAIL = 'yannik.stamm@gmx.net';
+// changes whenever style.css or app.js change, so browsers never keep a stale copy
+const ASSET_V = crypto.createHash('sha1').update(fs.readFileSync(path.join(SRC, 'style.css'))).update(fs.readFileSync(path.join(SRC, 'app.js'))).digest('hex').slice(0, 8);
 const LANGS = ['en', 'de'];
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -54,7 +57,6 @@ const MEDIA = {
 const TIER = { 'wuehans': 'n64', 'tony-blob': 'n64', 'crocodile-invasion': 'gba', 'mitzi': 'gba', 'phoebus': 'gba',
   'hungry-ant': 'ds', 'cityplan': 'ds', 'music': 'ds' };
 const SHELF = ['wuehans', 'tony-blob', 'crocodile-invasion', 'mitzi', 'phoebus', 'hungry-ant', 'cityplan', 'music'];
-const TIER_TAG = { n64: ['Main quest', 'Hauptquest'], gba: ['Side quest', 'Nebenquest'], ds: ['Mini-game', 'Minispiel'] };
 
 // ---------- strings ----------
 const T = {
@@ -127,8 +129,8 @@ function head(t, title, desc, rel, altHref) {
 <link rel="alternate" hreflang="${t.other}" href="${altHref}">
 <link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${rel}assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${rel}assets/style.css">
-<script defer src="${rel}assets/app.js"></script>
+<link rel="stylesheet" href="${rel}assets/style.css?v=${ASSET_V}">
+<script defer src="${rel}assets/app.js?v=${ASSET_V}"></script>
 </head>`;
 }
 
@@ -167,7 +169,7 @@ function cartShell(id, href, art, title, year, meta, roles, extra, lang) {
   return `<div class="slot n-${tr}"><a class="cart t-${tr}" href="${href}" data-cart="${id}" data-tier="${tr}">
 <span class="body"><span class="shell" aria-hidden="true"></span><span class="d1" aria-hidden="true"></span><span class="d2" aria-hidden="true"></span>
 <span class="label">${art}</span><span class="mark" aria-hidden="true"></span>${extra}</span>
-<span class="tag"><span class="tq px"><span>${TIER_TAG[tr][lang === 'de' ? 1 : 0]}</span>${year ? `<span>${year}</span>` : ''}</span>
+<span class="tag">${year ? `<span class="tq px"><span>${year}</span></span>` : '<span class="tq px"></span>'}
 <h3>${title}</h3><span class="meta">${meta}</span><span class="roles">${roles}</span></span></a></div>`;
 }
 function tile(id, t, rel, lang) {
@@ -187,12 +189,12 @@ function tile(id, t, rel, lang) {
 // Everything a layout needs to know about one project.
 function info(id, t, rel, lang) {
   const tr = TIER[id], de = lang === 'de';
-  if (id === 'music') return { id, tr, href: '#music', title: t.music, year: '', quest: TIER_TAG[tr][de ? 1 : 0],
+  if (id === 'music') return { id, tr, href: '#music', title: t.music, year: '',
     art: '<span class="music-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></span>',
     kw: ['Reaper', de ? 'Komposition' : 'Composition', 'Arrangements'], meta: t.musicKind,
     sum: de ? 'Musik im Stil von Videospielen, meist für Videospiele, dazu Orchester- und Klavier-Arrangements.' : 'Music in the style of video games, mostly for video games, plus orchestral and piano arrangements.' };
   const p = proj(id), m = MEDIA[id];
-  return { id, tr, href: projUrl(id, rel), title: esc(p.title), year: esc(p.year), quest: TIER_TAG[tr][de ? 1 : 0],
+  return { id, tr, href: projUrl(id, rel), title: esc(p.title), year: esc(p.year),
     art: m.pixel ? img(m.tile, rel, '', 'pixel') : img(m.tile, rel, ''),
     kw: p.tech.map(esc), meta: `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(teamTxt(p, t))} · ${esc(L(p.time, lang))}`,
     sum: esc(L(p.summary, lang)) };
@@ -203,7 +205,7 @@ const cartOnly = (g, cls = '') => `<a class="cart t-${g.tr}${cls}" href="${g.hre
 <span class="label">${g.art}</span><span class="mark" aria-hidden="true"></span><span class="done px" aria-hidden="true">✓</span></span></a>`;
 const kwHtml = g => `<span class="kw">${g.kw.map(k => `<span>${k}</span>`).join('')}</span>`;
 // info card shown for the hovered / focused module
-const infoCard = (g, cls = '', more = true) => `<div class="pinfo t-${g.tr} ${cls}" aria-hidden="true"><span class="tq px"><span>${g.quest}</span>${g.year ? `<span>${g.year}</span>` : ''}</span>
+const infoCard = (g, cls = '', more = true) => `<div class="pinfo t-${g.tr} ${cls}" aria-hidden="true"><span class="tq px">${g.year ? `<span>${g.year}</span>` : ''}</span>
 <b class="tt">${g.title}</b>${kwHtml(g)}${more ? `<span class="meta">${g.meta}</span><span class="sum">${g.sum}</span>` : ''}</div>`;
 const byTier = (all, tr) => all.filter(g => g.tr === tr);
 
@@ -215,41 +217,36 @@ function layoutSteps(all, t, lang) {
     const items = gs.map((g, i) => ({ g, k: i })).reverse()
       .map(({ g, k }) => `<div class="st-it${k === 0 ? ' front' : ''}" style="--k:${k}">${cartOnly(g)}${infoCard(g, 'st-info', false)}</div>`).join('');
     return `<div class="stand st-${tr}" style="--n:${n}"><div class="st-steps">${items}<span class="st-side" aria-hidden="true"></span></div>
-<div class="st-plate px">${TIER_TAG[tr][lang === 'de' ? 1 : 0]}</div></div>`;
+<div class="st-plate" aria-hidden="true"></div></div>`;
   }).join('');
 }
 
-// 2 · one stand with two tiers: main projects in the raised back row, everything else in front
-function layoutTiers(all, t, lang) {
-  const row = (gs, cls) => `<div class="tr-row ${cls}">${gs.map((g, i) => `<div class="tr-it${cls === 'back' && i === 0 ? ' front' : ''}">${cartOnly(g)}${infoCard(g, 'tr-info')}</div>`).join('')}</div>`;
-  return `<div class="tiers"><div class="tr-rows">${row(byTier(all, 'n64'), 'back')}${row([...byTier(all, 'gba'), ...byTier(all, 'ds')], 'fore')}</div>
-<div class="tr-plate"><span class="px">${lang === 'de' ? 'Hauptquests hinten · Neben- und Minispiele vorne' : 'Main quests at the back · side quests and mini-games in front'}</span></div></div>`;
-}
-
-// 3 · tower: modules lie on their side, top edge with its end label facing out; hover pulls one out
+// 3 · tower: modules lie on their side, top edge with its end label (keywords) facing out.
+// Hover/focus: the module slides out of the tower to the right, then turns over to show its front and the info.
+// .tw-fly carries the slide, .tw-flip the turn; .sp is the top edge, .tw-back the front side + info card.
 function layoutTower(all, t, lang) {
-  const items = all.map(g => `<div class="tw-it t-${g.tr}"><a class="spine" href="${g.href}" data-cart-spine="${g.id}"><span class="sp-end" aria-hidden="true"></span>
-<span class="sp-label"><span class="sp-art" aria-hidden="true">${g.art}</span><span class="sp-title">${g.title}</span></span><span class="sp-end" aria-hidden="true"></span></a>
-<div class="tw-panel">${cartOnly(g)}${infoCard(g, 'tw-info')}</div></div>`).join('');
+  const items = all.map(g => `<div class="tw-it t-${g.tr}"><span class="tw-slot" aria-hidden="true"></span>
+<div class="tw-fly"><div class="tw-flip"><a class="spine" href="${g.href}" aria-label="${g.title}"><span class="sp-end" aria-hidden="true"></span>
+<span class="sp-label"><span class="sp-art" aria-hidden="true">${g.art}</span><span class="sp-kw">${g.kw.join(' · ')}</span></span><span class="sp-end" aria-hidden="true"></span></a>
+<div class="tw-back">${cartOnly(g)}${infoCard(g, 'tw-info')}</div></div></div></div>`).join('');
   return `<div class="tower"><div class="tw-head"><span class="px">YS</span><b>${lang === 'de' ? 'Spielesammlung' : 'Game collection'}</b></div><div class="tw-stack">${items}</div><div class="tw-feet" aria-hidden="true"></div></div>`;
 }
 
 // 4 · wall ledges: modules stand close together, info appears on a little handheld screen above the hovered one
 function layoutLedges(all, t, lang) {
   return ['n64', 'gba', 'ds'].map(tr => `<div class="ledge lg-${tr}"><div class="lg-row">${byTier(all, tr).map(g => `<div class="lg-it">${cartOnly(g)}
-<div class="lg-pop" aria-hidden="true"><div class="lg-scr">${infoCard(g, 'lg-info')}</div><span class="lg-hinge"></span></div></div>`).join('')}</div><div class="lg-board"><span class="px">${TIER_TAG[tr][lang === 'de' ? 1 : 0]}</span></div></div>`).join('');
+<div class="lg-pop" aria-hidden="true"><div class="lg-scr">${infoCard(g, 'lg-info')}</div><span class="lg-hinge"></span></div></div>`).join('')}</div><div class="lg-board" aria-hidden="true"></div></div>`).join('');
 }
 
 function shelfLayouts(t, rel, lang) {
   const all = SHELF.map(id => info(id, t, rel, lang));
   const names = lang === 'de'
-    ? ['Aktuell · Regalbretter', '1 · Treppe', '2 · Zwei Reihen', '3 · Turm', '4 · Wandleisten']
-    : ['Current · shelf planks', '1 · Steps', '2 · Two rows', '3 · Tower', '4 · Wall ledges'];
-  const bar = `<div class="layout-switch" role="group" aria-label="Shelf layout (comparison, temporary)"><span class="px">Layout</span>${names.map((n, i) => `<button type="button" data-layout-set="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>`;
+    ? [[0, 'Aktuell · Regalbretter'], [1, '1 · Treppe'], [3, '3 · Turm'], [4, '4 · Wandleisten']]
+    : [[0, 'Current · shelf planks'], [1, '1 · Steps'], [3, '3 · Tower'], [4, '4 · Wall ledges']];
+  const bar = `<div class="layout-switch" role="group" aria-label="Shelf layout (comparison, temporary)"><span class="px">Layout</span>${names.map(([i, n]) => `<button type="button" data-layout-set="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>`;
   return `${bar}
 <div class="shelf" data-layout="0">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
 <div class="lay lay-1" data-layout="1" hidden>${layoutSteps(all, t, lang)}</div>
-<div class="lay lay-2" data-layout="2" hidden>${layoutTiers(all, t, lang)}</div>
 <div class="lay lay-3" data-layout="3" hidden>${layoutTower(all, t, lang)}</div>
 <div class="lay lay-4" data-layout="4" hidden>${layoutLedges(all, t, lang)}</div>`;
 }
