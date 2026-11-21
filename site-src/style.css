@@ -693,24 +693,22 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .rc-gba .rc-scr{inset:auto;left:28.5%;right:28.3%;top:19.6%;bottom:30.1%;border:1.5px solid #2A4552}
 .rc-scr{position:absolute;inset:4px 5px;display:grid;place-items:center;background:#16303D;transition:background .15s}
 .rc-scr .logo-ys{font:6px/1 var(--f-pixel);color:var(--gold);opacity:0}
-/* the DS stands unfolded, both halves face-on (84.7 mm each). The card slides down behind the
+/* the original DS, unfolded and face-on (both halves 84.7 mm tall). The card slides down behind the
    top screen, into the slot above the lower half. */
 .rc-ds{left:calc(100% + 8px + var(--tvw) + 16px + 116px + 12px);width:119px;height:138px}
-.rc-ds .rc-lid,.rc-ds .rc-base{left:0;right:0;height:68px;background:var(--grey);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--gold)}
-.rc-ds .rc-lid{top:0;border-radius:9px 9px 4px 4px}
-.rc-ds .rc-base{bottom:0;border-radius:4px 4px 11px 11px}
-.rc-ds .rc-scr{inset:auto;left:29.5%;right:29.5%;top:12px;height:37px;border:2px solid var(--ink)}
-/* speakers: a small grid of holes on each side of the top screen */
-.rc-ds .rc-spk{position:absolute;top:22px;width:10px;height:14px;background:radial-gradient(circle,var(--ink) 0 1.2px,transparent 1.7px) 0 0/5px 4.67px}
-.rc-ds .rc-spk.l{left:11%}.rc-ds .rc-spk.r{right:11%}
-.rc-ds .rc-pad{position:absolute;left:8%;top:17px;width:15px;height:15px;background:linear-gradient(var(--ink),var(--ink)) center/5px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 5px no-repeat}
-.rc-ds .rc-abxy{position:absolute;right:6%;top:14px;width:21px;height:21px;
-  background:radial-gradient(circle at 50% 16%,#C9D3D8 0 2.3px,var(--ink) 2.4px 3.4px,transparent 3.5px),radial-gradient(circle at 16% 50%,#C9D3D8 0 2.3px,var(--ink) 2.4px 3.4px,transparent 3.5px),
-    radial-gradient(circle at 84% 50%,#C9D3D8 0 2.3px,var(--ink) 2.4px 3.4px,transparent 3.5px),radial-gradient(circle at 50% 84%,#C9D3D8 0 2.3px,var(--ink) 2.4px 3.4px,transparent 3.5px)}
-.rc-ds .rc-ss{position:absolute;right:9%;top:44px;width:14px;height:14px;background:radial-gradient(circle,var(--ink) 0 1.6px,transparent 2px) 0 0/7px 7px}
-.rc-ds .rc-hinge{left:6%;right:6%;top:64px;height:10px;background:var(--grey-d);border:2px solid var(--ink);border-radius:5px}
-.rc-ds .rc-hinge i{position:absolute;right:8px;top:1px;width:4px;height:4px;border-radius:50%;background:var(--gold-deep);transition:background .2s}
-.room-con.in .rc-hinge i{background:#3DDC84}
+.rc-svg .d-shell{fill:var(--grey)}
+.rc-svg .d-panel{fill:var(--grey-l)}
+.rc-svg .d-dark{fill:var(--grey-d)}
+.rc-svg .d-frame{fill:var(--ink)}
+.rc-svg .d-btn{fill:#C9D3D8}
+.rc-svg .d-hole{fill:var(--ink);stroke:none}
+.rc-svg .d-txt{font:3.6px/1 var(--f-pixel);fill:var(--ink);stroke:none}
+.rc-svg .d-led{fill:var(--gold-deep);stroke-width:1;transition:fill .2s}
+.rc-ds.in .d-led.p{fill:#3DDC84}
+/* both screens (61 x 46 mm) as HTML layers so they light up like the other consoles */
+.rc-ds .rc-scr{inset:auto;left:29.5%;right:29.5%;border:1.5px solid #2A4552}
+.rc-ds .rc-scr.t{top:8.2%;bottom:65.3%}
+.rc-ds .rc-scr.b{top:58.06%;bottom:15.44%}
 .rc-ds .mouth{left:37.9%;right:37.9%;top:0;height:1px}
 .room-con.power .rc-scr{background:var(--paper)}
 .room-con.power .logo-ys{animation:logodrop .45s cubic-bezier(.3,1.5,.5,1) .05s forwards}
