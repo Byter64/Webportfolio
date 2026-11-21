@@ -510,8 +510,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* the turned module and its info card reach outside the tower, so nothing may clip them */
 .lay.lay-3{overflow:visible;padding:40px 30px 110px}
 .lay-3 .cart.t-n64{--w:360px}.lay-3 .cart.t-gba{--w:290px}.lay-3 .cart.t-ds{--w:200px}
+/* height of the big module on the stage (width / aspect ratio), so the info card can sit right under it */
+.lay-3 .tw-it.t-n64{--ch:calc(360px * 365 / 538)}.lay-3 .tw-it.t-gba{--ch:calc(290px * 35 / 57)}.lay-3 .tw-it.t-ds{--ch:calc(200px * 35 / 33)}
 /* the stage: one fixed line beside the tower; every selected module flies there, module above it, info below */
-.tw-stage{position:absolute;left:calc(100% + 54px);top:262px;width:1px;height:0;pointer-events:none}
+.tw-stage{position:absolute;left:calc(100% + 54px);top:134px;width:1px;height:0;pointer-events:none}
 .lay-3 .tw-info{width:360px;gap:5px;padding:0 14px 14px}
 .lay-3 .tw-info .tq{margin:0 -14px 6px;padding:7px 14px 6px;font-size:8px}
 .lay-3 .tw-info .tt{font-size:22px}
@@ -540,15 +542,16 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .sp-art .music-art{font-size:12px;gap:2px}
 .sp-kw{font:11px/1.2 var(--f-mono);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
 .tw-it.t-ds .sp-kw{font-size:10px}
-/* front side: two faces that meet at the slot line (the module's centre line): the module always
-   above it and growing upwards, the info card always below it. Both are built upside down
-   (rotateX on each face, mirrored around the slot line), so the turn of .tw-flip brings them into place. */
+/* front side: two faces around the module's centre line (the line that flies to the stage): the big
+   module is centred on it, so it turns and grows around its own middle; the info card hangs right under
+   the module. Both are built upside down (rotateX on each face, mirrored around the centre line), so the
+   turn of .tw-flip brings them into place. */
 .tw-back{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;opacity:0;transition:opacity 0s linear .14s}
 .tw-face{position:absolute;left:0;width:max-content;transform:rotateX(180deg);backface-visibility:hidden}
-.tw-cartface{top:calc(50% + 6px)}
-.tw-infoface{bottom:calc(50% + 6px)}
+.tw-cartface{top:50%;transform:translateY(-50%) rotateX(180deg)}
+.tw-infoface{bottom:calc(50% + var(--ch) / 2 + 10px)}
 /* the module grows from its spine size while it turns, so the picture is easy to see */
-.tw-back .cart{transform:scale(.55);transform-origin:left bottom;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.tw-back .cart{transform:scale(.55);transform-origin:left center;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
 /* --fy (set by app.js) is the distance from this slot to the stage line */
 .tw-it.out .tw-fly{z-index:5;transform:translate(calc(100% + 54px),var(--fy,0px))}
 .tw-it.turned .tw-flip{transform:rotateX(180deg)}
