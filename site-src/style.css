@@ -693,23 +693,20 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .rc-gba .rc-scr{inset:auto;left:28.5%;right:28.3%;top:19.6%;bottom:30.1%;border:1.5px solid #2A4552}
 .rc-scr{position:absolute;inset:4px 5px;display:grid;place-items:center;background:#16303D;transition:background .15s}
 .rc-scr .logo-ys{font:6px/1 var(--f-pixel);color:var(--gold);opacity:0}
-/* the original DS, unfolded and face-on (both halves 84.7 mm tall). The card slides down behind the
-   top screen, into the slot above the lower half. */
-.rc-ds{left:calc(100% + 8px + var(--tvw) + 16px + 116px + 12px);width:119px;height:138px}
+/* the DS Lite, unfolded and face-on, traced from a photo: 133 mm wide, 139 mm from top to bottom.
+   The card slides down behind the top screen, into the slot above the lower half. */
+.rc-ds{left:calc(100% + 8px + var(--tvw) + 16px + 116px + 12px);width:106px;height:111px}
 .rc-svg .d-shell{fill:var(--grey)}
-.rc-svg .d-panel{fill:var(--grey-l)}
 .rc-svg .d-dark{fill:var(--grey-d)}
 .rc-svg .d-frame{fill:var(--ink)}
 .rc-svg .d-btn{fill:#C9D3D8}
 .rc-svg .d-hole{fill:var(--ink);stroke:none}
-.rc-svg .d-txt{font:3.6px/1 var(--f-pixel);fill:var(--ink);stroke:none}
-.rc-svg .d-led{fill:var(--gold-deep);stroke-width:1;transition:fill .2s}
-.rc-ds.in .d-led.p{fill:#3DDC84}
-/* both screens (61 x 46 mm) as HTML layers so they light up like the other consoles */
-.rc-ds .rc-scr{inset:auto;left:29.5%;right:29.5%;border:1.5px solid #2A4552}
-.rc-ds .rc-scr.t{top:8.2%;bottom:65.3%}
-.rc-ds .rc-scr.b{top:58.06%;bottom:15.44%}
-.rc-ds .mouth{left:37.9%;right:37.9%;top:0;height:1px}
+/* both screens as HTML layers so they light up like the other consoles */
+.rc-ds .rc-scr{inset:auto;left:26.9%;right:26.7%;border:1.5px solid #2A4552}
+.rc-ds .rc-scr.t{top:7.68%;bottom:59.46%}
+.rc-ds .rc-scr.b{top:58.39%;bottom:8.75%}
+/* DS card 33 mm in a 35 mm slot of 133 */
+.rc-ds .mouth{left:36.8%;right:36.8%;top:0;height:1px}
 .room-con.power .rc-scr{background:var(--paper)}
 .room-con.power .logo-ys{animation:logodrop .45s cubic-bezier(.3,1.5,.5,1) .05s forwards}
 .room-con.thunk{animation:thunk-room .28s cubic-bezier(.3,1.6,.5,1)}
