@@ -181,12 +181,13 @@
 
   // insert a cartridge into its console before opening its project page
   var fx = null;
-  // while a module is being inserted the whole page is locked: no other link may open
-  // (or skip the animation) until the page change happens
+  // while a module is being inserted the page is locked: no other link opens. A second click
+  // anywhere in the window (or Enter / space) skips the rest of the animation and opens the project.
   ['click', 'auxclick', 'keydown'].forEach(function (t) {
     document.addEventListener(t, function (e) {
       if (!fx || (t === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return;
       e.preventDefault(); e.stopPropagation();
+      if (t !== 'auxclick' && fx.go) fx.go();
     }, true);
   });
   function clearFx() { if (fx) { fx.layers.forEach(function (l) { l.remove(); }); fx.clone.remove(); fx = null; } }
@@ -250,6 +251,7 @@
       { transform: t(touchY + depth), clipPath: 'inset(0 0 ' + (cfg.depth * 100) + '% 0)' }
     ], { duration: 1050, fill: 'forwards' });
     var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
+    mine.go = go;
     anim.onfinish = function () {
       con.classList.add('in', 'thunk');
       setTimeout(function () { con.classList.add('power'); }, 200);
@@ -314,6 +316,7 @@
       { transform: t(touchY + depth), clipPath: 'inset(0 0 ' + (cfg.depth * 100) + '% 0)' }
     ], { duration: 1050, fill: 'forwards' });
     var mine = fx, go = function () { if (fx === mine && !mine.gone) { mine.gone = true; location.href = href; } };
+    mine.go = go;
     anim.onfinish = function () {
       each(['in', 'thunk']);
       setTimeout(function () { each(['power']); }, 200);
