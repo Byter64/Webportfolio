@@ -508,7 +508,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
    once it is out, .turned (.tw-flip turns it over with rotateX to the front side with the info card).
    Leaving: a turned module turns back first and then slides in; one that has not turned yet goes back at once. */
 /* the turned module and its info card reach outside the tower, so nothing may clip them */
-.lay.lay-3{overflow:visible;padding:110px 30px 150px}
+.lay.lay-3{overflow:visible;padding:150px 30px 240px}
 .lay-3 .cart.t-n64{--w:280px}.lay-3 .cart.t-gba{--w:220px}.lay-3 .cart.t-ds{--w:150px}
 .tower{position:relative;width:min(380px,100%);margin-left:max(0px,calc(50% - 500px));padding:20px 16px 18px;background:var(--ink);border:2px solid var(--ink);border-radius:70px 70px 8px 8px/36px 36px 8px 8px;box-shadow:6px 6px 0 #112C3B}
 .tw-head{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;width:fit-content;padding:8px 14px;background:#112C3B;border:2px solid #2A4552;border-radius:10px;color:var(--fg)}
@@ -530,10 +530,15 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .sp-art .music-art{font-size:12px;gap:2px}
 .sp-kw{font:11px/1.2 var(--f-mono);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
 .tw-it.t-ds .sp-kw{font-size:10px}
-/* front side: starts turned away, centred on the module */
-.tw-back{position:absolute;left:0;top:50%;display:flex;align-items:center;gap:16px;width:max-content;transform:translateY(-50%) rotateX(180deg);backface-visibility:hidden;pointer-events:none;opacity:0;transition:opacity 0s linear .14s}
+/* front side: two faces that meet at the slot line (the module's centre line): the module always
+   above it and growing upwards, the info card always below it. Both are built upside down
+   (rotateX on each face, mirrored around the slot line), so the turn of .tw-flip brings them into place. */
+.tw-back{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;opacity:0;transition:opacity 0s linear .14s}
+.tw-face{position:absolute;left:0;width:max-content;transform:rotateX(180deg);backface-visibility:hidden}
+.tw-cartface{top:calc(50% + 6px)}
+.tw-infoface{bottom:calc(50% + 6px)}
 /* the module grows from its spine size while it turns, so the picture is easy to see */
-.tw-back .cart{transform:scale(.55);transform-origin:left center;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.tw-back .cart{transform:scale(.55);transform-origin:left bottom;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
 .tw-it.out .tw-fly{z-index:5;transform:translateX(calc(100% + 54px))}
 .tw-it.turned .tw-flip{transform:rotateX(180deg)}
 /* swap the faces exactly at the half turn; hiding with opacity keeps keyboard focus on the link */
@@ -542,12 +547,6 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-it.turned .tw-back .cart{transform:none}
 .tw-feet{position:absolute;left:18%;right:18%;bottom:-14px;height:12px;background:linear-gradient(90deg,var(--ink) 0 22%,transparent 22% 78%,var(--ink) 78%)}
 
-/* not enough room for module and card side by side: card under the module, and the whole front side
-   hangs down from the slot (built upside down so the turn mirrors it into place) */
-@media (max-width:1100px){
-  .tw-back{flex-direction:column;align-items:flex-start;gap:10px;top:auto;bottom:0;transform:rotateX(180deg)}
-  .lay.lay-3{padding-bottom:420px}
-}
 @media (max-width:760px){
   .lay-1{padding-bottom:190px}
   .tower{margin:0 auto}
@@ -555,7 +554,8 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .tw-fly{position:relative;inset:auto;transform:none!important;perspective:none}
   .tw-flip{height:auto;transform:none!important}
   .spine{height:var(--sh)}
-  .tw-back{display:none;position:static;transform:none;width:auto;flex-wrap:wrap;margin:10px 0 6px;opacity:1}
+  .tw-back{display:none;position:static;flex-direction:column;align-items:flex-start;gap:10px;margin:10px 0 6px;opacity:1}
+  .tw-face{position:static;transform:none}
   .tw-back .cart{transform:none}
   .tw-it.turned .spine{opacity:1}
   .tw-it.out .tw-back{display:flex}

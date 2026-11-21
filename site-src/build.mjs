@@ -223,12 +223,12 @@ function layoutSteps(all, t, lang) {
 
 // 3 · tower: modules lie on their side, top edge with its end label (keywords) facing out.
 // Hover/focus: the module slides out of the tower to the right, then turns over to show its front and the info.
-// .tw-fly carries the slide, .tw-flip the turn; .sp is the top edge, .tw-back the front side + info card.
+// .tw-fly carries the slide, .tw-flip the turn; .sp is the top edge, .tw-back the front side: module face above the slot line, info face below.
 function layoutTower(all, t, lang) {
   const items = all.map(g => `<div class="tw-it t-${g.tr}"><span class="tw-slot" aria-hidden="true"></span>
 <div class="tw-fly"><div class="tw-flip"><a class="spine" href="${g.href}" aria-label="${g.title}"><span class="sp-end" aria-hidden="true"></span>
 <span class="sp-label"><span class="sp-art" aria-hidden="true">${g.art}</span><span class="sp-kw">${g.kw.join(' · ')}</span></span><span class="sp-end" aria-hidden="true"></span></a>
-<div class="tw-back">${cartOnly(g)}${infoCard(g, 'tw-info')}</div></div></div></div>`).join('');
+<div class="tw-back"><div class="tw-face tw-cartface">${cartOnly(g)}</div><div class="tw-face tw-infoface">${infoCard(g, 'tw-info')}</div></div></div></div></div>`).join('');
   return `<div class="tower"><div class="tw-head"><span class="px">YS</span><b>${lang === 'de' ? 'Spielesammlung' : 'Game collection'}</b></div><div class="tw-stack">${items}</div><div class="tw-feet" aria-hidden="true"></div></div>`;
 }
 
