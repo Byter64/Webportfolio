@@ -63,7 +63,7 @@ const T = {
     kicker: ['Technical Game Designer', 'Systems · Gameplay · Game Feel'],
     tagline: ['B.Sc. Games Engineering, M.Sc. in Copenhagen.', 'I build systems that feel good to play.'],
     ctaStartCap: 'Open cartridges to earn XP', ctaStart: 'Press start', ctaPdfCap: 'In a rush? Everything on one PDF', ctaPdf: 'Portfolio PDF',
-    shelfLabel: 'Quick glance', shelfTitle: 'Cartridge shelf', shelfCopy: 'Every project at a glance. Hover for roles, open a cartridge for the full story.',
+    shelfTitle: 'Cartridge shelf', shelfCopy: 'Every project at a glance. Hover for roles, open a cartridge for the full story.',
     team: 'Team', solo: 'Solo', featured: 'Featured', music: 'Music', musicKind: 'Reaper · OSTs & arrangements',
     featLabel: 'Featured cartridge', featCta: 'Read the case study',
     statsLabel: 'Character sheet', statsTitle: 'Stats', statsCopy: 'Every stat is backed by a project. Hover or focus a stat to see where it was used.',
@@ -82,7 +82,7 @@ const T = {
     kicker: ['Technischer Game Designer', 'Systeme · Gameplay · Game Feel'],
     tagline: ['B.Sc. Games Engineering, M.Sc. in Kopenhagen.', 'Ich baue Systeme, die sich gut spielen.'],
     ctaStartCap: 'Cartridges öffnen, XP sammeln', ctaStart: 'Press start', ctaPdfCap: 'Wenig Zeit? Alles als PDF', ctaPdf: 'Portfolio-PDF',
-    shelfLabel: 'Schnellüberblick', shelfTitle: 'Cartridge-Regal', shelfCopy: 'Alle Projekte auf einen Blick. Darüberfahren zeigt die Rollen, eine Cartridge öffnet die ganze Geschichte.',
+    shelfTitle: 'Cartridge-Regal', shelfCopy: 'Alle Projekte auf einen Blick. Darüberfahren zeigt die Rollen, eine Cartridge öffnet die ganze Geschichte.',
     team: 'Team', solo: 'Allein', featured: 'Highlight', music: 'Musik', musicKind: 'Reaper · OSTs & Arrangements',
     featLabel: 'Highlight-Cartridge', featCta: 'Zur Fallstudie',
     statsLabel: 'Charakterbogen', statsTitle: 'Werte', statsCopy: 'Jeder Wert ist mit einem Projekt belegt. Darüberfahren oder antippen zeigt, wo er eingesetzt wurde.',
@@ -215,7 +215,7 @@ ${hud(t, rel, home, altHref)}
 </div></section>
 
 <section id="shelf" class="sec"><div class="wrap">
-  <div class="sec-head"><span class="px">${t.shelfLabel}</span><h2>${t.shelfTitle}</h2><p>${t.shelfCopy}</p></div>
+  <div class="sec-head"><h2>${t.shelfTitle}</h2><p>${t.shelfCopy}</p></div>
   <div class="shelf">${SHELF.map(id => tile(id, t, rel, lang)).join('')}</div>
 </div></section>
 
