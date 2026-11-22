@@ -4,11 +4,9 @@ en:
     - target: "#shelf"
       label: Projects
     - target: /stats.html
-      label: Stats
+      label: About & Contact
     - target: "#music"
       label: Music
-    - target: "#contact"
-      label: Contact
   kicker:
     - Technical Game Designer
     - Systems · Gameplay · Game Feel
@@ -23,9 +21,9 @@ en:
   music: Music
   musicKind: Reaper · OSTs & arrangements
   statsLabel: Character sheet
-  statsTitle: Stats
-  statsCopy: Every stat is backed by a project. Hover or focus a stat to see where
-    it was used.
+  statsTitle: About & Contact
+  statsCopy: My background and skills at a glance. Select a skill to see the
+    projects behind it, or get in touch below.
   proven: Proven in
   cls: Class
   base: Base
@@ -72,11 +70,9 @@ de:
     - target: "#shelf"
       label: Projekte
     - target: /de/stats.html
-      label: Werte
+      label: Über mich & Kontakt
     - target: "#music"
       label: Musik
-    - target: "#contact"
-      label: Kontakt
   kicker:
     - Technischer Game Designer
     - Systeme · Gameplay · Game Feel
@@ -91,9 +87,9 @@ de:
   music: Musik
   musicKind: Reaper · OSTs & Arrangements
   statsLabel: Charakterbogen
-  statsTitle: Werte
-  statsCopy: Jeder Wert ist mit einem Projekt belegt. Darüberfahren oder antippen
-    zeigt, wo er eingesetzt wurde.
+  statsTitle: Über mich & Kontakt
+  statsCopy: Mein Profil und meine Fähigkeiten auf einen Blick. Wähle einen Skill
+    für passende Projektbelege oder schreib mir weiter unten.
   proven: Belegt in
   cls: Klasse
   base: Basis

@@ -35,7 +35,7 @@ Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Abschnitt-IDs s
 
 ## Weitere Inhalte
 
-**Website, Kontakt und Stats-Profil** enthält gemeinsame Angaben sowie Porträt, Standort und Studium für die Stats-Seite. **Stats: Skills und Stärken** enthält deren Skillgruppen und Perks. **Seitentexte und Oberfläche** enthält die Überschriften und Beschreibungen der Startseite, der Stats-Seite und weiterer Ansichten. **Musik** und **Rechtliches** sind eigene Einstellungsseiten.
+Unter **About & Contact** stehen die Keystatic-Seiten **Profil und Kontakt** für gemeinsame Angaben, Porträt, Social-Links und PDF sowie **Skills und Stärken** für Skillgruppen und Perks. **Seitentexte und Oberfläche** enthält die Überschriften und Beschreibungen der Startseite, der About-&-Contact-Seite und weiterer Ansichten. **Musik** und **Rechtliches** sind eigene Einstellungsseiten.
 
 Englisch ist die Ausgangssprache; leeres Deutsch verwendet Englisch. Längere Texte liegen als Markdoc, Metadaten als YAML vor. Forschung unter `content/research/` ist keine veröffentlichte Datenquelle. Rechtliche Platzhalter und das gekennzeichnete KI-Porträt müssen vor einer Veröffentlichung geprüft beziehungsweise ersetzt werden.
 
@@ -50,6 +50,6 @@ Englisch ist die Ausgangssprache; leeres Deutsch verwendet Englisch. Längere Te
 
 Der Keystatic Reader verwendet dasselbe Schema wie der Editor. Keine synchronisierten Zweitdateien und keine zusätzliche Astro-Collection. Der Produktionsbuild enthält keine Editor-Routen und benötigt keinen Node-Server. Telemetrie ist für die Projektbefehle deaktiviert.
 
-Profil und Skills stehen auf `/stats.html` beziehungsweise `/de/stats.html` und sind im Hauptmenü unter „Stats“/„Werte“ erreichbar. Alte Startseitenlinks mit `#stats` leiten mit JavaScript dorthin weiter. Die übrigen Seiten- und Medien-URLs bleiben erhalten. Browserfortschritt wird aus `ys-progress-v1` nach `ys-progress-v2` übernommen. Ausgeblendete/entfernte Projekte zählen nicht; ihre Besuchshistorie bleibt für ein späteres Wiedereinblenden erhalten. Fortschritt ist an Browser und Origin gebunden und wird bei einem Domainwechsel nicht automatisch übertragen.
+Profil, Skills und Kontakt stehen gemeinsam auf `/stats.html` beziehungsweise `/de/stats.html` und sind im Hauptmenü unter „About & Contact“/„Über mich & Kontakt“ erreichbar. Die bestehenden Seitenadressen bleiben erhalten; alte Startseitenlinks mit `#stats` oder `#contact` leiten mit JavaScript zur passenden Stelle weiter. Die übrigen Seiten- und Medien-URLs bleiben erhalten. Browserfortschritt wird aus `ys-progress-v1` nach `ys-progress-v2` übernommen. Ausgeblendete/entfernte Projekte zählen nicht; ihre Besuchshistorie bleibt für ein späteres Wiedereinblenden erhalten. Fortschritt ist an Browser und Origin gebunden und wird bei einem Domainwechsel nicht automatisch übertragen.
 
 Browserprüfung: Den Bearbeitungsserver mit Strg+C beenden und nach dem Build mit `npm run preview` die Ausgabe auf Port 8080 starten. Dann in einem zweiten Fenster `npm run test:browser` ausführen. Unter Windows wird vorhandenes Google Chrome verwendet; bei Bedarf den ausführbaren Browserpfad über `CHROME_PATH` setzen. Aufnahmen landen im ignorierten Ordner `test-results/`.

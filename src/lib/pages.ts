@@ -140,13 +140,25 @@ ${proof ? `<p class="proof">${t.proven}: ${proof}</p>` : ''}</div>`;
   </div>
 </div></section>`;
     }
+    function contactSection(t) {
+        return `<section id="contact" class="sec contact"><div class="wrap">
+  <span class="px accent">${t.contactLabel}</span>
+  <h2>${t.contactTitle}</h2>
+  <p class="lead">${t.contactCopy}</p>
+  <div class="mail"><a class="btn primary" href="mailto:${EMAIL}"><kbd>A</kbd>${EMAIL}</a><button type="button" class="btn" data-copy="${EMAIL}" data-copied="${t.copied}">${t.copy}</button></div>
+  <ul class="socials">
+${c.site.socials.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(L(l.label, lang))} ↗</a></li>`).join('')}
+<li><a href="${esc(c.media[c.site.pdf].url)}" target="_blank" rel="noopener">${t.ctaPdf} ↗</a></li>
+  </ul>
+</div></section>`;
+    }
     function statsPage() {
         const t = T[lang], rel = lang === 'de' ? '../' : '';
         const altHref = lang === 'de' ? '../stats.html' : 'de/stats.html';
         return `${head(t, `${t.statsTitle} · ${esc(c.site.name)}`, t.statsCopy, rel, altHref)}
 <body data-page="stats" data-lang="${lang}">
 ${hud(t, rel, homeUrl(lang), altHref)}
-<main id="main">${statsSection(t, rel, lang)}</main>
+<main id="main">${statsSection(t, rel, lang)}${contactSection(t)}</main>
 ${footer(t, rel, lang)}`;
     }
     function indexPage() {
@@ -182,16 +194,6 @@ ${c.music.visible ? `<section id="music" class="sec" data-music><div class="wrap
   <div class="ach" data-ach-list>${ACH.map(a => `<div class="a" data-ach="${a[0]}"><div class="ico">${a[1]}</div><div><b>${a[2][lang === 'de' ? 1 : 0]}</b><span>${a[3][lang === 'de' ? 1 : 0]}</span></div></div>`).join('')}</div>
 </div></section>
 
-<section id="contact" class="sec contact"><div class="wrap">
-  <span class="px accent">${t.contactLabel}</span>
-  <h2>${t.contactTitle}</h2>
-  <p class="lead">${t.contactCopy}</p>
-  <div class="mail"><a class="btn primary" href="mailto:${EMAIL}"><kbd>A</kbd>${EMAIL}</a><button type="button" class="btn" data-copy="${EMAIL}" data-copied="${t.copied}">${t.copy}</button></div>
-  <ul class="socials">
-${c.site.socials.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(L(l.label, lang))} ↗</a></li>`).join('')}
-<li><a href="${esc(c.media[c.site.pdf].url)}" target="_blank" rel="noopener">${t.ctaPdf} ↗</a></li>
-  </ul>
-</div></section>
 </main>
 ${footer(t, rel, lang)}`;
     }

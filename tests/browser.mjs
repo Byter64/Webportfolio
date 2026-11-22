@@ -18,9 +18,13 @@ try {
       assert.equal(await page.locator('.cart[href*="projects/"]').count(), manifest.projects.length);
       assert.deepEqual(errors, []);
       // Load lazy media before recording the complete page.
-      await page.locator('#contact').scrollIntoViewIfNeeded();
+      await page.locator('#music').scrollIntoViewIfNeeded();
       await page.locator('#main').scrollIntoViewIfNeeded();
       await page.screenshot({ path: `test-results/production-${width}-${colorScheme}.png`, fullPage: true });
+      await page.locator('header.hud .nav a[href$="stats.html"]').click();
+      assert.equal(await page.locator('#contact').count(), 1);
+      await page.locator('#contact').scrollIntoViewIfNeeded();
+      assert.equal(await page.locator('#stats').count(), 1);
       await page.close();
     }
   }

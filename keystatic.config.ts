@@ -16,7 +16,8 @@ export default config({
     storage: { kind: 'local' },
     ui: { navigation: {
         Inhalte: ['projectLibrary', 'mediaLibrary'],
-        Einstellungen: ['site', 'skills', 'music', 'legal', 'interface'],
+        'About & Contact': ['site', 'skills'],
+        Einstellungen: ['music', 'legal', 'interface'],
     } },
     collections: {
         projects: collection({ label: 'Projektübersicht', path: 'content/projects/*/', slugField: 'key', columns: ['name', 'order', 'hidden'], schema: {
@@ -51,14 +52,14 @@ export default config({
     singletons: {
         projectLibrary: singleton({ label: 'Projektübersicht', path: 'content/settings/project-library/', schema: { preview: projectLibraryField() } }),
         mediaLibrary: singleton({ label: 'Medienübersicht', path: 'content/settings/media-library/', schema: { preview: mediaLibraryField() } }),
-        site: singleton({ label: 'Website, Kontakt und Stats-Profil', path: 'content/settings/site/', schema: {
+        site: singleton({ label: 'Profil und Kontakt', path: 'content/settings/site/', schema: {
                 name: text('Name', true), initials: text('Initialen', true), role: localized('Berufsbezeichnung', true),
-                location: localized('Stats: Wohnort'), origin: localized('Stats: Herkunft'), level: fields.integer({ label: 'Stats: Level / Alter' }), quest: text('Stats: Studium / Quest'),
-                portrait: relation('Stats: Porträt'), portraitNote: localized('Stats: Porträt-Hinweis'),
+                location: localized('Wohnort'), origin: localized('Herkunft'), level: fields.integer({ label: 'Level / Alter' }), quest: text('Studium / Quest'),
+                portrait: relation('Porträt'), portraitNote: localized('Porträt-Hinweis'),
                 email: text('E-Mail', true), socials: links, pdf: relation('Portfolio-PDF'),
                 seo: localized('SEO-Beschreibung'), socialImage: relation('Standard-Vorschaubild'),
             } }),
-        skills: singleton({ label: 'Stats: Skills und Stärken', path: 'content/settings/skills/', schema: {
+        skills: singleton({ label: 'Skills und Stärken', path: 'content/settings/skills/', schema: {
                 groups: fields.array(fields.object({ name: localized('Gruppe', true), items: fields.array(fields.object({ name: localized('Skill', true), lv: fields.integer({ label: 'Level', validation: { min: 1, max: 10 }, defaultValue: 1 }), years: fields.integer({ label: 'Jahre', validation: { min: 0 } }), proof: fields.array(relation('Projektbeleg', 'projects'), { label: 'Belege' }) }), { label: 'Skills', itemLabel: p => p.fields.name.fields.en.value }) }), { label: 'Skills', itemLabel: p => {
                     const group = p.fields.name.fields.de.value.trim() || p.fields.name.fields.en.value;
                     const skills = p.fields.items.elements.map(item => item.fields.name.fields.de.value.trim() || item.fields.name.fields.en.value).filter(Boolean);
