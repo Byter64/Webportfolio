@@ -57,6 +57,12 @@ test('all pages, no featured section, one and zero projects', async () => {
         assert.ok(!html.includes('class="sec feat"'));
         assert.ok(!html.includes('Featured cartridge'));
         assert.ok(!html.includes('Highlight-Cartridge'));
+        assert.ok(!html.includes('<section id="stats"'));
+        const stats = createPages(c, lang).statsPage();
+        assert.ok(stats.includes('<section id="stats"'));
+        assert.ok(stats.includes('data-stat'));
+        assert.ok(stats.includes(lang === 'de' ? 'href="/de/stats.html"' : 'href="/stats.html"'));
+        assert.ok(stats.includes(lang === 'de' ? 'href="../stats.html"' : 'href="de/stats.html"'));
         for (const p of c.projects)
             assert.ok(createPages(c, lang).projectPage(p).includes(p.name));
     }

@@ -4,6 +4,10 @@ import { sanitize, evaluate, readProgress } from './progress.mjs';
 // State lives only in localStorage (never sent anywhere). Page works fully without it.
 (function () {
     'use strict';
+    if (document.body.getAttribute('data-page') === 'index' && location.hash === '#stats') {
+        location.replace((document.body.getAttribute('data-lang') === 'de' ? '/de' : '') + '/stats.html');
+        return;
+    }
     var KEY = 'ys-progress-v2';
     var manifest = JSON.parse(document.getElementById('progress-data').textContent);
     var PROJECTS = manifest.projects;

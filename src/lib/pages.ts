@@ -44,7 +44,7 @@ export function createPages(c: any, lang: string) {
 </head>`;
     }
     function hud(t, rel, home, altHref) {
-        const nav = t.nav.map(([h, l]) => `<a href="${homeUrl(lang)}${h}">${l}</a>`).join('');
+        const nav = t.nav.map(([h, l]) => `<a href="${esc(h.startsWith('/') ? h : homeUrl(lang) + h)}">${l}</a>`).join('');
         return `<a class="skip" href="#main">${t.skip}</a>
 <header class="hud"><div class="wrap">
   <a class="logo" href="${homeUrl(lang)}"><b>${esc(c.site.initials)}</b><span>${esc(c.site.name)}</span></a>
@@ -121,6 +121,34 @@ export function createPages(c: any, lang: string) {
 ${proof ? `<p class="proof">${t.proven}: ${proof}</p>` : ''}</div>`;
         }).join('')}</div>`).join('');
     }
+    function statsSection(t, rel, lang) {
+        return `<section id="stats" class="sec"><div class="wrap">
+  <div class="sec-head"><span class="px">${t.statsLabel}</span><h1>${t.statsTitle}</h1><p>${t.statsCopy}</p></div>
+  <div class="sheet">
+    <aside class="pcard">
+      <figure>${image(c.media[c.site.portrait])}<figcaption>${t.portraitNote}</figcaption></figure>
+      <dl>
+        <dt class="px">${t.cls}</dt><dd>${t.role}</dd>
+        <dt class="px">${t.base}</dt><dd>${esc(L(c.site.location, lang))}</dd>
+        <dt class="px">${t.origin}</dt><dd>${esc(L(c.site.origin, lang))}</dd>
+        <dt class="px">Level</dt><dd>${c.site.level}</dd>
+        <dt class="px">${t.quest}</dt><dd>${esc(c.site.quest)}</dd>
+      </dl>
+      <div><p class="px muted">${t.perks}</p><div class="perks">${skills.perks[lang].map(p => `<span>${esc(p)}</span>`).join('')}</div></div>
+    </aside>
+    <div class="stats">${statsHtml(t, rel, lang)}</div>
+  </div>
+</div></section>`;
+    }
+    function statsPage() {
+        const t = T[lang], rel = lang === 'de' ? '../' : '';
+        const altHref = lang === 'de' ? '../stats.html' : 'de/stats.html';
+        return `${head(t, `${t.statsTitle} · ${esc(c.site.name)}`, t.statsCopy, rel, altHref)}
+<body data-page="stats" data-lang="${lang}">
+${hud(t, rel, homeUrl(lang), altHref)}
+<main id="main">${statsSection(t, rel, lang)}</main>
+${footer(t, rel, lang)}`;
+    }
     function indexPage() {
         const t = T[lang], rel = lang === 'de' ? '../' : '', home = './';
         const altHref = lang === 'de' ? '../index.html' : 'de/index.html';
@@ -142,24 +170,6 @@ ${hud(t, rel, home, altHref)}
 <section id="shelf" class="sec"><div class="wrap">
   <div class="sec-head"><h2>${t.shelfTitle}</h2></div>
   ${shelf(t, rel, lang)}
-</div></section>
-
-<section id="stats" class="sec"><div class="wrap">
-  <div class="sec-head"><span class="px">${t.statsLabel}</span><h2>${t.statsTitle}</h2><p>${t.statsCopy}</p></div>
-  <div class="sheet">
-    <aside class="pcard">
-      <figure>${image(c.media[c.site.portrait])}<figcaption>${t.portraitNote}</figcaption></figure>
-      <dl>
-        <dt class="px">${t.cls}</dt><dd>${t.role}</dd>
-        <dt class="px">${t.base}</dt><dd>${esc(L(c.site.location, lang))}</dd>
-        <dt class="px">${t.origin}</dt><dd>${esc(L(c.site.origin, lang))}</dd>
-        <dt class="px">Level</dt><dd>${c.site.level}</dd>
-        <dt class="px">${t.quest}</dt><dd>${esc(c.site.quest)}</dd>
-      </dl>
-      <div><p class="px muted">${t.perks}</p><div class="perks">${skills.perks[lang].map(p => `<span>${esc(p)}</span>`).join('')}</div></div>
-    </aside>
-    <div class="stats">${statsHtml(t, rel, lang)}</div>
-  </div>
 </div></section>
 
 ${c.music.visible ? `<section id="music" class="sec" data-music><div class="wrap music-grid">
@@ -248,5 +258,5 @@ ${hud(t, rel, './index.html', altHref)}
 ${footer(t, rel, lang)}`;
     }
     function notFoundPage() { return indexPage().replace(/<main[\s\S]*?<\/main>/, '<main id="main" class="wrap legal"><h1>404</h1><p>'+t.notFound+'</p></main>'); }
-    return { indexPage, projectPage, legalPage, notFoundPage, head, hud, footer };
+    return { indexPage, statsPage, projectPage, legalPage, notFoundPage, head, hud, footer };
 }

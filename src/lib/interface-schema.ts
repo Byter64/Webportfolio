@@ -9,7 +9,7 @@ function languageFields(label: string) {
     return fields.object({
         explored: text('Fortschrittsanzeige: Beschriftung'),
         nav: fields.array(fields.object({
-            target: text('Sprungziel (z. B. #shelf)'),
+            target: text('Ziel (z. B. #shelf oder /stats.html)'),
             label: text('Text in der Navigation'),
         }), {label:'Navigation oben',itemLabel:item=>item.fields.label.value.trim() || item.fields.target.value.trim() || 'Neuer Navigationspunkt'}),
         kicker: lines('Startseite: Kurzzeilen über dem Namen'),

@@ -3,7 +3,7 @@ en:
   nav:
     - target: "#shelf"
       label: Projects
-    - target: "#stats"
+    - target: /stats.html
       label: Stats
     - target: "#music"
       label: Music
@@ -71,7 +71,7 @@ de:
   nav:
     - target: "#shelf"
       label: Projekte
-    - target: "#stats"
+    - target: /de/stats.html
       label: Werte
     - target: "#music"
       label: Musik
