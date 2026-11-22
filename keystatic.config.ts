@@ -56,7 +56,11 @@ export default config({
                 featuredProject: relation('Highlight-Projekt', 'projects'), seo: localized('SEO-Beschreibung'), socialImage: relation('Standard-Vorschaubild'),
             } }),
         skills: singleton({ label: 'Skills und Perks', path: 'content/settings/skills/', schema: {
-                groups: fields.array(fields.object({ name: localized('Gruppe', true), items: fields.array(fields.object({ name: localized('Skill', true), lv: fields.integer({ label: 'Level', validation: { min: 1, max: 10 }, defaultValue: 1 }), years: fields.integer({ label: 'Jahre', validation: { min: 0 } }), proof: fields.array(relation('Projektbeleg', 'projects'), { label: 'Belege' }) }), { label: 'Skills', itemLabel: p => p.fields.name.fields.en.value }) }), { label: 'Gruppen', itemLabel: p => p.fields.name.fields.en.value }),
+                groups: fields.array(fields.object({ name: localized('Gruppe', true), items: fields.array(fields.object({ name: localized('Skill', true), lv: fields.integer({ label: 'Level', validation: { min: 1, max: 10 }, defaultValue: 1 }), years: fields.integer({ label: 'Jahre', validation: { min: 0 } }), proof: fields.array(relation('Projektbeleg', 'projects'), { label: 'Belege' }) }), { label: 'Skills', itemLabel: p => p.fields.name.fields.en.value }) }), { label: 'Skills', itemLabel: p => {
+                    const group = p.fields.name.fields.de.value.trim() || p.fields.name.fields.en.value;
+                    const skills = p.fields.items.elements.map(item => item.fields.name.fields.de.value.trim() || item.fields.name.fields.en.value).filter(Boolean);
+                    return skills.length ? `${group} · ${skills.join(' · ')}` : group;
+                } }),
                 perks: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Perks' }),
             } }),
         music: singleton({ label: 'Musik', path: 'content/settings/music/', schema: { visible: fields.checkbox({ label: 'Sichtbar', defaultValue: true }), order: fields.integer({ label: 'Regalposition', defaultValue: 80 }), cartridgeType: tier, summary: localized('Zusammenfassung'), keywords: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Stichworte' }), links } }),
