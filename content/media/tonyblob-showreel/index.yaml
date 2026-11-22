@@ -1,12 +1,7 @@
 key: tonyblob-showreel
-kind: video
-mp4:
-  discriminant: existing
-  value: public/assets/video/tonyblob-showreel.mp4
-webm:
-  discriminant: existing
-  value: public/assets/video/tonyblob-showreel.webm
-poster: tony-orbit
 alt:
   en: Tony Blob's Pro Bouncer showcase
   de: Tony Blob's Pro Bouncer showcase
+file:
+  discriminant: existing
+  value: public/assets/video/tonyblob-showreel.mp4

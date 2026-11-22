@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",
+    "@keystar/ui": "^0.10.1",
     "@keystatic/astro": "6.0.0",
     "@keystatic/core": "0.6.10",
     "@markdoc/markdoc": "0.5.14",

@@ -1,9 +1,8 @@
 key: phoebus-gameplay
-kind: image
-image:
-  discriminant: existing
-  value: public/assets/img/phoebus-gameplay.webp
 alt:
   en: phoebus gameplay
   de: phoebus gameplay
 pixel: true
+file:
+  discriminant: existing
+  value: public/assets/img/phoebus-gameplay.webp

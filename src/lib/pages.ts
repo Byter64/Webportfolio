@@ -17,7 +17,7 @@ export function createPages(c: any, lang: string) {
     const TIER = Object.fromEntries([...c.projects, { id: 'music', cartridgeType: c.music.cartridgeType }].map(p => [p.id, p.cartridgeType]));
     const MEDIA = Object.fromEntries(c.projects.map(p => [p.id, { tile: p.cover, hero: p.hero, pixel: p.coverAsset.pixel }]));
     const image = (m, cls = '', alt: string | undefined = undefined) => `<img src="${esc(m.url)}" alt="${esc(alt === undefined ? L(m.alt, lang) : alt)}" loading="lazy" decoding="async" class="${cls}${m.pixel ? ' pixel' : ''}">`;
-    const renderMedia = (m, cls = '') => m.kind === 'image' ? image(m, cls) : `<video class="${cls}" autoplay muted loop playsinline preload="metadata" poster="${esc(m.posterUrl)}" aria-label="${esc(L(m.alt, lang))}">${m.webmUrl ? `<source src="${esc(m.webmUrl)}" type="video/webm">` : ''}<source src="${esc(m.url)}" type="video/mp4"></video>`;
+    const renderMedia = (m, cls = '', poster = '') => m.kind === 'image' ? image(m, cls) : `<video class="${cls}" autoplay muted loop playsinline preload="metadata"${poster?` poster="${esc(poster)}"`:''} aria-label="${esc(L(m.alt, lang))}"><source src="${esc(m.url)}" type="${esc(m.mime)}"></video>`;
     const localHTML = v => `<span${lang === 'de' && v && typeof v === 'object' && !v.de?.trim() ? ' lang="en"' : ''}>${esc(L(v, lang))}</span>`;
     const specs = p => p.specs.map(s => [L(s.label, lang), L(s.value, lang)]);
     // ---------- helpers ----------
@@ -154,7 +154,7 @@ ${w ? `<section class="sec feat"><div class="wrap feat-grid">
     <a class="btn primary" href="${projUrl(w.id, rel)}"><kbd>A</kbd>${t.featCta}</a>
   </div>
   <div>
-    ${image(w.highlightAsset || (w.heroAsset.kind === 'image' ? w.heroAsset : c.media[w.heroAsset.poster]), 'feat-img')}
+    ${image(w.highlightAsset || (w.heroAsset.kind === 'image' ? w.heroAsset : w.heroPosterAsset || w.coverAsset), 'feat-img')}
     <dl class="specs">${specs(w).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
   </div>
 </div></section>` : ''}
@@ -212,7 +212,7 @@ ${footer(t, rel, lang)}`;
         const prev = proj(order[(i + order.length - 1) % order.length]), next = proj(order[(i + 1) % order.length]);
         const sections = p.sections;
         const note = p.storyType === 'case-study' ? t.caseNote : t.reviewNote;
-        const hero = renderMedia(p.heroAsset, 'hero-media');
+        const hero = renderMedia(p.heroAsset, 'hero-media', p.heroPosterAsset?.url);
         const links = p.links.map(({ label, url: u, primary }) => { const n = L(label, lang); return `<a class="btn${primary ? ' primary' : ''}" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`; }).join('');
         return `${head(t, `${p.title} · ${esc(c.site.name)}`, L(p.summary, lang), rel, altHref)}
 <body data-page="project" data-project="${p.id}" data-lang="${lang}">

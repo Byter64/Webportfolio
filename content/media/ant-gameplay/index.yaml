@@ -1,9 +1,8 @@
 key: ant-gameplay
-kind: image
-image:
-  discriminant: existing
-  value: public/assets/img/ant-gameplay.webp
 alt:
   en: ant gameplay
   de: ant gameplay
 pixel: false
+file:
+  discriminant: existing
+  value: public/assets/img/ant-gameplay.webp

@@ -1,9 +1,8 @@
 key: tony-slowmo
-kind: image
-image:
-  discriminant: existing
-  value: public/assets/img/tony-slowmo.webp
 alt:
   en: tony slowmo
   de: tony slowmo
 pixel: false
+file:
+  discriminant: existing
+  value: public/assets/img/tony-slowmo.webp

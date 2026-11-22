@@ -3,6 +3,7 @@ import Markdoc from '@markdoc/markdoc';
 import fs from 'node:fs';
 import path from 'node:path';
 import config from '../../keystatic.config';
+import {mediaFormat,unsupportedMedia} from './media-file';
 export const reader = createReader(process.cwd(), config);
 export const esc = (s: unknown) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 export const localized = (value: any, lang: string): any => {
@@ -51,15 +52,13 @@ export async function loadContent() {
             throw new Error(where + ': Datei nicht gefunden: ' + url);
         return url;
     };
-    const media = Object.fromEntries(mediaEntries.map(({ slug, entry: m }) => [slug, { ...m, id: slug,
-            url: m.kind === 'image' ? file(m.image, slug) : m.kind === 'pdf' ? file(m.pdf, slug) : file(m.mp4, slug),
-            webmUrl: m.kind === 'video' ? file(m.webm, slug, false) : '',
-        }]));
+    const media = Object.fromEntries(mediaEntries.map(({slug,entry:m}) => {
+        const url=file(m.file,slug),format=mediaFormat(url);
+        if(!format)throw new Error('content/media/'+slug+': '+unsupportedMedia);
+        return [slug,{...m,id:slug,url,kind:format.kind,mime:format.mime}];
+    }));
     const asset = (id: string, types: string[], where: string) => { const m = media[id]; if (!m || !types.includes(m.kind))
         throw new Error(where + ': ungültige Medienreferenz ' + id); return m; };
-    for (const m of Object.values(media) as any[])
-        if (m.kind === 'video')
-            m.posterUrl = asset(m.poster, ['image'], m.id).url;
     const projects = sortProjects(projectEntries.map(({ slug, entry: p }) => {
         const where = 'content/projects/' + slug;
         if (!/^[a-z0-9-]+$/.test(slug))
@@ -79,7 +78,7 @@ export async function loadContent() {
                 warnings.push(where + '/' + s.key + ': Deutsch verwendet Englisch');
             return { ...s, html: { en: rich(s.bodyEn), de: rich(s.bodyDe, s.bodyEn) }, fallbackDe: !rich(s.bodyDe) };
         });
-        return { ...p, id: slug, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), highlightAsset: p.highlightImage ? asset(p.highlightImage, ['image'], where) : null,
+        return { ...p, id: slug, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null, highlightAsset: p.highlightImage ? asset(p.highlightImage, ['image'], where) : null,
             gallery: p.gallery.map(g => ({ ...g, asset: asset(g.media, ['image', 'video'], where) })) };
     }));
     const active = visibleProjects(projects);

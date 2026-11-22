@@ -1,9 +1,8 @@
 key: mitzi-character
-kind: image
-image:
-  discriminant: existing
-  value: public/assets/img/mitzi-character.webp
 alt:
   en: mitzi character
   de: mitzi character
 pixel: false
+file:
+  discriminant: existing
+  value: public/assets/img/mitzi-character.webp

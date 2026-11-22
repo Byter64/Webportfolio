@@ -1,23 +1,25 @@
 import { config, collection, singleton, fields } from '@keystatic/core';
 import { interfaceSchema } from './src/lib/interface-schema';
+import { mediaLibraryField, mediaRelationship, mediaFileField } from './src/editor/media-fields';
+import {withHelp} from './src/editor/field-help';
 const text = (label: string, required = false) => fields.text({ label, multiline: true, validation: { isRequired: required } });
 const localized = (label: string, required = false) => fields.object({ en: text('English', required), de: text('Deutsch') }, { label });
-const relation = (label: string, target = 'media') => fields.relationship({ label, collection: target });
+const relation = (label: string, target = 'media') => target === 'media' ? mediaRelationship(label) : fields.relationship({ label, collection: target });
 const list = (label: string) => fields.array(text(label), { label, itemLabel: p => p.value });
 const tier = fields.select({ label: 'Cartridge', options: ['n64', 'gba', 'ds'].map(value => ({ label: value, value })), defaultValue: 'gba' });
 const link = fields.object({ label: localized('Beschriftung', true), url: fields.url({ label: 'URL', validation: { isRequired: true } }), primary: fields.checkbox({ label: 'Primäre Schaltfläche' }) });
 const links = fields.array(link, { label: 'Links', itemLabel: p => p.fields.label.fields.en.value });
 const document = () => fields.markdoc({ label: 'Formatierter Text', options: { image: false } });
-const source = (label: string, kind = 'image') => fields.conditional(fields.select({ label, options: [{ label: 'Vorhandene Datei', value: 'existing' }, { label: 'Hochladen', value: 'upload' }], defaultValue: 'existing' }), {
-    existing: fields.pathReference({ label: 'Datei auswählen', pattern: 'public/assets/**/*' }),
-    upload: kind === 'image' ? fields.image({ label: 'Bild hochladen', directory: 'public/assets/media', publicPath: '/assets/media/' }) : fields.file({ label: 'Datei hochladen', directory: 'public/assets/media', publicPath: '/assets/media/' }),
-});
 const badge = fields.object({ id: text('Kennung'), icon: text('Symbol'), title: localized('Titel'), hint: localized('Beschreibung') });
 export default config({
     storage: { kind: 'local' },
+    ui: { navigation: {
+        Inhalte: ['projects', 'mediaLibrary'],
+        Einstellungen: ['site', 'skills', 'music', 'legal', 'interface'],
+    } },
     collections: {
         projects: collection({ label: 'Projekte', path: 'content/projects/*/', slugField: 'key', columns: ['name', 'order', 'visible'], schema: {
-                key: fields.slug({ name: { label: 'Dauerhafte Projekt-ID (nicht aus Titel neu erzeugen)' } }),
+                key: fields.slug({ name: { label: 'Dauerhafte Projekt-ID (nicht aus Titel neu erzeugen)' }, slug:{label:'Kennung',description:'Eindeutiger Name für die Projektadresse. Vorhandene Kennungen bitte nicht ändern.'} }),
                 name: text('Projektname', true), title: localized('Optionaler übersetzter Titel'),
                 visible: fields.checkbox({ label: 'Öffentlich auflisten', defaultValue: false }),
                 order: fields.integer({ label: 'Position (10, 20, 30 …)', defaultValue: 100 }), cartridgeType: tier,
@@ -27,18 +29,23 @@ export default config({
                 storyType: fields.select({ label: 'Textart', options: [{ label: 'Fallstudie', value: 'case-study' }, { label: 'Playtest', value: 'review' }], defaultValue: 'review' }),
                 sections: fields.array(fields.object({ key: text('Abschnitt-ID', true), heading: localized('Überschrift', true), useForHighlight: fields.checkbox({ label: 'Als Highlight-Text verwenden (höchstens ein Abschnitt)' }), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
                 cover: relation('Coverbild'), hero: relation('Hero (Bild oder Video)'), highlightImage: relation('Highlight-Bild'), heroCaption: localized('Hero-Bildunterschrift'),
+                heroPoster: withHelp(mediaRelationship('Vorschaubild für das Startvideo'), 'Video-Vorschaubild', 'Optionales Bild, das angezeigt wird, bevor das Startvideo geladen ist. Es ist ein eigenes Bildmedium und gehört zur Darstellung dieses Projekts.'),
                 gallery: fields.array(fields.object({ media: relation('Bild oder Video'), caption: localized('Bildunterschrift') }), { label: 'Galerie' }),
                 specs: fields.array(fields.object({ label: localized('Bezeichnung'), value: localized('Wert') }), { label: 'Specs' }),
                 links, badge,
             } }),
-        media: collection({ label: 'Medien', path: 'content/media/*/', slugField: 'key', schema: {
-                key: fields.slug({ name: { label: 'Dauerhafte Medien-ID' } }),
-                kind: fields.select({ label: 'Medientyp', options: ['image', 'video', 'pdf'].map(value => ({ label: value, value })), defaultValue: 'image' }),
-                image: source('Bild'), mp4: source('MP4', 'file'), webm: source('WebM (optional)', 'file'), pdf: source('PDF', 'file'),
-                poster: relation('Video-Poster'), alt: localized('Alternativtext'), pixel: fields.checkbox({ label: 'Pixel-Art' }),
+        media: collection({ label: 'Medienübersicht', path: 'content/media/*/', slugField: 'key', schema: {
+                key: withHelp(fields.slug({ name: { label: 'Name des Mediums' }, slug:{label:'Kennung',description:'Technischer Name für Verweise, z. B. foto-konsole. Bestehende Kennungen bitte beibehalten.'} }), 'Kennung', 'Der Name hilft dir beim Wiederfinden. Die Kennung ist der eindeutige technische Name, auf den Projekte verweisen. Bei neuen Medien wird sie aus dem Namen erzeugt. „Regenerate“ berechnet sie neu; bei bestehenden Medien bitte nicht verwenden. Eine andere Datei kannst du trotzdem auswählen.'),
+                file: mediaFileField(),
+                alt: fields.object({
+                    en:withHelp(text('Englisch'),'Englische Beschreibung','Beschreibe kurz, was auf dem Bild zu sehen ist bzw. was das Video zeigt. Die Beschreibung hilft Menschen, die Bilder nicht sehen können, und dient als Beschriftung der Vorschau. Nicht nur den Dateinamen wiederholen.'),
+                    de:withHelp(text('Deutsch'),'Deutsche Beschreibung','Deutsche Version derselben Beschreibung. Leer lassen verwendet die englische Beschreibung.'),
+                },{label:'Beschreibung für Barrierefreiheit'}),
+                pixel: withHelp(fields.checkbox({ label:'Pixelgrafik (nur für Bilder)' }), 'Pixelgrafik', 'Nur für bewusst pixelige Spielgrafiken aktivieren. Die Pixel bleiben beim Vergrößern scharf. Für Fotos, normale Illustrationen, Videos und PDFs ausgeschaltet lassen.'),
             } }),
     },
     singletons: {
+        mediaLibrary: singleton({ label: 'Medienübersicht', path: 'content/settings/media-library/', schema: { preview: mediaLibraryField() } }),
         site: singleton({ label: 'Website, Profil und Kontakt', path: 'content/settings/site/', schema: {
                 name: text('Name', true), initials: text('Initialen', true), role: localized('Berufsbezeichnung', true),
                 location: localized('Wohnort'), origin: localized('Herkunft'), level: fields.integer({ label: 'Level / Alter' }), quest: text('Studium / Quest'),

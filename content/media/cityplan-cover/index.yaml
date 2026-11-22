@@ -1,9 +1,8 @@
 key: cityplan-cover
-kind: image
-image:
-  discriminant: existing
-  value: public/assets/img/cityplan-cover.webp
 alt:
   en: cityplan cover
   de: cityplan cover
 pixel: false
+file:
+  discriminant: existing
+  value: public/assets/img/cityplan-cover.webp

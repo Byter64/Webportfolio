@@ -23,7 +23,13 @@ Für normale Inhaltsänderungen die Einrichtung überspringen:
 
 Unter **Projekte** neue Einträge anlegen. Die Projekt-ID ist dauerhaft und unabhängig vom sichtbaren Namen. Bestehende IDs nicht neu erzeugen. Die Position sortiert aufsteigend (10, 20, 30 …), bei Gleichstand nach ID. „Öffentlich auflisten“ ausschalten entfernt das Projekt aus Regal, Belegen, Highlight und XP; beide Direktlinks bleiben erreichbar und erhalten `noindex`. Löschen entfernt auch die Seiten. Ausblenden ist kein Zugriffsschutz.
 
-Im Bereich **Medien** Bilder, Videos oder PDFs anlegen. Für Bestandsdateien „Vorhandene Datei“ wählen; neue Dateien hochladen. Dann im Projekt Cover, Hero und Galerie auswählen. Videos benötigen MP4 und ein Poster; WebM ist optional. Ein Medium kann mehrfach referenziert werden. Dateien nicht löschen, solange sie verwendet werden. Dateien in `public/` sind öffentlich; unbenutzte Dateien werden nicht automatisch gelöscht.
+Unter **Medienübersicht** erkennst du Bilder und Videos anhand ihrer Vorschaubilder. Die Übersicht lässt sich nach Name oder Alternativtext durchsuchen; ein Klick öffnet das Medium zum Bearbeiten. Über „Neues Medium hinzufügen“ legst du Bilder, Videos oder PDFs an.
+
+**Ein Medium enthält genau eine Datei.** Klicke auf „Datei auswählen“ und wähle die Datei von deinem Computer. Bei bestehenden Medien bleibt die gespeicherte Datei vorausgewählt; „Datei ersetzen“ tauscht sie beim Speichern aus. Der Typ wird automatisch an der Dateiendung erkannt: JPG/JPEG, PNG, WebP, GIF, AVIF oder SVG sind Bilder, MP4 und WebM sind Videos, PDF ist ein Dokument. Den Typ musst du nicht selbst einstellen. Ein anderes Videoformat ist ein eigenes Medium.
+
+Bilder werden direkt angezeigt, Videos erhalten einen Player und PDFs einen Link zum Öffnen. Name und Kennung sind getrennt: Der Name hilft beim Wiederfinden; die Kennung ist der eindeutige technische Name für Verweise und sollte nach dem Anlegen nicht mehr geändert werden. Über die **?-Symbole** lassen sich Erklärungen per Maus, Tastatur oder Tippen öffnen. Beschreibungen erklären den Inhalt für Menschen, die Bilder nicht sehen können; „Pixelgrafik“ ist nur für bewusst pixelige Bilder gedacht.
+
+Im Projekt zeigen Cover, Hero und Galerie nach der Auswahl ebenfalls eine Vorschau. Mit „Visuell auswählen“ öffnest du die Bildübersicht direkt am Feld. Ein optionales Vorschaubild für das Startvideo wird im Projekt ausgewählt und bleibt ein separates Bildmedium. Ein Medium kann mehrfach referenziert werden. Dateien nicht löschen, solange sie verwendet werden. Dateien in `public/` sind öffentlich; unbenutzte Dateien werden nicht automatisch gelöscht.
 
 Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Abschnitt-IDs stabil halten, da ihre Markdoc-Dateien daran hängen. Pro Projekt darf höchstens ein Abschnitt als Highlight-Text markiert sein. Das Highlight-Projekt selbst unter **Website** auswählen. Specs und Highlight-Bild sind optional. Primäre Projektlinks werden ausdrücklich markiert.
 
@@ -39,6 +45,8 @@ Englisch ist die Ausgangssprache; leeres Deutsch verwendet Englisch. Längere Te
 - `npm test`: Sprachfallback, Sortierung, Seitenzustände und Fortschrittsmigration.
 - `npm run build`: Prüfung, statischer Build und lokale Linkkontrolle.
 - `npm run dev`: Astro und ausschließlich lokal Keystatic/React.
+- `node tests/editor-media.mjs`: Vorschauen und visuelle Medienauswahl im laufenden lokalen Editor prüfen; Teständerungen werden anschließend zurückgesetzt.
+- `node tests/editor-media-form.mjs`: Ein-Datei-Formular, automatische Dateitypen und Hilfetexte im laufenden Editor prüfen; das eigens angelegte Testmedium wird wieder entfernt.
 
 Der Keystatic Reader verwendet dasselbe Schema wie der Editor. Keine synchronisierten Zweitdateien und keine zusätzliche Astro-Collection. Der Produktionsbuild enthält keine Editor-Routen und benötigt keinen Node-Server. Telemetrie ist für die Projektbefehle deaktiviert.
 

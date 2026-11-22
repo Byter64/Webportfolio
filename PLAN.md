@@ -1,6 +1,6 @@
 # Portfolio – aktueller Stand
 
-Astro 7 mit lokalem Keystatic-Editor und Keystatic Reader. Alle sieben Projekte, 25 Medien und fünf Einstellungsseiten sind migriert. Veröffentlichung bleibt vollständig statisch.
+Astro 7 mit lokalem Keystatic-Editor und Keystatic Reader. Projekte, Medien und Einstellungsseiten sind migriert. Jedes Medium enthält genau eine Datei; der Typ wird aus der Dateiendung abgeleitet. Veröffentlichung bleibt vollständig statisch.
 
 Bedienung und Befehle: [README.md](README.md). Historische Entscheidungen und vorheriger Stand: [Archiv](content/research/legacy/PLAN.md). Die dortigen Generatorbefehle sind ersetzt.
 

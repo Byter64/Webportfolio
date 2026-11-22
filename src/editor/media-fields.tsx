@@ -1,0 +1,158 @@
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { fields, type PreviewProps } from '@keystatic/core';
+import { publicAssetUrl, type MediaPreview } from '../lib/media-preview';
+import { EditorLink } from './EditorLink';
+import {mediaFormat,mediaTypeLabel,unsupportedMedia} from '../lib/media-file';
+import {Help} from './field-help';
+
+// The config is loaded once by the Keystatic browser app, including list screens.
+// Reader imports run in Node and must never install browser navigation handlers.
+if (typeof window !== 'undefined') void import('./navigation');
+
+const frame: React.CSSProperties = { width: '100%', maxHeight: 300, objectFit: 'contain', background: '#17202b', borderRadius: 6 };
+const buttonStyle: React.CSSProperties = { padding: '8px 12px', color: 'inherit', background: 'transparent', border: '1px solid #7b8797', borderRadius: 6, cursor: 'pointer', font: 'inherit' };
+const textStyle: React.CSSProperties = {fontFamily:'system-ui, sans-serif', lineHeight:1.5, color:'inherit'};
+
+function Preview({media, thumbnail = false}: {media: MediaPreview; thumbnail?: boolean}) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [media.url]);
+  if (!media.url || failed) return <span role="status">Keine Vorschau verfügbar</span>;
+  const style = {...frame, height: thumbnail ? 110 : undefined};
+  if (media.kind === 'pdf') return <div style={{padding: 16}}>
+    <span aria-hidden="true" style={{fontSize: 32}}>▤</span> PDF
+    {!thumbnail && <p><a href={media.url} style={{color:'inherit'}} target="_blank" rel="noopener noreferrer">PDF öffnen</a></p>}
+  </div>;
+  if (media.kind === 'video' && !thumbnail) return <video style={style} src={media.url} controls preload="none" onError={() => setFailed(true)} aria-label={media.alt} />;
+  if (media.kind === 'video') return <div style={{position:'relative'}}>
+    <video src={media.url} muted playsInline preload="metadata" style={style} aria-label={media.alt}
+      onLoadedMetadata={e=>{const video=e.currentTarget;if(Number.isFinite(video.duration)&&video.duration>0)video.currentTime=Math.min(.1,video.duration/2);}}
+      onError={()=>setFailed(true)} />
+    <span style={{position:'absolute',bottom:8,left:8,background:'#17202b',color:'white',padding:'2px 6px'}}>▶ Video</span>
+  </div>;
+  const url = media.url;
+  return <div style={{position:'relative'}}>
+    {url ? <img src={url} alt={media.alt} loading="lazy" style={style} onError={() => setFailed(true)} /> : <span>Video ohne Vorschaubild</span>}
+  </div>;
+}
+
+function useMedia() {
+  const [items, setItems] = useState<MediaPreview[]>([]);
+  const [state, setState] = useState('loading');
+  const [version, setVersion] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setState('loading');
+    fetch('/api/editor-media', {signal: controller.signal, cache: 'no-store'})
+      .then(response => { if (!response.ok) throw Error(); return response.json(); })
+      .then(data => {setItems(data); setState('ready');})
+      .catch(() => {if (!controller.signal.aborted) setState('error');});
+    return () => controller.abort();
+  }, [version]);
+  return {items, state, refresh: () => setVersion(v => v + 1)};
+}
+
+function Library({items, onSelect, selected}: {items: MediaPreview[]; onSelect?: (id:string) => void; selected?: string}) {
+  const [query, setQuery] = useState('');
+  const matching = items.filter(m => `${m.id} ${m.name || ''} ${m.alt} ${m.kind}`.toLocaleLowerCase('de').includes(query.toLocaleLowerCase('de')));
+  return <div>
+    <label style={{display:'block', marginBottom:16}}>Medien suchen
+      <input type="search" value={query} onChange={e => setQuery(e.target.value)} style={{...buttonStyle, width:'100%', boxSizing:'border-box', display:'block', marginTop:6}} />
+    </label>
+    {!matching.length && <p>Keine passenden Medien gefunden.</p>}
+    <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(150px, 1fr))', gap:12}}>
+      {matching.map(media => {
+        const content = <><Preview media={media} thumbnail /><span style={{display:'block', overflowWrap:'anywhere', padding:8}}>{media.name || media.id}</span></>;
+        return onSelect
+          ? <button type="button" key={media.id} style={buttonStyle} aria-label={`${media.id} auswählen`} aria-pressed={selected === media.id} onClick={() => onSelect(media.id)}>{content}</button>
+          : <EditorLink key={media.id} href={`/keystatic/collection/media/item/${encodeURIComponent(media.id)}`} style={{...buttonStyle, textDecoration:'none'}} aria-label={`${media.id} bearbeiten`}>{content}</EditorLink>;
+      })}
+    </div>
+  </div>;
+}
+
+function Loading({state}: {state:string}) {
+  return state === 'loading' ? <p role="status">Medien werden geladen …</p> : state === 'error' ? <p role="alert">Medien konnten nicht geladen werden. Bitte erneut laden.</p> : null;
+}
+
+export function mediaLibraryField() {
+  const field = fields.empty();
+  return {...field, Input: function MediaLibrary() {
+    const {items, state, refresh} = useMedia();
+    return <section aria-label="Medienübersicht" style={textStyle}>
+      <p>Medium anhand der Vorschau auswählen, um es zu bearbeiten.</p>
+      <p><EditorLink href="/keystatic/collection/media/create" style={{color:'inherit'}}>Neues Medium hinzufügen</EditorLink></p>
+      <button type="button" style={{...buttonStyle, marginBottom:16}} onClick={refresh}>Medien neu laden</button>
+      <Loading state={state} />
+      {state === 'ready' && <Library items={items} />}
+    </section>;
+  }};
+}
+
+export function mediaRelationship(label:string) {
+  const field = fields.relationship({label, collection:'media'});
+  const Input = field.Input;
+  return {...field, Input: function MediaRelationship(props: Parameters<typeof Input>[0]) {
+    const {items, state, refresh} = useMedia();
+    const [open, setOpen] = useState(false);
+    const selected = items.find(m => m.id === props.value);
+    return <div style={textStyle}>
+      <Input {...props} />
+      {selected && <div style={{marginTop:8}} data-media-preview={selected.id}><Preview media={selected} /></div>}
+      {props.value && state === 'ready' && !selected && <p role="status">Das ausgewählte Medium wurde entfernt.</p>}
+      <button type="button" style={{...buttonStyle, marginTop:8}} aria-expanded={open} onClick={() => {if (!open) refresh(); setOpen(!open);}}>Visuell auswählen: {label}</button>
+      {open && <div style={{marginTop:16}}><Loading state={state} />{state === 'ready' && <Library items={items} selected={props.value} onSelect={id => {props.onChange(id); setOpen(false);}} />}</div>}
+    </div>;
+  }};
+}
+
+export function mediaFileField() {
+  const existing=fields.pathReference({label:'Datei',pattern:'public/assets/**/*',validation:{isRequired:true}});
+  const upload=fields.file({label:'Datei',directory:'public/assets/media',publicPath:'/assets/media/',validation:{isRequired:true}});
+  // Retain the on-disk references to existing assets. This storage detail is
+  // deliberately absent from the form; selecting a replacement supplies bytes.
+  const field=fields.conditional(fields.select({label:'Datei',options:[{label:'existing',value:'existing'},{label:'upload',value:'upload'}],defaultValue:'upload'}),{
+    existing:{...existing,validate(value:Parameters<typeof existing.validate>[0]){const result=existing.validate(value);if(!mediaFormat(result))throw new Error(unsupportedMedia);return result;}},
+    upload:{...upload,validate(value:Parameters<typeof upload.validate>[0]){const result=upload.validate(value);if(!mediaFormat(result.extension))throw new Error(unsupportedMedia);return result;}},
+  });
+  return {...field,Input:function MediaFile(props:PreviewProps<typeof field>&{forceValidation?:boolean;autoFocus?:boolean}) {
+    const input=useRef<HTMLInputElement>(null);
+    const id=useId();
+    const [objectUrl,setObjectUrl]=useState('');
+    const [readError,setReadError]=useState('');
+    const file=props.discriminant==='upload'?props.value.value:null;
+    const path=props.discriminant==='existing'?publicAssetUrl(props.value.value):'';
+    const format=mediaFormat(file?.extension||path);
+    const filename=file?.filename||path.split('/').pop()||'';
+    const url=path||objectUrl;
+    const hasFile=Boolean(file||path);
+    const error=readError||(hasFile&&!format?unsupportedMedia:props.forceValidation&&!hasFile?'Bitte eine Datei auswählen.':'');
+    useEffect(()=>{
+      if(!file||!format){setObjectUrl('');return;}
+      const url=URL.createObjectURL(new Blob([new Uint8Array(file.data)],{type:format.mime}));
+      setObjectUrl(url);
+      return ()=>URL.revokeObjectURL(url);
+    },[file,format?.mime]);
+    return <div style={textStyle}>
+      <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:8}}>
+        <label htmlFor={id} style={{fontWeight:600}}>Datei</label>
+        <Help label="Datei" text="Ein Medium enthält genau eine Datei. Wähle ein Bild, Video oder PDF von deinem Computer. Der Dateityp wird automatisch erkannt. Eine neue Auswahl ersetzt die Datei dieses Mediums beim Speichern. Gemeinsam verwendete Originaldateien bleiben erhalten."/>
+      </div>
+      <input ref={input} id={id} type="file" style={{display:'none'}} aria-describedby={error?id+'-error':undefined}
+        onChange={async event=>{
+          const selected=event.currentTarget.files?.[0];
+          event.currentTarget.value='';
+          if(!selected)return;
+          setReadError('');
+          try {
+            const dot=selected.name.lastIndexOf('.');
+            props.onChange('upload',{data:new Uint8Array(await selected.arrayBuffer()),filename:selected.name,extension:dot<0?'':selected.name.slice(dot)});
+          } catch {setReadError('Die Datei konnte nicht gelesen werden. Bitte erneut auswählen.');}
+        }}/>
+      <button type="button" style={buttonStyle} autoFocus={props.autoFocus} onClick={()=>input.current?.click()}>{hasFile?'Datei ersetzen':'Datei auswählen'}</button>
+      <span style={{marginLeft:12,overflowWrap:'anywhere'}}>{filename||'Keine Datei ausgewählt'}</span>
+      {format&&<p role="status">Erkannter Dateityp: {mediaTypeLabel(format.kind)}</p>}
+      {error&&<p role="alert" id={id+'-error'}>{error}</p>}
+      {url&&format&&<div data-file-preview={url}><Preview media={{id:url,url,kind:format.kind,alt:'Vorschau der ausgewählten Datei'}}/></div>}
+    </div>;
+  }};
+}

@@ -1,9 +1,8 @@
 key: tony-cannon
-kind: image
-image:
-  discriminant: existing
-  value: public/assets/img/tony-cannon.webp
 alt:
   en: tony cannon
   de: tony cannon
 pixel: false
+file:
+  discriminant: existing
+  value: public/assets/img/tony-cannon.webp
