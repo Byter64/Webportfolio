@@ -15,9 +15,7 @@ en:
   tagline:
     - B.Sc. Games Engineering, M.Sc. in Copenhagen.
     - I build systems that feel good to play.
-  ctaStartCap: Open cartridges to earn XP
   ctaStart: Press start
-  ctaPdfCap: In a rush? Everything on one PDF
   ctaPdf: Portfolio PDF
   shelfTitle: Projects
   team: Team
@@ -56,7 +54,6 @@ en:
   roles: Role
   tech: Tech
   credits: Credits
-  links: Links
   next: Next cartridge
   prev: Previous cartridge
   specs: Specs
@@ -90,9 +87,7 @@ de:
   tagline:
     - B.Sc. Games Engineering, M.Sc. in Kopenhagen.
     - Ich baue Systeme, die sich gut spielen.
-  ctaStartCap: Cartridges öffnen, XP sammeln
   ctaStart: Press start
-  ctaPdfCap: Wenig Zeit? Alles als PDF
   ctaPdf: Portfolio-PDF
   shelfTitle: Projekte
   team: Team
@@ -133,7 +128,6 @@ de:
   roles: Rolle
   tech: Technik
   credits: Credits
-  links: Links
   next: Nächste Cartridge
   prev: Vorherige Cartridge
   specs: Specs
