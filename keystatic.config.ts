@@ -51,14 +51,14 @@ export default config({
     singletons: {
         projectLibrary: singleton({ label: 'Projektübersicht', path: 'content/settings/project-library/', schema: { preview: projectLibraryField() } }),
         mediaLibrary: singleton({ label: 'Medienübersicht', path: 'content/settings/media-library/', schema: { preview: mediaLibraryField() } }),
-        site: singleton({ label: 'Website, Profil und Kontakt', path: 'content/settings/site/', schema: {
+        site: singleton({ label: 'Website, Kontakt und Stats-Profil', path: 'content/settings/site/', schema: {
                 name: text('Name', true), initials: text('Initialen', true), role: localized('Berufsbezeichnung', true),
-                location: localized('Wohnort'), origin: localized('Herkunft'), level: fields.integer({ label: 'Level / Alter' }), quest: text('Studium / Quest'),
-                portrait: relation('Porträt'), portraitNote: localized('Porträt-Hinweis'),
+                location: localized('Stats: Wohnort'), origin: localized('Stats: Herkunft'), level: fields.integer({ label: 'Stats: Level / Alter' }), quest: text('Stats: Studium / Quest'),
+                portrait: relation('Stats: Porträt'), portraitNote: localized('Stats: Porträt-Hinweis'),
                 email: text('E-Mail', true), socials: links, pdf: relation('Portfolio-PDF'),
                 seo: localized('SEO-Beschreibung'), socialImage: relation('Standard-Vorschaubild'),
             } }),
-        skills: singleton({ label: 'Skills und Perks', path: 'content/settings/skills/', schema: {
+        skills: singleton({ label: 'Stats: Skills und Stärken', path: 'content/settings/skills/', schema: {
                 groups: fields.array(fields.object({ name: localized('Gruppe', true), items: fields.array(fields.object({ name: localized('Skill', true), lv: fields.integer({ label: 'Level', validation: { min: 1, max: 10 }, defaultValue: 1 }), years: fields.integer({ label: 'Jahre', validation: { min: 0 } }), proof: fields.array(relation('Projektbeleg', 'projects'), { label: 'Belege' }) }), { label: 'Skills', itemLabel: p => p.fields.name.fields.en.value }) }), { label: 'Skills', itemLabel: p => {
                     const group = p.fields.name.fields.de.value.trim() || p.fields.name.fields.en.value;
                     const skills = p.fields.items.elements.map(item => item.fields.name.fields.de.value.trim() || item.fields.name.fields.en.value).filter(Boolean);
@@ -68,6 +68,6 @@ export default config({
             } }),
         music: singleton({ label: 'Musik', path: 'content/settings/music/', schema: { visible: fields.checkbox({ label: 'Sichtbar', defaultValue: true }), order: fields.integer({ label: 'Regalposition', defaultValue: 80 }), cartridgeType: tier, summary: localized('Zusammenfassung'), keywords: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Stichworte' }), links } }),
         legal: singleton({ label: 'Rechtliches', path: 'content/settings/legal/', schema: { address: localized('Anschrift'), bodyEn: document(), bodyDe: document() } }),
-        interface: singleton({ label: 'Startseite und Oberfläche', path: 'content/settings/interface/', schema: interfaceSchema }),
+        interface: singleton({ label: 'Seitentexte und Oberfläche', path: 'content/settings/interface/', schema: interfaceSchema }),
     },
 });

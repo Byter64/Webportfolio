@@ -35,7 +35,7 @@ Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Abschnitt-IDs s
 
 ## Weitere Inhalte
 
-**Website** enthält Profil, Kontakt, Social-Links, Porträt, PDF und SEO. **Startseite und Oberfläche** enthält Startseitentexte und Beschriftungen. **Skills**, **Musik** und **Rechtliches** sind eigene Einstellungsseiten. Gemeinsam verwendete Identitäts- und Kontaktangaben stammen aus Website.
+**Website, Kontakt und Stats-Profil** enthält gemeinsame Angaben sowie Porträt, Standort und Studium für die Stats-Seite. **Stats: Skills und Stärken** enthält deren Skillgruppen und Perks. **Seitentexte und Oberfläche** enthält die Überschriften und Beschreibungen der Startseite, der Stats-Seite und weiterer Ansichten. **Musik** und **Rechtliches** sind eigene Einstellungsseiten.
 
 Englisch ist die Ausgangssprache; leeres Deutsch verwendet Englisch. Längere Texte liegen als Markdoc, Metadaten als YAML vor. Forschung unter `content/research/` ist keine veröffentlichte Datenquelle. Rechtliche Platzhalter und das gekennzeichnete KI-Porträt müssen vor einer Veröffentlichung geprüft beziehungsweise ersetzt werden.
 
