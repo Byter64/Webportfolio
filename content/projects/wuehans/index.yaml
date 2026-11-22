@@ -47,30 +47,24 @@ sections:
     heading:
       en: The pitch
       de: Die Idee
-    useForHighlight: false
   - key: section-2
     heading:
       en: What Yannik built
       de: Was Yannik gebaut hat
-    useForHighlight: true
   - key: section-3
     heading:
       en: Made for other developers
       de: Gebaut für andere Entwickler
-    useForHighlight: false
   - key: section-4
     heading:
       en: The game jam
       de: Der Gamejam
-    useForHighlight: false
   - key: section-5
     heading:
       en: What's next
       de: Wie es weitergeht
-    useForHighlight: false
 cover: wuehans-desk
 hero: wuehans-desk
-highlightImage: wuehans-photo-2
 gallery:
   - media: wuehans-console
     caption:

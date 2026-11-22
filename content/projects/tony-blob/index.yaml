@@ -41,25 +41,20 @@ sections:
     heading:
       en: The menu is the tutorial.
       de: Das Menü ist das Tutorial.
-    useForHighlight: false
   - key: section-2
     heading:
       en: Bounce mode is the hook.
       de: Der Bounce-Modus trägt das Spiel.
-    useForHighlight: false
   - key: section-3
     heading:
       en: A toy box under time pressure.
       de: Spielzeugkiste unter Zeitdruck.
-    useForHighlight: false
   - key: section-4
     heading:
       en: Jam humour, done with a straight face.
       de: Gamejam-Humor mit ernster Miene.
-    useForHighlight: false
 cover: tony-title
 hero: tonyblob-showreel
-highlightImage: null
 heroCaption:
   en: "Showcase capture: camera and route in most shots are scripted with a custom
     mod; the cannon shot uses the game’s real physics."

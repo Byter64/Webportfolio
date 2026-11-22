@@ -21,7 +21,7 @@ Für normale Inhaltsänderungen die Einrichtung überspringen:
 
 ## Projekte und Medien
 
-Unter **Projektübersicht** Projekte anhand des Coverbilds auswählen oder neu anlegen. Die Kennung ist dauerhaft und unabhängig vom sichtbaren Namen. Bestehende Kennungen nicht ändern. „Reihenfolge“ sortiert aufsteigend: kleinere Zahlen erscheinen zuerst, bei Gleichstand nach Kennung. „Versteckt“ entfernt das Projekt aus Regal, Belegen, Highlight und XP; beide Direktlinks bleiben erreichbar und erhalten `noindex`. Löschen entfernt auch die Seiten. Ausblenden ist kein Zugriffsschutz. Ein Projekt-Achievement wird nur bei Bedarf aktiviert; sein Zeichen kann ein einzelnes Symbol oder Emoji sein.
+Unter **Projektübersicht** Projekte anhand des Coverbilds auswählen oder neu anlegen. Die Kennung ist dauerhaft und unabhängig vom sichtbaren Namen. Bestehende Kennungen nicht ändern. „Reihenfolge“ sortiert aufsteigend: kleinere Zahlen erscheinen zuerst, bei Gleichstand nach Kennung. „Versteckt“ entfernt das Projekt aus Regal, Belegen und XP; beide Direktlinks bleiben erreichbar und erhalten `noindex`. Löschen entfernt auch die Seiten. Ausblenden ist kein Zugriffsschutz. Ein Projekt-Achievement wird nur bei Bedarf aktiviert; sein Zeichen kann ein einzelnes Symbol oder Emoji sein.
 
 Unter **Medienübersicht** erkennst du Bilder und Videos anhand ihrer Vorschaubilder. Die Übersicht lässt sich nach Name oder Alternativtext durchsuchen; ein Klick öffnet das Medium zum Bearbeiten. Über „Neues Medium hinzufügen“ legst du Bilder, Videos oder PDFs an.
 
@@ -31,11 +31,11 @@ Bilder werden direkt angezeigt, Videos erhalten einen Player und PDFs einen Link
 
 Im Projekt zeigen Cover, Hero und Galerie nach der Auswahl ebenfalls eine Vorschau. Mit „Visuell auswählen“ öffnest du die Bildübersicht direkt am Feld. Ein optionales Vorschaubild für das Startvideo wird im Projekt ausgewählt und bleibt ein separates Bildmedium. Ein Medium kann mehrfach referenziert werden. Dateien nicht löschen, solange sie verwendet werden. Dateien in `public/` sind öffentlich; unbenutzte Dateien werden nicht automatisch gelöscht.
 
-Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Abschnitt-IDs stabil halten, da ihre Markdoc-Dateien daran hängen. Pro Projekt darf höchstens ein Abschnitt als Highlight-Text markiert sein. Das Highlight-Projekt selbst unter **Website** auswählen. Specs und Highlight-Bild sind optional. Primäre Projektlinks werden ausdrücklich markiert.
+Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Abschnitt-IDs stabil halten, da ihre Markdoc-Dateien daran hängen. Specs sind optional. Primäre Projektlinks werden ausdrücklich markiert.
 
 ## Weitere Inhalte
 
-**Website** enthält Profil, Kontakt, Social-Links, Porträt, PDF, SEO und Highlight. **Startseite und Oberfläche** enthält Startseitentexte und Beschriftungen. **Skills**, **Musik** und **Rechtliches** sind eigene Einstellungsseiten. Gemeinsam verwendete Identitäts- und Kontaktangaben stammen aus Website.
+**Website** enthält Profil, Kontakt, Social-Links, Porträt, PDF und SEO. **Startseite und Oberfläche** enthält Startseitentexte und Beschriftungen. **Skills**, **Musik** und **Rechtliches** sind eigene Einstellungsseiten. Gemeinsam verwendete Identitäts- und Kontaktangaben stammen aus Website.
 
 Englisch ist die Ausgangssprache; leeres Deutsch verwendet Englisch. Längere Texte liegen als Markdoc, Metadaten als YAML vor. Forschung unter `content/research/` ist keine veröffentlichte Datenquelle. Rechtliche Platzhalter und das gekennzeichnete KI-Porträt müssen vor einer Veröffentlichung geprüft beziehungsweise ersetzt werden.
 

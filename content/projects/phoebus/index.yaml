@@ -40,15 +40,12 @@ sections:
     heading:
       en: History as a game mechanic.
       de: Geschichte als Spielmechanik.
-    useForHighlight: false
   - key: section-2
     heading:
       en: Two days, one loop.
       de: Zwei Tage, ein Loop.
-    useForHighlight: false
 cover: phoebus-gameplay
 hero: phoebus-gameplay
-highlightImage: null
 gallery: []
 specs: []
 links:

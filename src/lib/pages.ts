@@ -124,7 +124,6 @@ ${proof ? `<p class="proof">${t.proven}: ${proof}</p>` : ''}</div>`;
     function indexPage() {
         const t = T[lang], rel = lang === 'de' ? '../' : '', home = './';
         const altHref = lang === 'de' ? '../index.html' : 'de/index.html';
-        const w = c.featured ? proj(c.featured.id) : null;
         const music = data.more.find(m => m.id === 'music');
         const desc = L(c.site.seo, lang);
         return `${head(t, c.site.name + ' · ' + t.role, desc, rel, altHref)}
@@ -144,20 +143,6 @@ ${hud(t, rel, home, altHref)}
   <div class="sec-head"><h2>${t.shelfTitle}</h2></div>
   ${shelf(t, rel, lang)}
 </div></section>
-
-${w ? `<section class="sec feat"><div class="wrap feat-grid">
-  <div>
-    <span class="px accent">${t.featLabel}</span>
-    <h2>${esc(L(w.title, lang))}</h2>
-    <p class="lead">${esc(L(w.summary, lang))}</p>
-    ${w.sections.find(s => s.useForHighlight)?.html[lang] || ''}
-    <a class="btn primary" href="${projUrl(w.id, rel)}"><kbd>A</kbd>${t.featCta}</a>
-  </div>
-  <div>
-    ${image(w.highlightAsset || (w.heroAsset.kind === 'image' ? w.heroAsset : w.heroPosterAsset || w.coverAsset), 'feat-img')}
-    <dl class="specs">${specs(w).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-  </div>
-</div></section>` : ''}
 
 <section id="stats" class="sec"><div class="wrap">
   <div class="sec-head"><span class="px">${t.statsLabel}</span><h2>${t.statsTitle}</h2><p>${t.statsCopy}</p></div>

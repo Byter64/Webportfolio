@@ -35,10 +35,8 @@ sections:
     heading:
       en: Two days, all of the code.
       de: Zwei Tage, der ganze Code.
-    useForHighlight: false
 cover: cityplan-cover
 hero: cityplan-cover
-highlightImage: null
 gallery: []
 specs: []
 links:

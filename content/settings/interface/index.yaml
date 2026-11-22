@@ -22,8 +22,6 @@ en:
   solo: Solo
   music: Music
   musicKind: Reaper · OSTs & arrangements
-  featLabel: Featured cartridge
-  featCta: Read the case study
   statsLabel: Character sheet
   statsTitle: Stats
   statsCopy: Every stat is backed by a project. Hover or focus a stat to see where
@@ -92,8 +90,6 @@ de:
   solo: Allein
   music: Musik
   musicKind: Reaper · OSTs & Arrangements
-  featLabel: Highlight-Cartridge
-  featCta: Zur Fallstudie
   statsLabel: Charakterbogen
   statsTitle: Werte
   statsCopy: Jeder Wert ist mit einem Projekt belegt. Darüberfahren oder antippen

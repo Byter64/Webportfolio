@@ -43,20 +43,16 @@ sections:
     heading:
       en: A controller that does four jobs.
       de: Ein Controller, vier Aufgaben.
-    useForHighlight: false
   - key: section-2
     heading:
       en: Animal-Crossing chatter.
       de: Gebrabbel wie bei Animal Crossing.
-    useForHighlight: false
   - key: section-3
     heading:
       en: Teaching on the side.
       de: Nebenbei unterrichten.
-    useForHighlight: false
 cover: mitzi-title
 hero: mitzi-title
-highlightImage: null
 gallery:
   - media: mitzi-cover
     caption:

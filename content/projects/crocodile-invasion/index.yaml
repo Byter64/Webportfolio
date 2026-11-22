@@ -43,25 +43,20 @@ sections:
     heading:
       en: Enemies that force a conversation.
       de: Gegner, die zum Reden zwingen.
-    useForHighlight: false
   - key: section-2
     heading:
       en: Greed has a clock.
       de: Gier mit Uhr.
-    useForHighlight: false
   - key: section-3
     heading:
       en: Built from nothing.
       de: Aus dem Nichts gebaut.
-    useForHighlight: false
   - key: section-4
     heading:
       en: Mod it with Paint.
       de: Modden mit Paint.
-    useForHighlight: false
 cover: croc-gameplay
 hero: croc-gameplay
-highlightImage: null
 gallery: []
 specs: []
 links:

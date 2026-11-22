@@ -39,15 +39,12 @@ sections:
     heading:
       en: The theme is the win condition.
       de: Das Thema ist die Siegbedingung.
-    useForHighlight: false
   - key: section-2
     heading:
       en: Level design on paper.
       de: Level Design auf Papier.
-    useForHighlight: false
 cover: ant-cover
 hero: ant-gameplay
-highlightImage: null
 gallery:
   - media: ant-cover
     caption:

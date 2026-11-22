@@ -22,13 +22,13 @@ export default config({
         projects: collection({ label: 'Projektübersicht', path: 'content/projects/*/', slugField: 'key', columns: ['name', 'order', 'hidden'], schema: {
                 key: projectKeyField(),
                 name: text('Projektname', true), title: localized('Optionaler übersetzter Titel'),
-                hidden: withHelp(fields.checkbox({ label: 'Versteckt', defaultValue: true }), 'Versteckt', 'Versteckte Projekte bleiben über ihre direkte Adresse erreichbar, erscheinen aber nicht im Regal, Projekt-Pager, Highlight, Skill-Belegen oder Fortschritt.'),
+                hidden: withHelp(fields.checkbox({ label: 'Versteckt', defaultValue: true }), 'Versteckt', 'Versteckte Projekte bleiben über ihre direkte Adresse erreichbar, erscheinen aber nicht im Regal, Projekt-Pager, Skill-Belegen oder Fortschritt.'),
                 order: withHelp(fields.integer({ label: 'Reihenfolge', defaultValue: 100 }), 'Reihenfolge', 'Kleinere Zahlen erscheinen im Regal und im Projekt-Pager zuerst. Bei gleicher Zahl entscheidet die Kennung. Du kannst zwischen zwei Zahlen später eine weitere einfügen.'), cartridgeType: tier,
                 year: text('Jahr'), time: localized('Zeitraum'), team: fields.integer({ label: 'Teamgröße', defaultValue: 1, validation: { min: 1 } }),
                 kind: localized('Schlagwörter'), tech: list('Technologien'), roles: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Rollen' }),
                 summary: localized('Zusammenfassung', true), credits: localized('Credits'),
-                sections: fields.array(fields.object({ key: text('Abschnitt-ID', true), heading: localized('Überschrift', true), useForHighlight: fields.checkbox({ label: 'Als Highlight-Text verwenden (höchstens ein Abschnitt)' }), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
-                cover: relation('Coverbild'), hero: relation('Hero (Bild oder Video)'), highlightImage: relation('Highlight-Bild'), heroCaption: localized('Hero-Bildunterschrift'),
+                sections: fields.array(fields.object({ key: text('Abschnitt-ID', true), heading: localized('Überschrift', true), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
+                cover: relation('Coverbild'), hero: relation('Hero (Bild oder Video)'), heroCaption: localized('Hero-Bildunterschrift'),
                 heroPoster: withHelp(mediaRelationship('Vorschaubild für das Startvideo'), 'Video-Vorschaubild', 'Optionales Bild, das angezeigt wird, bevor das Startvideo geladen ist. Es ist ein eigenes Bildmedium und gehört zur Darstellung dieses Projekts.'),
                 gallery: fields.array(fields.object({ media: relation('Bild oder Video'), caption: localized('Bildunterschrift') }), { label: 'Galerie' }),
                 specs: fields.array(fields.object({ label: localized('Bezeichnung'), value: localized('Wert') }), { label: 'Specs' }),
@@ -56,7 +56,7 @@ export default config({
                 location: localized('Wohnort'), origin: localized('Herkunft'), level: fields.integer({ label: 'Level / Alter' }), quest: text('Studium / Quest'),
                 portrait: relation('Porträt'), portraitNote: localized('Porträt-Hinweis'),
                 email: text('E-Mail', true), socials: links, pdf: relation('Portfolio-PDF'),
-                featuredProject: relation('Highlight-Projekt', 'projects'), seo: localized('SEO-Beschreibung'), socialImage: relation('Standard-Vorschaubild'),
+                seo: localized('SEO-Beschreibung'), socialImage: relation('Standard-Vorschaubild'),
             } }),
         skills: singleton({ label: 'Skills und Perks', path: 'content/settings/skills/', schema: {
                 groups: fields.array(fields.object({ name: localized('Gruppe', true), items: fields.array(fields.object({ name: localized('Skill', true), lv: fields.integer({ label: 'Level', validation: { min: 1, max: 10 }, defaultValue: 1 }), years: fields.integer({ label: 'Jahre', validation: { min: 0 } }), proof: fields.array(relation('Projektbeleg', 'projects'), { label: 'Belege' }) }), { label: 'Skills', itemLabel: p => p.fields.name.fields.en.value }) }), { label: 'Skills', itemLabel: p => {

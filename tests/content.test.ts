@@ -18,7 +18,6 @@ test('saved content changes update references and new routes; invalid media fail
         fs.writeFileSync(file, stringify({ ...entry, hidden: true }));
         let c = await loadContent();
         assert.ok(!c.active.some(p => p.id === 'wuehans'));
-        assert.equal(c.featured, null);
         assert.ok(c.skills.groups.every(g => g.items.every(s => !s.proof.includes('wuehans'))));
         assert.ok(c.projects.some(p => p.id === 'wuehans'));
         fs.mkdirSync(created);
@@ -48,22 +47,23 @@ test('progress migration and current eligibility', () => {
     assert.deepEqual(readProgress({ getItem: () => '{broken' }), sanitize(null));
     assert.deepEqual(readProgress({ getItem: () => { throw Error(); } }), sanitize(null));
 });
-test('all pages, hidden/deleted highlight, one and zero projects', async () => {
+test('all pages, no featured section, one and zero projects', async () => {
     const c = await loadContent();
     assert.equal(c.projects.length, 7);
     for (const lang of ['en', 'de']) {
         const html = createPages(c, lang).indexPage();
         assert.ok(html.includes('tony-blob'));
         assert.ok(!html.includes('undefined'));
+        assert.ok(!html.includes('class="sec feat"'));
+        assert.ok(!html.includes('Featured cartridge'));
+        assert.ok(!html.includes('Highlight-Cartridge'));
         for (const p of c.projects)
             assert.ok(createPages(c, lang).projectPage(p).includes(p.name));
     }
     const p = c.projects[0];
     p.visible = false;
     c.active = c.active.filter(x => x.id !== p.id);
-    c.featured = null;
     assert.ok(!createPages(c, 'en').projectPage(p).includes('class="pager"'));
-    assert.ok(!createPages(c, 'en').indexPage().includes('class="sec feat"'));
     c.active = [];
     assert.ok(createPages(c, 'en').indexPage().includes('0/0'));
     c.active = [c.projects[1]];

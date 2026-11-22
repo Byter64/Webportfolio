@@ -65,8 +65,6 @@ export async function loadContent() {
             throw new Error(where + ': ungültige ID');
         if (!p.summary.en.trim())
             throw new Error(where + ': englische Zusammenfassung fehlt');
-        if (p.sections.filter(s => s.useForHighlight).length > 1)
-            throw new Error(where + ': mehrere Highlight-Abschnitte');
         const keys = new Set();
         const sections = p.sections.map(s => {
             if (keys.has(s.key))
@@ -78,7 +76,7 @@ export async function loadContent() {
                 warnings.push(where + '/' + s.key + ': Deutsch verwendet Englisch');
             return { ...s, html: { en: rich(s.bodyEn), de: rich(s.bodyDe, s.bodyEn) }, fallbackDe: !rich(s.bodyDe) };
         });
-        return { ...p, id: slug, visible: !p.hidden, badge:p.badge?.discriminant?p.badge.value:null, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null, highlightAsset: p.highlightImage ? asset(p.highlightImage, ['image'], where) : null,
+        return { ...p, id: slug, visible: !p.hidden, badge:p.badge?.discriminant?p.badge.value:null, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null,
             gallery: p.gallery.map(g => ({ ...g, asset: asset(g.media, ['image', 'video'], where) })) };
     }));
     const active = visibleProjects(projects);
@@ -86,9 +84,6 @@ export async function loadContent() {
     const allIds = new Set(projects.map(p => p.id));
     const cleanSkills = { ...skills, groups: skills.groups.map(g => ({ ...g, items: g.items.map(s => ({ ...s, proof: s.proof.filter(id => { if (!allIds.has(id))
                     warnings.push('Skill-Beleg fehlt: ' + id); return activeIds.has(id); }) })) })) };
-    const featured = active.find(p => p.id === site.featuredProject) || null;
-    if (site.featuredProject && !featured)
-        warnings.push('Highlight nicht öffentlich verfügbar: ' + site.featuredProject);
     const badgeIds = new Set(ui.achievements.map(a => a.id));
     for (const p of projects)
         if (p.badge) {
@@ -101,5 +96,5 @@ export async function loadContent() {
     asset(site.portrait, ['image'], 'Porträt');
     asset(site.pdf, ['pdf'], 'Portfolio-PDF');
     asset(site.socialImage, ['image'], 'SEO-Bild');
-    return { projects, active, media, site, skills: cleanSkills, music, legal: { ...legal, html: { en: rich(legal.bodyEn), de: rich(legal.bodyDe, legal.bodyEn) } }, ui, featured, warnings };
+    return { projects, active, media, site, skills: cleanSkills, music, legal: { ...legal, html: { en: rich(legal.bodyEn), de: rich(legal.bodyDe, legal.bodyEn) } }, ui, warnings };
 }

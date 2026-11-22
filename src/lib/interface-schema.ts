@@ -21,8 +21,6 @@ function languageFields(label: string) {
         solo: text('Projektangaben: Einzelarbeit'),
         music: text('Musik-Cartridge: Titel'),
         musicKind: text('Musik-Cartridge: Untertitel'),
-        featLabel: text('Highlight: kleine Überschrift'),
-        featCta: text('Highlight: Schaltfläche'),
         statsLabel: text('Profil: kleine Überschrift'),
         statsTitle: text('Profil: Überschrift'),
         statsCopy: text('Profil: Beschreibung'),
