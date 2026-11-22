@@ -166,13 +166,16 @@ ${footer(t, rel, lang)}`;
         const altHref = lang === 'de' ? '../index.html' : 'de/index.html';
         const music = data.more.find(m => m.id === 'music');
         const desc = L(c.site.seo, lang);
+        const nameParts = c.site.name.trim().split(/\s+/);
+        const surname = nameParts.pop() ?? '';
+        const heroName = nameParts.length ? `${esc(nameParts.join(' '))} <span>${esc(surname)}</span>` : esc(surname);
         return `${head(t, c.site.name + ' · ' + t.role, desc, rel, altHref)}
 <body data-page="index" data-lang="${lang}">
 ${hud(t, rel, home, altHref)}
 <main id="main">
 <section class="hero"><div class="wrap hero-in">
   <p class="px kicker"><span class="l">${t.kicker[0]}</span><span class="sep"> · </span><span class="r">${t.kicker[1]}</span></p>
-  <h1>${esc(c.site.name)}</h1>
+  <h1>${heroName}</h1>
   <p class="tagline"><span class="l">${t.tagline[0]}</span> <span class="r">${t.tagline[1]}</span></p>
   <div class="cta-pair">
     <div><a class="btn primary" href="#shelf"><kbd>A</kbd>${t.ctaStart}</a></div>
