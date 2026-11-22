@@ -34,7 +34,6 @@ summary:
 credits:
   en: Yannik Stamm & Miklas Neely
   de: Yannik Stamm & Miklas Neely
-storyType: review
 sections:
   - key: section-1
     heading:
@@ -71,3 +70,5 @@ links:
       de: Jam entry
     url: https://itch.io/jam/franken-game-jam-2024/rate/3115697
     primary: false
+badge:
+  discriminant: false

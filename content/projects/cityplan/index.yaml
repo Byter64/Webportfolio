@@ -30,7 +30,6 @@ summary:
 credits:
   en: Yilin An, Yannik Stamm
   de: Yilin An, Yannik Stamm
-storyType: review
 sections:
   - key: section-1
     heading:
@@ -48,3 +47,5 @@ links:
       de: Play in browser
     url: https://byter64.itch.io/traffic-manager
     primary: true
+badge:
+  discriminant: false

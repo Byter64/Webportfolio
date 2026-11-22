@@ -35,7 +35,6 @@ summary:
 credits:
   en: Dimitrios Stylianos Gounaridis, Martin Jacobsen, Yannik Stamm
   de: Dimitrios Stylianos Gounaridis, Martin Jacobsen, Yannik Stamm
-storyType: review
 sections:
   - key: section-1
     heading:
@@ -58,3 +57,5 @@ links:
       de: Play in browser
     url: https://byter64.itch.io/the-phoebus-cartell
     primary: true
+badge:
+  discriminant: false

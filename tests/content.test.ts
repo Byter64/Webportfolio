@@ -22,7 +22,7 @@ test('saved content changes update references and new routes; invalid media fail
         assert.ok(c.skills.groups.every(g => g.items.every(s => !s.proof.includes('wuehans'))));
         assert.ok(c.projects.some(p => p.id === 'wuehans'));
         fs.mkdirSync(created);
-        fs.writeFileSync(created + '/index.yaml', stringify({ ...entry, key: 'migration-test', name: 'New project', order: 5, sections: [], badge: {} }));
+        fs.writeFileSync(created + '/index.yaml', stringify({ ...entry, key: 'migration-test', name: 'New project', order: 5, sections: [], badge: {discriminant:false} }));
         c = await loadContent();
         assert.equal(c.active[0].id, 'migration-test');
         assert.ok(createPages(c, 'de').indexPage().includes('/de/projects/migration-test.html'));

@@ -54,8 +54,6 @@ function languageFields(label: string) {
         prev: text('Projektseite: Vorheriges Projekt'),
         specs: text('Projektseite: Technische Daten'),
         gallery: text('Projektseite: Galerie'),
-        reviewNote: text('Projektseite: Playtest-Hinweis'),
-        caseNote: text('Projektseite: Fallstudie-Hinweis'),
         reset: text('Fußzeile: Fortschritt zurücksetzen'),
         legal: text('Fußzeile: Impressum'),
         privacy: text('Fußzeile: Datenschutz'),

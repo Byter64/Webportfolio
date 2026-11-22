@@ -38,7 +38,6 @@ summary:
 credits:
   en: Yannik Stamm (solo)
   de: Yannik Stamm (allein)
-storyType: review
 sections:
   - key: section-1
     heading:
@@ -86,3 +85,5 @@ links:
       de: OST
     url: https://youtu.be/vR241HJ-DG0
     primary: false
+badge:
+  discriminant: false

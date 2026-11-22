@@ -18,10 +18,27 @@ try {
   await hidden.waitFor();
   assert.equal(await hidden.isChecked(),false);
   assert.equal(await page.getByText('Slug',{exact:true}).count(),0);
+  assert.equal(await page.getByRole('textbox',{name:'Kennung',exact:true}).count(),1);
+  assert.equal(await page.getByRole('button',{name:'regenerate'}).count(),0);
+  assert.equal(await page.getByText('Textart',{exact:true}).count(),0);
+  assert.equal(await page.getByText('Schlagwörter',{exact:true}).count(),1);
+  assert.equal(await page.getByRole('checkbox',{name:'Projekt-Achievement aktivieren'}).isChecked(),true);
+  assert.equal(await page.getByRole('textbox',{name:'Erfolgskennung'}).inputValue(),'hw');
   assert.equal(await page.getByRole('textbox',{name:'Reihenfolge'}).count(),1);
   assert.ok(await page.locator('[data-media-preview="wuehans-desk"] img').count());
   await page.getByRole('button',{name:'Hilfe zu Reihenfolge'}).focus();
   assert.match(await page.getByRole('tooltip').innerText(),/Kleinere Zahlen/);
+  await page.goto(base+'/keystatic/collection/projects/item/mitzi');
+  const achievement=page.getByRole('checkbox',{name:'Projekt-Achievement aktivieren'});
+  await achievement.waitFor();
+  assert.equal(await achievement.isChecked(),false);
+  assert.equal(await page.getByRole('textbox',{name:'Erfolgskennung'}).count(),0);
+  await page.goto(base+'/keystatic/collection/projects/create');
+  const key=page.getByRole('textbox',{name:'Kennung',exact:true});
+  await key.waitFor();
+  await key.fill('beispiel-projekt');
+  assert.equal(await key.inputValue(),'beispiel-projekt');
+  assert.equal(await page.getByRole('button',{name:'regenerate'}).count(),0);
   assert.deepEqual(errors,[]);
   console.log('Projektübersicht: Cover, Reihenfolge, Versteckt und Bearbeitungsformular geprüft.');
 } finally {await browser.close();}

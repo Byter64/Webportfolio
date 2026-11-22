@@ -38,7 +38,6 @@ credits:
   de: Yannik Stamm (Player Controller, Inventar, Musik) · Ditta Gémes (3D/2D-Art,
     Animation, Dialoge) · Lluc Gauxachs (Dialogsystem, Shader, Narrative und
     Level Design)
-storyType: review
 sections:
   - key: section-1
     heading:
@@ -79,3 +78,5 @@ links:
       de: Gameplay
     url: https://www.youtube.com/watch?v=-RWA4pu_Jvg
     primary: false
+badge:
+  discriminant: false

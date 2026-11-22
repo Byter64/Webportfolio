@@ -78,7 +78,7 @@ export async function loadContent() {
                 warnings.push(where + '/' + s.key + ': Deutsch verwendet Englisch');
             return { ...s, html: { en: rich(s.bodyEn), de: rich(s.bodyDe, s.bodyEn) }, fallbackDe: !rich(s.bodyDe) };
         });
-        return { ...p, id: slug, visible: !p.hidden, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null, highlightAsset: p.highlightImage ? asset(p.highlightImage, ['image'], where) : null,
+        return { ...p, id: slug, visible: !p.hidden, badge:p.badge?.discriminant?p.badge.value:null, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null, highlightAsset: p.highlightImage ? asset(p.highlightImage, ['image'], where) : null,
             gallery: p.gallery.map(g => ({ ...g, asset: asset(g.media, ['image', 'video'], where) })) };
     }));
     const active = visibleProjects(projects);
@@ -91,7 +91,9 @@ export async function loadContent() {
         warnings.push('Highlight nicht öffentlich verfügbar: ' + site.featuredProject);
     const badgeIds = new Set(ui.achievements.map(a => a.id));
     for (const p of projects)
-        if (p.badge?.id) {
+        if (p.badge) {
+            if (!p.badge.id?.trim() || !p.badge.icon?.trim() || !p.badge.title?.en?.trim() || !p.badge.hint?.en?.trim())
+                throw new Error('content/projects/' + p.id + ': Projekt-Achievement benötigt Kennung, Zeichen, englischen Namen und englischen Hinweis');
             if (badgeIds.has(p.badge.id))
                 throw new Error('Doppelte Achievement-ID: ' + p.badge.id);
             badgeIds.add(p.badge.id);

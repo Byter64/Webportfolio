@@ -211,7 +211,6 @@ ${footer(t, rel, lang)}`;
         const i = order.indexOf(p.id);
         const prev = proj(order[(i + order.length - 1) % order.length]), next = proj(order[(i + 1) % order.length]);
         const sections = p.sections;
-        const note = p.storyType === 'case-study' ? t.caseNote : t.reviewNote;
         const hero = renderMedia(p.heroAsset, 'hero-media', p.heroPosterAsset?.url);
         const links = p.links.map(({ label, url: u, primary }) => { const n = L(label, lang); return `<a class="btn${primary ? ' primary' : ''}" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`; }).join('');
         return `${head(t, `${p.title} · ${esc(c.site.name)}`, L(p.summary, lang), rel, altHref)}
@@ -236,7 +235,6 @@ ${hud(t, rel, homeLang, altHref)}
   <figure class="hero-fig">${hero}${L(p.heroCaption, lang) ? `<figcaption>${esc(L(p.heroCaption, lang))}</figcaption>` : ''}</figure>
   <div class="p-body">
     <article class="story">
-      <p class="px muted">${note}</p>
       ${sections.map(s => `<section${lang === 'de' && s.fallbackDe ? ' lang="en"' : ''}><h2>${esc(L(s.heading, lang))}</h2>${s.html[lang]}</section>`).join('')}
     </article>
     <aside class="side">

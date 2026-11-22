@@ -36,7 +36,6 @@ credits:
     Art: Miklas Neely"
   de: "Programmierung & Design: Yannik Stamm & Miklas Neely · Musik: Yannik Stamm
     · Art: Miklas Neely"
-storyType: review
 sections:
   - key: section-1
     heading:
@@ -101,12 +100,14 @@ links:
     url: https://www.youtube.com/watch?v=2d14ZWxVkBs
     primary: false
 badge:
-  id: bounce
-  icon: ●
-  title:
-    en: Bounce Master
-    de: Bounce-Meister
-  hint:
-    en: Open Tony Blob’s Pro Bouncer
-    de: Tony Blob’s Pro Bouncer öffnen
+  discriminant: true
+  value:
+    id: bounce
+    icon: ●
+    title:
+      en: Bounce Master
+      de: Bounce-Meister
+    hint:
+      en: Open Tony Blob’s Pro Bouncer
+      de: Tony Blob’s Pro Bouncer öffnen
 heroPoster: tony-orbit

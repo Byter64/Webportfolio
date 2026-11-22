@@ -42,7 +42,6 @@ credits:
     integration), Jonathan Hager (build system)
   de: Yannik Stamm (Leitung, GPU, Audio, Bootloader, SDK), Timo Grundheber
     (CPU-Einbindung), Jonathan Hager (Buildsystem)
-storyType: case-study
 sections:
   - key: section-1
     heading:
@@ -163,11 +162,13 @@ links:
     url: https://github.com/Byter64/Hans2SoftwareTemplate
     primary: false
 badge:
-  id: hw
-  icon: ⚙
-  title:
-    en: Hardware Hacker
-    de: Hardware-Hacker
-  hint:
-    en: Open wueHans
-    de: wueHans öffnen
+  discriminant: true
+  value:
+    id: hw
+    icon: ⚙
+    title:
+      en: Hardware Hacker
+      de: Hardware-Hacker
+    hint:
+      en: Open wueHans
+      de: wueHans öffnen

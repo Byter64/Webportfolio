@@ -58,8 +58,6 @@ en:
   prev: Previous cartridge
   specs: Specs
   gallery: Gallery
-  reviewNote: Playtest notes
-  caseNote: Case study
   reset: Reset progress
   legal: Legal notice
   privacy: Privacy
@@ -132,8 +130,6 @@ de:
   prev: Vorherige Cartridge
   specs: Specs
   gallery: Galerie
-  reviewNote: Playtest-Notizen
-  caseNote: Fallstudie
   reset: Fortschritt zurücksetzen
   legal: Impressum
   privacy: Datenschutz

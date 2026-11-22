@@ -21,7 +21,7 @@ Für normale Inhaltsänderungen die Einrichtung überspringen:
 
 ## Projekte und Medien
 
-Unter **Projektübersicht** Projekte anhand des Coverbilds auswählen oder neu anlegen. Die Kennung ist dauerhaft und unabhängig vom sichtbaren Namen. Bestehende Kennungen nicht neu erzeugen. „Reihenfolge“ sortiert aufsteigend: kleinere Zahlen erscheinen zuerst, bei Gleichstand nach Kennung. „Versteckt“ entfernt das Projekt aus Regal, Belegen, Highlight und XP; beide Direktlinks bleiben erreichbar und erhalten `noindex`. Löschen entfernt auch die Seiten. Ausblenden ist kein Zugriffsschutz.
+Unter **Projektübersicht** Projekte anhand des Coverbilds auswählen oder neu anlegen. Die Kennung ist dauerhaft und unabhängig vom sichtbaren Namen. Bestehende Kennungen nicht ändern. „Reihenfolge“ sortiert aufsteigend: kleinere Zahlen erscheinen zuerst, bei Gleichstand nach Kennung. „Versteckt“ entfernt das Projekt aus Regal, Belegen, Highlight und XP; beide Direktlinks bleiben erreichbar und erhalten `noindex`. Löschen entfernt auch die Seiten. Ausblenden ist kein Zugriffsschutz. Ein Projekt-Achievement wird nur bei Bedarf aktiviert; sein Zeichen kann ein einzelnes Symbol oder Emoji sein.
 
 Unter **Medienübersicht** erkennst du Bilder und Videos anhand ihrer Vorschaubilder. Die Übersicht lässt sich nach Name oder Alternativtext durchsuchen; ein Klick öffnet das Medium zum Bearbeiten. Über „Neues Medium hinzufügen“ legst du Bilder, Videos oder PDFs an.
 
