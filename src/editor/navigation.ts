@@ -1,4 +1,5 @@
-import { mediaOverviewRedirect, MEDIA_OVERVIEW } from './routes';
+import { mediaOverviewRedirect, projectOverviewRedirect, MEDIA_OVERVIEW, PROJECT_OVERVIEW } from './routes';
+const overviewRedirect=(value:string|null|undefined,base:string)=>mediaOverviewRedirect(value,base)||projectOverviewRedirect(value,base);
 
 // Keystatic also navigates to a collection list after delete/cancel actions.
 // Normalize that retired destination using browser APIs, without private imports.
@@ -6,9 +7,10 @@ const originals = {pushState: history.pushState, replaceState: history.replaceSt
 const retiredLinks = new WeakSet<HTMLAnchorElement>();
 function updateLinks() {
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
-    if (mediaOverviewRedirect(link.href, location.href)) {
+    const redirect=overviewRedirect(link.href, location.href);
+    if (redirect) {
       retiredLinks.add(link);
-      link.href = MEDIA_OVERVIEW;
+      link.href = redirect;
     }
   }
 }
@@ -17,7 +19,7 @@ observer.observe(document.documentElement, {childList:true, subtree:true, attrib
 updateLinks();
 for (const method of ['pushState', 'replaceState'] as const) {
   history[method] = function(data, unused, url) {
-    const redirect = mediaOverviewRedirect(url?.toString(), location.href);
+    const redirect = overviewRedirect(url?.toString(), location.href);
     originals[method].call(this, data, unused, redirect ?? url);
     if (redirect) queueMicrotask(() => dispatchEvent(new PopStateEvent('popstate')));
   };
@@ -26,7 +28,7 @@ for (const method of ['pushState', 'replaceState'] as const) {
 function onClick(event: MouseEvent) {
   const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
   if (!(link instanceof HTMLAnchorElement)) return;
-  const redirect = mediaOverviewRedirect(link.href, location.href) || (retiredLinks.has(link) && link.pathname === MEDIA_OVERVIEW ? MEDIA_OVERVIEW : null);
+  const redirect = overviewRedirect(link.href, location.href) || (retiredLinks.has(link) && (link.pathname === MEDIA_OVERVIEW || link.pathname === PROJECT_OVERVIEW) ? link.pathname : null);
   if (!redirect) return;
   link.href = redirect;
   if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
@@ -37,7 +39,7 @@ function onClick(event: MouseEvent) {
 }
 
 function onPopState() {
-  const redirect = mediaOverviewRedirect(location.href, location.href);
+  const redirect = overviewRedirect(location.href, location.href);
   if (redirect) originals.replaceState.call(history, history.state, '', redirect);
 }
 document.addEventListener('click', onClick, true);

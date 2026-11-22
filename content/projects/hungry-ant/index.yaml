@@ -1,6 +1,6 @@
 key: hungry-ant
 name: Hungry Hungry Ant
-visible: true
+hidden: false
 order: 60
 cartridgeType: ds
 year: "2024"

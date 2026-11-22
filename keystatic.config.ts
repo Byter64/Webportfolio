@@ -1,6 +1,7 @@
 import { config, collection, singleton, fields } from '@keystatic/core';
 import { interfaceSchema } from './src/lib/interface-schema';
 import { mediaLibraryField, mediaRelationship, mediaFileField } from './src/editor/media-fields';
+import {projectLibraryField} from './src/editor/project-fields';
 import {withHelp} from './src/editor/field-help';
 const text = (label: string, required = false) => fields.text({ label, multiline: true, validation: { isRequired: required } });
 const localized = (label: string, required = false) => fields.object({ en: text('English', required), de: text('Deutsch') }, { label });
@@ -14,15 +15,15 @@ const badge = fields.object({ id: text('Kennung'), icon: text('Symbol'), title: 
 export default config({
     storage: { kind: 'local' },
     ui: { navigation: {
-        Inhalte: ['projects', 'mediaLibrary'],
+        Inhalte: ['projectLibrary', 'mediaLibrary'],
         Einstellungen: ['site', 'skills', 'music', 'legal', 'interface'],
     } },
     collections: {
-        projects: collection({ label: 'Projekte', path: 'content/projects/*/', slugField: 'key', columns: ['name', 'order', 'visible'], schema: {
-                key: fields.slug({ name: { label: 'Dauerhafte Projekt-ID (nicht aus Titel neu erzeugen)' }, slug:{label:'Kennung',description:'Eindeutiger Name für die Projektadresse. Vorhandene Kennungen bitte nicht ändern.'} }),
+        projects: collection({ label: 'Projektübersicht', path: 'content/projects/*/', slugField: 'key', columns: ['name', 'order', 'hidden'], schema: {
+                key: withHelp(fields.slug({ name: { label: 'Name für die Kennung' }, slug:{label:'Kennung',description:'Eindeutiger Name für die Projektadresse. Vorhandene Kennungen bitte nicht ändern.'} }), 'Kennung', 'Die Kennung bestimmt die Projektadresse und verbindet das Projekt mit anderen Inhalten. Beim Anlegen wird sie aus dem Namen erzeugt. Eine bestehende Kennung bitte nicht ändern.'),
                 name: text('Projektname', true), title: localized('Optionaler übersetzter Titel'),
-                visible: fields.checkbox({ label: 'Öffentlich auflisten', defaultValue: false }),
-                order: fields.integer({ label: 'Position (10, 20, 30 …)', defaultValue: 100 }), cartridgeType: tier,
+                hidden: withHelp(fields.checkbox({ label: 'Versteckt', defaultValue: true }), 'Versteckt', 'Versteckte Projekte bleiben über ihre direkte Adresse erreichbar, erscheinen aber nicht im Regal, Projekt-Pager, Highlight, Skill-Belegen oder Fortschritt.'),
+                order: withHelp(fields.integer({ label: 'Reihenfolge', defaultValue: 100 }), 'Reihenfolge', 'Kleinere Zahlen erscheinen im Regal und im Projekt-Pager zuerst. Bei gleicher Zahl entscheidet die Kennung. Du kannst zwischen zwei Zahlen später eine weitere einfügen.'), cartridgeType: tier,
                 year: text('Jahr'), time: localized('Zeitraum'), team: fields.integer({ label: 'Teamgröße', defaultValue: 1, validation: { min: 1 } }),
                 kind: localized('Projektart'), tech: list('Technologien'), roles: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Rollen' }),
                 summary: localized('Zusammenfassung', true), credits: localized('Credits'),
@@ -45,6 +46,7 @@ export default config({
             } }),
     },
     singletons: {
+        projectLibrary: singleton({ label: 'Projektübersicht', path: 'content/settings/project-library/', schema: { preview: projectLibraryField() } }),
         mediaLibrary: singleton({ label: 'Medienübersicht', path: 'content/settings/media-library/', schema: { preview: mediaLibraryField() } }),
         site: singleton({ label: 'Website, Profil und Kontakt', path: 'content/settings/site/', schema: {
                 name: text('Name', true), initials: text('Initialen', true), role: localized('Berufsbezeichnung', true),

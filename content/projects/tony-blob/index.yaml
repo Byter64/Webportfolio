@@ -1,6 +1,6 @@
 key: tony-blob
 name: Tony Blob's Pro Bouncer
-visible: true
+hidden: false
 order: 20
 cartridgeType: n64
 year: "2023"

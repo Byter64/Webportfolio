@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { parse, stringify } from 'yaml';
 test('translations, order and language URLs', () => {
     assert.equal(localized({ en: 'Hello', de: '  ' }, 'de'), 'Hello');
-    assert.deepEqual(visibleProjects([{ id: 'b', order: 10, visible: true }, { id: 'a', order: 10, visible: true }, { id: 'c', order: 1, visible: false }]).map(p => p.id), ['a', 'b']);
+    assert.deepEqual(visibleProjects([{ id: 'b', order: 10, hidden: false }, { id: 'a', order: 10, hidden: false }, { id: 'c', order: 1, hidden: true }]).map(p => p.id), ['a', 'b']);
     assert.equal(projectUrl('tony-blob', 'de'), '/de/projects/tony-blob.html');
 });
 test('saved content changes update references and new routes; invalid media fail', async () => {
@@ -15,7 +15,7 @@ test('saved content changes update references and new routes; invalid media fail
     const created = 'content/projects/migration-test';
     assert.ok(!fs.existsSync(created), 'Test-ID muss frei sein');
     try {
-        fs.writeFileSync(file, stringify({ ...entry, visible: false }));
+        fs.writeFileSync(file, stringify({ ...entry, hidden: true }));
         let c = await loadContent();
         assert.ok(!c.active.some(p => p.id === 'wuehans'));
         assert.equal(c.featured, null);

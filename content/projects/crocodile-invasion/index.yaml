@@ -1,6 +1,6 @@
 key: crocodile-invasion
 name: Crocodile Invasion
-visible: true
+hidden: false
 order: 30
 cartridgeType: gba
 year: 2023–2024

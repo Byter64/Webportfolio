@@ -1,6 +1,6 @@
 key: cityplan
 name: Cityplan Masters
-visible: true
+hidden: false
 order: 70
 cartridgeType: ds
 year: "2026"

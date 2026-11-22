@@ -18,7 +18,7 @@ export const sortProjects = <T extends {
     id: string;
     order: number;
 }>(projects: T[]) => [...projects].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id, 'en'));
-export const visibleProjects = (projects: any[]) => sortProjects(projects.filter(p => p.visible));
+export const visibleProjects = (projects: any[]) => sortProjects(projects.filter(p => !p.hidden));
 export const safeJson = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
 function rich(value: any, fallback?: any) {
     if (!value?.node || !Markdoc.renderers.html(Markdoc.transform(value.node)).replace(/<[^>]*>/g, '').trim())
@@ -78,7 +78,7 @@ export async function loadContent() {
                 warnings.push(where + '/' + s.key + ': Deutsch verwendet Englisch');
             return { ...s, html: { en: rich(s.bodyEn), de: rich(s.bodyDe, s.bodyEn) }, fallbackDe: !rich(s.bodyDe) };
         });
-        return { ...p, id: slug, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null, highlightAsset: p.highlightImage ? asset(p.highlightImage, ['image'], where) : null,
+        return { ...p, id: slug, visible: !p.hidden, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null, highlightAsset: p.highlightImage ? asset(p.highlightImage, ['image'], where) : null,
             gallery: p.gallery.map(g => ({ ...g, asset: asset(g.media, ['image', 'video'], where) })) };
     }));
     const active = visibleProjects(projects);

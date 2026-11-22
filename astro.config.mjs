@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
-import { mediaOverviewRedirect } from './src/editor/routes';
+import { mediaOverviewRedirect, projectOverviewRedirect } from './src/editor/routes';
 export default defineConfig({
     output: 'static',
     outDir: './site',
@@ -14,11 +14,12 @@ export default defineConfig({
         hooks: {
             'astro:config:setup': ({ injectRoute, updateConfig }) => {
                 injectRoute({ pattern: '/api/editor-media', entrypoint: './src/editor/media-endpoint.ts', prerender: false });
+                injectRoute({ pattern: '/api/editor-projects', entrypoint: './src/editor/project-endpoint.ts', prerender: false });
                 updateConfig({ vite: { plugins: [{
                     name: 'retired-media-list',
                     configureServer(server) {
                         server.middlewares.use((request, response, next) => {
-                            const redirect = mediaOverviewRedirect(request.url, 'http://127.0.0.1');
+                            const redirect = mediaOverviewRedirect(request.url, 'http://127.0.0.1') || projectOverviewRedirect(request.url, 'http://127.0.0.1');
                             if (!redirect) return next();
                             response.statusCode = 302;
                             response.setHeader('Location', redirect);

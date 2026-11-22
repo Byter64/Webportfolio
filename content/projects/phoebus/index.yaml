@@ -1,6 +1,6 @@
 key: phoebus
 name: The Phoebus Cartell
-visible: true
+hidden: false
 order: 50
 cartridgeType: gba
 year: "2026"

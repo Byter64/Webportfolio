@@ -1,6 +1,6 @@
 key: mitzi
 name: Mitzi the Batective
-visible: true
+hidden: false
 order: 40
 cartridgeType: gba
 year: 2025/26
