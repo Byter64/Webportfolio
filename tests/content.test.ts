@@ -14,11 +14,11 @@ test('cartridge keywords are localized and independent from technologies', async
     const c = await loadContent();
     const project = c.projects.find(p => p.id === 'wuehans');
     assert.ok(project);
-    project.keywords = { en: ['Cartridge tag'], de: ['Modulwort'] };
-    assert.ok(createPages(c, 'en').indexPage().includes('class="sp-kw">Cartridge tag</span>'));
-    assert.ok(createPages(c, 'de').indexPage().includes('class="sp-kw">Modulwort</span>'));
+    project.keywords = { en: 'Cartridge tag\nSecond tag', de: 'Modulwort\nZweiter Begriff' };
+    assert.ok(createPages(c, 'en').indexPage().includes('class="sp-kw">Cartridge tag · Second tag</span>'));
+    assert.ok(createPages(c, 'de').indexPage().includes('class="sp-kw">Modulwort · Zweiter Begriff</span>'));
     assert.ok(createPages(c, 'en').projectPage(project).includes('SystemVerilog'));
-    project.keywords = { en: ['Cartridge tag'], de: [] };
+    project.keywords = { en: 'Cartridge tag', de: '' };
     assert.ok(createPages(c, 'de').indexPage().includes('class="sp-kw">Cartridge tag</span>'));
 });
 test('saved content changes update references and new routes; invalid media fail', async () => {

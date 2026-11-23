@@ -16,14 +16,14 @@ tech:
   - C#
   - WebGL
 keywords:
-  en:
-    - Unity
-    - C#
-    - WebGL
-  de:
-    - Unity
-    - C#
-    - WebGL
+  en: |-
+    Unity
+    C#
+    WebGL
+  de: |-
+    Unity
+    C#
+    WebGL
 roles:
   en:
     - Puzzle design

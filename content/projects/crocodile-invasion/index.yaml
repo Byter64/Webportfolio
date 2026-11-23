@@ -19,20 +19,20 @@ tech:
   - TinyGLTF
   - CMake
 keywords:
-  en:
-    - C++17
-    - OpenGL
-    - GLFW
-    - GLM
-    - TinyGLTF
-    - CMake
-  de:
-    - C++17
-    - OpenGL
-    - GLFW
-    - GLM
-    - TinyGLTF
-    - CMake
+  en: |-
+    C++17
+    OpenGL
+    GLFW
+    GLM
+    TinyGLTF
+    CMake
+  de: |-
+    C++17
+    OpenGL
+    GLFW
+    GLM
+    TinyGLTF
+    CMake
 roles:
   en:
     - Solo

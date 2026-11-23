@@ -27,7 +27,10 @@ export default config({
                 order: withHelp(fields.integer({ label: 'Reihenfolge', defaultValue: 100 }), 'Reihenfolge', 'Kleinere Zahlen erscheinen im Regal und im Projekt-Pager zuerst. Bei gleicher Zahl entscheidet die Kennung. Du kannst zwischen zwei Zahlen später eine weitere einfügen.'), cartridgeType: tier,
                 year: text('Jahr'), time: localized('Zeitraum'), team: fields.integer({ label: 'Teamgröße', defaultValue: 1, validation: { min: 1 } }),
                 kind: localized('Kurzinfos'),
-                keywords: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Stichwörter' }),
+                keywords: fields.object({
+                    en: fields.text({ label: 'English (ein Stichwort pro Zeile)', multiline: true }),
+                    de: fields.text({ label: 'Deutsch (ein Stichwort pro Zeile)', multiline: true }),
+                }, { label: 'Stichwörter' }),
                 tech: list('Technologien'),
                 roles: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Rollen' }),
                 summary: localized('Zusammenfassung', true), credits: localized('Credits'),

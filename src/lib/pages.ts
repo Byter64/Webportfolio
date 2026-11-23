@@ -73,7 +73,7 @@ export function createPages(c: any, lang: string) {
         const p = proj(id), m = MEDIA[id];
         return { id, tr, href: projUrl(id, rel), title: esc(p.title), year: esc(p.year),
             art: m.pixel ? img(m.tile, rel, '', 'pixel') : img(m.tile, rel, ''),
-            kw: L(p.keywords, lang).map(esc), meta: `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(teamTxt(p, t))} · ${localHTML(p.time)}`,
+            kw: L(p.keywords, lang).split(/\r?\n/).map(k => esc(k.trim())).filter(Boolean), meta: `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(teamTxt(p, t))} · ${localHTML(p.time)}`,
             sum: localHTML(p.summary) };
     }
     // just the drawn module as a link; same markup the insert animation clones

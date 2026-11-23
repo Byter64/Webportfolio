@@ -24,6 +24,10 @@ try {
   assert.equal(await page.getByText('Schlagwörter',{exact:true}).count(),0);
   assert.equal(await page.getByText('Kurzinfos',{exact:true}).count(),1);
   assert.equal(await page.getByText('Stichwörter',{exact:true}).count(),1);
+  const englishKeywords=page.getByRole('textbox',{name:'English (ein Stichwort pro Zeile)'});
+  const germanKeywords=page.getByRole('textbox',{name:'Deutsch (ein Stichwort pro Zeile)'});
+  assert.match(await englishKeywords.inputValue(),/SystemVerilog\nVerilog/);
+  assert.match(await germanKeywords.inputValue(),/SystemVerilog\nVerilog/);
   assert.equal(await page.getByRole('checkbox',{name:'Projekt-Achievement aktivieren'}).isChecked(),true);
   assert.equal(await page.getByRole('textbox',{name:'Erfolgskennung'}).inputValue(),'hw');
   assert.equal(await page.getByRole('textbox',{name:'Reihenfolge'}).count(),1);

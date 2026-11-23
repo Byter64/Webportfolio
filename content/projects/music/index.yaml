@@ -17,10 +17,8 @@ kind:
 tech:
   - Reaper
 keywords:
-  en:
-    - Reaper
-  de:
-    - Reaper
+  en: Reaper
+  de: Reaper
 roles:
   en:
     - Composition
