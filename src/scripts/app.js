@@ -82,16 +82,6 @@ import { sanitize, evaluate, readProgress } from './progress.mjs';
         s.addEventListener('mouseenter', function () { unlock('stats'); });
         s.addEventListener('focus', function () { unlock('stats'); });
     });
-    // music section seen
-    var music = $('[data-music]');
-    if (music && 'IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) {
-            unlock('music');
-            io.disconnect();
-        } }); }, { threshold: 0.5 });
-        io.observe(music);
-    }
-    $$('[data-cart="music"]').forEach(function (e) { e.addEventListener('click', function () { unlock('music'); }); });
     initAnimations();
     // copy e-mail
     $$('[data-copy]').forEach(function (b) {

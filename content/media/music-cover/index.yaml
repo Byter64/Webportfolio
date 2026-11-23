@@ -1,0 +1,8 @@
+key: music-cover
+alt:
+  en: Graphic with blue and yellow musical notes on a dark background
+  de: Grafik mit blauen und gelben Musiknoten auf dunklem Hintergrund
+pixel: false
+file:
+  discriminant: existing
+  value: public/assets/img/music-cover.svg

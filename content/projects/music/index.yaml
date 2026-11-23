@@ -1,26 +1,51 @@
-visible: true
+key: music
+name: Music
+title:
+  en: Music
+  de: Musik
+hidden: false
 order: 80
 cartridgeType: ds
+year: ""
+time:
+  en: ""
+  de: ""
+team: 1
+kind:
+  en: Soundtracks · Composition · Arrangements
+  de: Soundtracks · Komposition · Arrangements
+tech:
+  - Reaper
+roles:
+  en:
+    - Composition
+    - Arrangements
+  de:
+    - Komposition
+    - Arrangements
 summary:
   en: Music in the style of video games, mostly for video games, plus orchestral
     and piano arrangements.
   de: Musik im Stil von Videospielen, meist für Videospiele, dazu Orchester- und
     Klavier-Arrangements.
-keywords:
-  en:
-    - Reaper
-    - Composition
-    - Arrangements
-  de:
-    - Reaper
-    - Komposition
-    - Arrangements
+credits:
+  en: Yannik Stamm
+  de: Yannik Stamm
+sections:
+  - key: about
+    heading:
+      en: About the music
+      de: Über die Musik
+cover: music-cover
+hero: music-cover
+gallery: []
+specs: []
 links:
   - label:
       en: Crocodile Invasion OST
       de: Crocodile Invasion OST
     url: https://youtu.be/vR241HJ-DG0
-    primary: false
+    primary: true
   - label:
       en: Tony Blob's Pro Bouncer OST
       de: Tony Blob's Pro Bouncer OST
@@ -46,3 +71,14 @@ links:
       de: SoundCloud
     url: https://soundcloud.com/user-569467534
     primary: false
+badge:
+  discriminant: true
+  value:
+    id: music
+    icon: ♪
+    title:
+      en: Composer
+      de: Komponist
+    hint:
+      en: Open the Music cartridge
+      de: Das Musikmodul öffnen

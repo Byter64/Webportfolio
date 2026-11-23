@@ -37,10 +37,11 @@ test('saved content changes update references and new routes; invalid media fail
     }
 });
 test('progress migration and current eligibility', () => {
-    const m = { projects: ['a'], achievements: [{ id: 'boot' }, { id: 'all' }, { id: 'hw', project: 'a' }, { id: 'music' }] };
+    const m = { projects: ['a'], achievements: [{ id: 'boot' }, { id: 'all' }, { id: 'hw', project: 'a' }, { id: 'music', project: 'a' }] };
     const state = { explored: ['a', 'a', 'deleted'], ach: ['music', 'music', 'hw', 'all'] };
     assert.deepEqual(sanitize(state).explored, ['a', 'deleted']);
     assert.equal(evaluate(state, m).xp, 300);
+    assert.ok(!evaluate({ explored: [], ach: ['music'] }, m).unlocked.includes('music'));
     assert.equal(evaluate(state, { ...m, projects: ['b'] }).count, 0);
     assert.equal(evaluate(state, { ...m, projects: [] }).percent, 0);
     assert.ok(!evaluate(state, { ...m, projects: [] }).unlocked.includes('all'));
@@ -49,10 +50,17 @@ test('progress migration and current eligibility', () => {
 });
 test('all pages, no featured section, one and zero projects', async () => {
     const c = await loadContent();
-    assert.equal(c.projects.length, 7);
+    assert.equal(c.projects.length, 8);
+    const music = c.projects.find(p => p.id === 'music');
+    assert.ok(music);
+    assert.equal(music.links.length, 6);
+    assert.equal(music.cartridgeType, 'ds');
+    assert.equal(c.active.at(-1)?.id, 'music');
     for (const lang of ['en', 'de']) {
         const html = createPages(c, lang).indexPage();
         assert.ok(html.includes('tony-blob'));
+        assert.ok(html.includes(`href="${projectUrl('music', lang)}"`));
+        assert.ok(!html.includes('<section id="music"'));
         assert.ok(!html.includes('undefined'));
         assert.ok(!html.includes('class="sec feat"'));
         assert.ok(!html.includes('Featured cartridge'));
@@ -60,10 +68,17 @@ test('all pages, no featured section, one and zero projects', async () => {
         assert.ok(!html.includes('<section id="stats"'));
         assert.ok(!html.includes('<section id="contact"'));
         const nav = html.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
-        const musicLabel = lang === 'de' ? 'Musik' : 'Music';
         const aboutLabel = lang === 'de' ? 'Über mich &amp; Kontakt' : 'About &amp; Contact';
-        assert.ok(nav.indexOf(`>${musicLabel}</a>`) < nav.indexOf('>Portfolio World</a>'));
+        assert.ok(!nav.includes('#music'));
+        assert.ok(!nav.includes('>Musik</a>') && !nav.includes('>Music</a>'));
         assert.ok(nav.indexOf('>Portfolio World</a>') < nav.indexOf(`>${aboutLabel}</a>`));
+        const manifest = JSON.parse(html.match(/<script type="application\/json" id="progress-data">([^<]+)<\/script>/)?.[1] ?? '{}');
+        assert.ok(manifest.projects.includes('music'));
+        assert.ok(manifest.achievements.some(a => a.id === 'music' && a.project === 'music'));
+        const musicPage = createPages(c, lang).projectPage(music);
+        assert.ok(musicPage.includes('data-project="music"'));
+        assert.ok(musicPage.includes('soundcloud.com/user-569467534'));
+        assert.ok(musicPage.includes('music-cover.svg'));
         const world = createPages(c, lang).worldPage();
         assert.ok(world.includes('data-page="world"'));
         assert.ok(world.includes(lang === 'de' ? 'in Arbeit' : 'Work in progress'));
@@ -79,7 +94,7 @@ test('all pages, no featured section, one and zero projects', async () => {
         assert.ok(stats.includes(lang === 'de' ? 'href="/de/stats.html"' : 'href="/stats.html"'));
         assert.ok(stats.includes(lang === 'de' ? 'href="../stats.html"' : 'href="de/stats.html"'));
         for (const p of c.projects)
-            assert.ok(createPages(c, lang).projectPage(p).includes(p.name));
+            assert.ok(createPages(c, lang).projectPage(p).includes(localized(p.title, lang) || p.name));
     }
     const p = c.projects[0];
     p.visible = false;

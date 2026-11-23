@@ -1,6 +1,6 @@
 import { esc, localized as L, projectUrl, homeUrl, safeJson } from './content';
 export function createPages(c: any, lang: string) {
-    const data = { projects: c.projects.map(p => ({ ...p, title: L(p.title, lang) || p.name })), more: [{ id: 'music', links: c.music.links.map(l => [L(l.label, lang), l.url]) }] }, skills = c.skills, EMAIL = esc(c.site.email), ASSET_V = 'astro';
+    const data = { projects: c.projects.map(p => ({ ...p, title: L(p.title, lang) || p.name })) }, skills = c.skills, EMAIL = esc(c.site.email), ASSET_V = 'astro';
     const tRaw = { ...c.ui.en, ...Object.fromEntries(Object.entries(c.ui[lang]).filter(([, v]) => typeof v === 'string' ? v.trim() : Array.isArray(v) && v.length)) };
     const t = { ...tRaw, lang, other: lang === 'en' ? 'de' : 'en', otherLabel: lang === 'en' ? 'DE' : 'EN', role: esc(L(c.site.role, lang)), portraitNote: esc(L(c.site.portraitNote, lang)) };
     for (const k in t)
@@ -8,13 +8,13 @@ export function createPages(c: any, lang: string) {
             t[k] = esc(t[k]);
     t.kicker = t.kicker.map(esc);
     t.tagline = t.tagline.map(esc);
-    t.nav = tRaw.nav.filter(n => n.target !== '#music' || c.music.visible).filter(n => n.target !== '#shelf' || c.active.length).map(n => [n.target, esc(n.label)]);
+    t.nav = tRaw.nav.filter(n => n.target !== '#shelf' || c.active.length).map(n => [n.target, esc(n.label)]);
     const T = { [lang]: t };
-    const badges = [...c.ui.achievements.filter(a => (a.id !== 'music' || c.music.visible) && (!['boot', 'all'].includes(a.id) || c.active.length)), ...c.active.filter(p => p.badge?.id).map(p => ({ ...p.badge, project: p.id }))];
+    const badges = [...c.ui.achievements.filter(a => !['boot', 'all'].includes(a.id) || c.active.length), ...c.active.filter(p => p.badge?.id).map(p => ({ ...p.badge, project: p.id }))];
     const manifest = { projects: c.active.map(p => p.id), achievements: badges.map(a => ({ id: a.id, ico: a.icon, t: L(a.title, lang), project: a.project })) };
     const ACH = badges.map(a => [a.id, esc(a.icon), [esc(L(a.title, 'en')), esc(L(a.title, 'de'))], [esc(L(a.hint, 'en').replaceAll('{count}', String(c.active.length))), esc(L(a.hint, 'de').replaceAll('{count}', String(c.active.length)))]]);
-    const SHELF = [...c.active, ...(c.music.visible ? [{ id: 'music', order: c.music.order }] : [])].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id)).map(p => p.id);
-    const TIER = Object.fromEntries([...c.projects, { id: 'music', cartridgeType: c.music.cartridgeType }].map(p => [p.id, p.cartridgeType]));
+    const SHELF = c.active.map(p => p.id);
+    const TIER = Object.fromEntries(c.projects.map(p => [p.id, p.cartridgeType]));
     const MEDIA = Object.fromEntries(c.projects.map(p => [p.id, { tile: p.cover, hero: p.hero, pixel: p.coverAsset.pixel }]));
     const image = (m, cls = '', alt: string | undefined = undefined) => `<img src="${esc(m.url)}" alt="${esc(alt === undefined ? L(m.alt, lang) : alt)}" loading="lazy" decoding="async" class="${cls}${m.pixel ? ' pixel' : ''}">`;
     const renderMedia = (m, cls = '', poster = '') => m.kind === 'image' ? image(m, cls) : `<video class="${cls}" autoplay muted loop playsinline preload="metadata"${poster?` poster="${esc(poster)}"`:''} aria-label="${esc(L(m.alt, lang))}"><source src="${esc(m.url)}" type="${esc(m.mime)}"></video>`;
@@ -69,12 +69,7 @@ export function createPages(c: any, lang: string) {
     // ---------- index ----------
     // A project as a cartridge in the tower shelf. Everything the tower needs to know about one project.
     function info(id, t, rel, lang) {
-        const tr = TIER[id], de = lang === 'de';
-        if (id === 'music')
-            return { id, tr, href: '#music', title: t.music, year: '',
-                art: '<span class="music-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></span>',
-                kw: L(c.music.keywords, lang).map(esc), meta: t.musicKind,
-                sum: esc(L(c.music.summary, lang)) };
+        const tr = TIER[id];
         const p = proj(id), m = MEDIA[id];
         return { id, tr, href: projUrl(id, rel), title: esc(p.title), year: esc(p.year),
             art: m.pixel ? img(m.tile, rel, '', 'pixel') : img(m.tile, rel, ''),
@@ -177,7 +172,6 @@ ${footer(t, rel, lang)}`;
     function indexPage() {
         const t = T[lang], rel = lang === 'de' ? '../' : '', home = './';
         const altHref = lang === 'de' ? '../index.html' : 'de/index.html';
-        const music = data.more.find(m => m.id === 'music');
         const desc = L(c.site.seo, lang);
         const nameParts = c.site.name.trim().split(/\s+/);
         const surname = nameParts.pop() ?? '';
@@ -200,11 +194,6 @@ ${hud(t, rel, home, altHref)}
   ${shelf(t, rel, lang)}
 </div></section>
 
-${c.music.visible ? `<section id="music" class="sec" data-music><div class="wrap music-grid">
-  <div class="sec-head"><span class="px">${t.musicLabel}</span><h2>${t.musicTitle}</h2><p>${t.musicCopy}</p></div>
-  <ul class="tracks">${music.links.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span class="px" aria-hidden="true">▶</span>${esc(n)}<span class="ext" aria-hidden="true">↗</span></a></li>`).join('')}</ul>
-</div></section>` : ''}
-
 <section class="sec"><div class="wrap">
   <div class="sec-head"><span class="px">${t.achLabel}</span><h2>${t.achTitle}</h2><p>${t.achCopy}</p></div>
   <div class="ach" data-ach-list>${ACH.map(a => `<div class="a" data-ach="${a[0]}"><div class="ico">${a[1]}</div><div><b>${a[2][lang === 'de' ? 1 : 0]}</b><span>${a[3][lang === 'de' ? 1 : 0]}</span></div></div>`).join('')}</div>
@@ -216,10 +205,9 @@ ${footer(t, rel, lang)}`;
     // ---------- project page ----------
     function projectPage(p) {
         p = proj(p.id);
-        const t = T[lang], rel = lang === 'de' ? '../../' : '../', home = rel + (lang === 'de' ? 'de/' : '') + 'index.html';
+        const t = T[lang], rel = lang === 'de' ? '../../' : '../';
         const altHref = lang === 'de' ? `../../projects/${p.id}.html` : `../de/projects/${p.id}.html`;
         const homeLang = lang === 'de' ? '../index.html' : '../index.html';
-        const m = MEDIA[p.id];
         const order = c.active.map(p => p.id);
         const i = order.indexOf(p.id);
         const prev = proj(order[(i + order.length - 1) % order.length]), next = proj(order[(i + 1) % order.length]);
@@ -237,8 +225,8 @@ ${hud(t, rel, homeLang, altHref)}
     <h1>${esc(p.title)}</h1>
     <p class="lead">${localHTML(p.summary)}</p>
     <dl class="meta">
-      <div><dt class="px">${t.year}</dt><dd>${esc(p.year)}</dd></div>
-      <div><dt class="px">${t.time}</dt><dd>${localHTML(p.time)}</dd></div>
+      ${p.year ? `<div><dt class="px">${t.year}</dt><dd>${esc(p.year)}</dd></div>` : ''}
+      ${L(p.time, lang) ? `<div><dt class="px">${t.time}</dt><dd>${localHTML(p.time)}</dd></div>` : ''}
       <div><dt class="px">${t.team}</dt><dd>${esc(teamTxt(p, t).replace(t.team + ' ', ''))}</dd></div>
       <div><dt class="px">${t.roles}</dt><dd>${L(p.roles, lang).map(esc).join(', ')}</dd></div>
       <div><dt class="px">${t.tech}</dt><dd>${p.tech.map(esc).join(', ')}</dd></div>

@@ -35,7 +35,7 @@ Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Abschnitt-IDs s
 
 ## Weitere Inhalte
 
-Unter **About & Contact** stehen die Keystatic-Seiten **Profil und Kontakt** für gemeinsame Angaben, Porträt, Social-Links und PDF sowie **Skills und Stärken** für Skillgruppen und Perks. **Seitentexte und Oberfläche** enthält die Überschriften und Beschreibungen der Startseite, der About-&-Contact-Seite und weiterer Ansichten. **Musik** und **Rechtliches** sind eigene Einstellungsseiten.
+Unter **About & Contact** stehen die Keystatic-Seiten **Profil und Kontakt** für gemeinsame Angaben, Porträt, Social-Links und PDF sowie **Skills und Stärken** für Skillgruppen und Perks. **Seitentexte und Oberfläche** enthält die Überschriften und Beschreibungen der Startseite, der About-&-Contact-Seite und weiterer Ansichten. **Rechtliches** ist eine eigene Einstellungsseite. Musik wird wie jedes andere Projekt in der **Projektübersicht** bearbeitet.
 
 Englisch ist die Ausgangssprache; leeres Deutsch verwendet Englisch. Längere Texte liegen als Markdoc, Metadaten als YAML vor. Forschung unter `content/research/` ist keine veröffentlichte Datenquelle. Rechtliche Platzhalter und das gekennzeichnete KI-Porträt müssen vor einer Veröffentlichung geprüft beziehungsweise ersetzt werden.
 
@@ -50,7 +50,7 @@ Englisch ist die Ausgangssprache; leeres Deutsch verwendet Englisch. Längere Te
 
 Der Keystatic Reader verwendet dasselbe Schema wie der Editor. Keine synchronisierten Zweitdateien und keine zusätzliche Astro-Collection. Der Produktionsbuild enthält keine Editor-Routen und benötigt keinen Node-Server. Telemetrie ist für die Projektbefehle deaktiviert.
 
-Im Hauptmenü folgen auf Projekte die Musik, die neue Platzhalterseite „Portfolio World“ (`/portfolio-world.html` und `/de/portfolio-world.html`) und „About & Contact“/„Über mich & Kontakt“. Titel und Hinweistexte der neuen Seite sind unter **Seitentexte und Oberfläche** in Keystatic bearbeitbar. Ob die spätere 3D-Welt mit WebGL, Godot oder einem DS-Emulator entsteht, ist noch offen.
+Im Hauptmenü folgen auf Projekte die Platzhalterseite „Portfolio World“ (`/portfolio-world.html` und `/de/portfolio-world.html`) und „About & Contact“/„Über mich & Kontakt“. Titel und Hinweistexte der neuen Seite sind unter **Seitentexte und Oberfläche** in Keystatic bearbeitbar. Ob die spätere 3D-Welt mit WebGL, Godot oder einem DS-Emulator entsteht, ist noch offen. Musik ist ein reguläres Projekt mit eigenem Spielmodul und den Seiten `/projects/music.html` und `/de/projects/music.html`. Der frühere Startseitenanker `#music` entfällt.
 
 Profil, Skills und Kontakt stehen gemeinsam auf `/stats.html` beziehungsweise `/de/stats.html`. Die bestehenden Seitenadressen bleiben erhalten; alte Startseitenlinks mit `#stats` oder `#contact` leiten mit JavaScript zur passenden Stelle weiter. Die übrigen Seiten- und Medien-URLs bleiben erhalten. Browserfortschritt wird aus `ys-progress-v1` nach `ys-progress-v2` übernommen. Ausgeblendete/entfernte Projekte zählen nicht; ihre Besuchshistorie bleibt für ein späteres Wiedereinblenden erhalten. Fortschritt ist an Browser und Origin gebunden und wird bei einem Domainwechsel nicht automatisch übertragen.
 

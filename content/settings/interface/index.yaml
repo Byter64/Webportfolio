@@ -3,8 +3,6 @@ en:
   nav:
     - target: "#shelf"
       label: Projects
-    - target: "#music"
-      label: Music
     - target: /portfolio-world.html
       label: Portfolio World
     - target: /stats.html
@@ -20,8 +18,6 @@ en:
   shelfTitle: Projects
   team: Team
   solo: Solo
-  music: Music
-  musicKind: Reaper · OSTs & arrangements
   statsLabel: Character sheet
   statsTitle: About & Contact
   statsCopy: My background and skills at a glance. Select a skill to see the
@@ -37,10 +33,6 @@ en:
   achTitle: Small rewards
   achCopy: Explore the site to unlock them. They never get in the way, and you can
     reset them at the bottom of the page.
-  musicLabel: Side quest
-  musicTitle: Music
-  musicCopy: I also write music, mostly in the style of video games and mostly for
-    video games, plus orchestral and piano arrangements of game music I love.
   worldTitle: Portfolio World
   worldStatus: Work in progress
   worldIdea: 'Idea: this will become a 3D world in the style of the Nintendo DS,
@@ -75,8 +67,6 @@ de:
   nav:
     - target: "#shelf"
       label: Projekte
-    - target: "#music"
-      label: Musik
     - target: /de/portfolio-world.html
       label: Portfolio World
     - target: /de/stats.html
@@ -92,8 +82,6 @@ de:
   shelfTitle: Projekte
   team: Team
   solo: Allein
-  music: Musik
-  musicKind: Reaper · OSTs & Arrangements
   statsLabel: Charakterbogen
   statsTitle: Über mich & Kontakt
   statsCopy: Mein Profil und meine Fähigkeiten auf einen Blick. Wähle einen Skill
@@ -109,11 +97,6 @@ de:
   achTitle: Kleine Belohnungen
   achCopy: Beim Erkunden der Seite schaltest du sie frei. Sie stören nie und
     lassen sich unten auf der Seite zurücksetzen.
-  musicLabel: Nebenquest
-  musicTitle: Musik
-  musicCopy: Ich schreibe auch Musik, meist im Stil von Videospielen und meist für
-    Videospiele, dazu Orchester- und Klavier-Arrangements von Spielemusik, die
-    ich mag.
   worldTitle: Portfolio World
   worldStatus: in Arbeit
   worldIdea: 'Idee: das hier wird eine 3D Welt im Nintendo DS stil, in dem man
@@ -153,14 +136,6 @@ achievements:
     hint:
       en: Open your first cartridge
       de: Erste Cartridge öffnen
-  - id: music
-    icon: ♪
-    title:
-      en: Composer
-      de: Komponist
-    hint:
-      en: Visit the music section
-      de: Den Musikbereich besuchen
   - id: stats
     icon: ↑
     title:

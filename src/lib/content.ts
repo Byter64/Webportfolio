@@ -31,12 +31,12 @@ function rich(value: any, fallback?: any) {
     return Markdoc.renderers.html(Markdoc.transform(value.node));
 }
 export async function loadContent() {
-    const [projectEntries, mediaEntries, site, skills, music, legal, ui] = await Promise.all([
+    const [projectEntries, mediaEntries, site, skills, legal, ui] = await Promise.all([
         reader.collections.projects.all({ resolveLinkedFiles: true }), reader.collections.media.all(),
-        reader.singletons.site.read(), reader.singletons.skills.read(), reader.singletons.music.read(),
+        reader.singletons.site.read(), reader.singletons.skills.read(),
         reader.singletons.legal.read({ resolveLinkedFiles: true }), reader.singletons.interface.read(),
     ]);
-    if (!site || !skills || !music || !legal || !ui)
+    if (!site || !skills || !legal || !ui)
         throw new Error('Eine Einstellungsseite fehlt.');
     const warnings: string[] = [];
     const file = (field: any, where: string, required = true) => {
@@ -96,5 +96,5 @@ export async function loadContent() {
     asset(site.portrait, ['image'], 'Porträt');
     asset(site.pdf, ['pdf'], 'Portfolio-PDF');
     asset(site.socialImage, ['image'], 'SEO-Bild');
-    return { projects, active, media, site, skills: cleanSkills, music, legal: { ...legal, html: { en: rich(legal.bodyEn), de: rich(legal.bodyDe, legal.bodyEn) } }, ui, warnings };
+    return { projects, active, media, site, skills: cleanSkills, legal: { ...legal, html: { en: rich(legal.bodyEn), de: rich(legal.bodyDe, legal.bodyEn) } }, ui, warnings };
 }

@@ -17,8 +17,11 @@ try {
       const manifest = await page.locator('#progress-data').textContent().then(JSON.parse);
       assert.equal(await page.locator('.cart[href*="projects/"]').count(), manifest.projects.length);
       assert.deepEqual(errors, []);
+      assert.equal(await page.locator('#music').count(), 0);
+      assert.equal(await page.locator('header.hud .nav a[href*="music"]').count(), 0);
+      assert.equal(await page.locator('.cart[href="/de/projects/music.html"]').count(), 1);
       // Load lazy media before recording the complete page.
-      await page.locator('#music').scrollIntoViewIfNeeded();
+      await page.locator('.tower').scrollIntoViewIfNeeded();
       await page.locator('#main').scrollIntoViewIfNeeded();
       await page.screenshot({ path: `test-results/production-${width}-${colorScheme}.png`, fullPage: true });
       await page.locator('header.hud .nav a[href$="stats.html"]').click();
@@ -39,6 +42,9 @@ try {
     await page.goBack();
     assert.ok(!(await page.locator('body').getAttribute('class') || '').includes('fx-busy'));
   }
+  await page.goto(base + '/de/projects/music.html');
+  assert.equal(await page.locator('body').getAttribute('data-project'), 'music');
+  assert.equal(await page.locator('h1').first().innerText(), 'Musik');
   assert.equal((await page.goto(base + '/keystatic')).status(), 404);
   const noJS = await browser.newPage({ javaScriptEnabled: false });
   await noJS.goto(base + '/');

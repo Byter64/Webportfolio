@@ -17,7 +17,7 @@ export default config({
     ui: { navigation: {
         Inhalte: ['projectLibrary', 'mediaLibrary'],
         'About & Contact': ['site', 'skills'],
-        Einstellungen: ['music', 'legal', 'interface'],
+        Einstellungen: ['legal', 'interface'],
     } },
     collections: {
         projects: collection({ label: 'Projektübersicht', path: 'content/projects/*/', slugField: 'key', columns: ['name', 'order', 'hidden'], schema: {
@@ -67,7 +67,6 @@ export default config({
                 } }),
                 perks: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Perks' }),
             } }),
-        music: singleton({ label: 'Musik', path: 'content/settings/music/', schema: { visible: fields.checkbox({ label: 'Sichtbar', defaultValue: true }), order: fields.integer({ label: 'Regalposition', defaultValue: 80 }), cartridgeType: tier, summary: localized('Zusammenfassung'), keywords: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Stichworte' }), links } }),
         legal: singleton({ label: 'Rechtliches', path: 'content/settings/legal/', schema: { address: localized('Anschrift'), bodyEn: document(), bodyDe: document() } }),
         interface: singleton({ label: 'Seitentexte und Oberfläche', path: 'content/settings/interface/', schema: interfaceSchema }),
     },
