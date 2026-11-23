@@ -11,7 +11,7 @@ try {
   await page.getByRole('table').waitFor();
   assert.ok(page.url().endsWith('/keystatic/singleton/projectLibrary'));
   assert.deepEqual(await page.locator('thead th').allInnerTexts(),['Cover','Projekt','Reihenfolge','Versteckt']);
-  assert.equal(await page.locator('tbody tr').count(),7);
+  assert.equal(await page.locator('tbody tr').count(),8);
   assert.ok(await page.locator('tbody img').evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>0)));
   await page.getByRole('link',{name:'wueHans',exact:true}).click();
   const hidden=page.getByRole('checkbox',{name:'Versteckt'});
@@ -21,7 +21,9 @@ try {
   assert.equal(await page.getByRole('textbox',{name:'Kennung',exact:true}).count(),1);
   assert.equal(await page.getByRole('button',{name:'regenerate'}).count(),0);
   assert.equal(await page.getByText('Textart',{exact:true}).count(),0);
-  assert.equal(await page.getByText('Schlagwörter',{exact:true}).count(),1);
+  assert.equal(await page.getByText('Schlagwörter',{exact:true}).count(),0);
+  assert.equal(await page.getByText('Kurzinfos',{exact:true}).count(),1);
+  assert.equal(await page.getByText('Stichwörter',{exact:true}).count(),1);
   assert.equal(await page.getByRole('checkbox',{name:'Projekt-Achievement aktivieren'}).isChecked(),true);
   assert.equal(await page.getByRole('textbox',{name:'Erfolgskennung'}).inputValue(),'hw');
   assert.equal(await page.getByRole('textbox',{name:'Reihenfolge'}).count(),1);

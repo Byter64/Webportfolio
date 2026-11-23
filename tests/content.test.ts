@@ -10,6 +10,17 @@ test('translations, order and language URLs', () => {
     assert.deepEqual(visibleProjects([{ id: 'b', order: 10, hidden: false }, { id: 'a', order: 10, hidden: false }, { id: 'c', order: 1, hidden: true }]).map(p => p.id), ['a', 'b']);
     assert.equal(projectUrl('tony-blob', 'de'), '/de/projects/tony-blob.html');
 });
+test('cartridge keywords are localized and independent from technologies', async () => {
+    const c = await loadContent();
+    const project = c.projects.find(p => p.id === 'wuehans');
+    assert.ok(project);
+    project.keywords = { en: ['Cartridge tag'], de: ['Modulwort'] };
+    assert.ok(createPages(c, 'en').indexPage().includes('class="sp-kw">Cartridge tag</span>'));
+    assert.ok(createPages(c, 'de').indexPage().includes('class="sp-kw">Modulwort</span>'));
+    assert.ok(createPages(c, 'en').projectPage(project).includes('SystemVerilog'));
+    project.keywords = { en: ['Cartridge tag'], de: [] };
+    assert.ok(createPages(c, 'de').indexPage().includes('class="sp-kw">Cartridge tag</span>'));
+});
 test('saved content changes update references and new routes; invalid media fail', async () => {
     const file = 'content/projects/wuehans/index.yaml', before = fs.readFileSync(file, 'utf8'), entry = parse(before);
     const created = 'content/projects/migration-test';

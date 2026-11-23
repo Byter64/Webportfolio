@@ -15,6 +15,15 @@ tech:
   - Unity
   - C#
   - WebGL
+keywords:
+  en:
+    - Unity
+    - C#
+    - WebGL
+  de:
+    - Unity
+    - C#
+    - WebGL
 roles:
   en:
     - Character controller

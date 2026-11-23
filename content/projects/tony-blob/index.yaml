@@ -15,6 +15,15 @@ tech:
   - Unity
   - C#
   - Reaper
+keywords:
+  en:
+    - Unity
+    - C#
+    - Reaper
+  de:
+    - Unity
+    - C#
+    - Reaper
 roles:
   en:
     - Player movement

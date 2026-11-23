@@ -16,6 +16,11 @@ kind:
   de: Soundtracks · Komposition · Arrangements
 tech:
   - Reaper
+keywords:
+  en:
+    - Reaper
+  de:
+    - Reaper
 roles:
   en:
     - Composition

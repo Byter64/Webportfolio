@@ -19,6 +19,23 @@ tech:
   - CMake
   - raylib
   - ULX3S / ECP5
+keywords:
+  en:
+    - SystemVerilog
+    - Verilog
+    - RISC-V (VexRiscv)
+    - C++
+    - CMake
+    - raylib
+    - ULX3S / ECP5
+  de:
+    - SystemVerilog
+    - Verilog
+    - RISC-V (VexRiscv)
+    - C++
+    - CMake
+    - raylib
+    - ULX3S / ECP5
 roles:
   en:
     - Project lead
