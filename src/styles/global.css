@@ -73,6 +73,8 @@ p{margin:0}
 .sec h1,.sec h2,.contact h2{font-size:clamp(30px,4.4vw,46px)}
 .sec-head p{color:var(--muted)}
 .lead{font-size:clamp(18px,2vw,21px);color:var(--fg);max-width:60ch}
+.world-page .sec{min-height:65svh;display:flex;align-items:center}
+.world-page .wrap{width:100%;display:grid;gap:18px}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}

@@ -59,6 +59,17 @@ test('all pages, no featured section, one and zero projects', async () => {
         assert.ok(!html.includes('Highlight-Cartridge'));
         assert.ok(!html.includes('<section id="stats"'));
         assert.ok(!html.includes('<section id="contact"'));
+        const nav = html.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+        const musicLabel = lang === 'de' ? 'Musik' : 'Music';
+        const aboutLabel = lang === 'de' ? 'Über mich &amp; Kontakt' : 'About &amp; Contact';
+        assert.ok(nav.indexOf(`>${musicLabel}</a>`) < nav.indexOf('>Portfolio World</a>'));
+        assert.ok(nav.indexOf('>Portfolio World</a>') < nav.indexOf(`>${aboutLabel}</a>`));
+        const world = createPages(c, lang).worldPage();
+        assert.ok(world.includes('data-page="world"'));
+        assert.ok(world.includes(lang === 'de' ? 'in Arbeit' : 'Work in progress'));
+        assert.ok(world.includes(lang === 'de' ? 'Idee: das hier wird eine 3D Welt' : 'Idea: this will become a 3D world'));
+        assert.ok(world.includes(lang === 'de' ? 'href="../portfolio-world.html"' : 'href="de/portfolio-world.html"'));
+        assert.ok(!world.includes('<section id="contact"'));
         const stats = createPages(c, lang).statsPage();
         assert.ok(stats.includes('<section id="stats"'));
         assert.ok(stats.includes('<section id="contact"'));

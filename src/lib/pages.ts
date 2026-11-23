@@ -161,6 +161,19 @@ ${hud(t, rel, homeUrl(lang), altHref)}
 <main id="main">${statsSection(t, rel, lang)}${contactSection(t)}</main>
 ${footer(t, rel, lang)}`;
     }
+    function worldPage() {
+        const t = T[lang], rel = lang === 'de' ? '../' : '';
+        const altHref = lang === 'de' ? '../portfolio-world.html' : 'de/portfolio-world.html';
+        return `${head(t, `${t.worldTitle} · ${esc(c.site.name)}`, t.worldIdea, rel, altHref)}
+<body data-page="world" data-lang="${lang}">
+${hud(t, rel, homeUrl(lang), altHref)}
+<main id="main" class="world-page"><section class="sec"><div class="wrap">
+  <span class="px accent">${t.worldStatus}</span>
+  <h1>${t.worldTitle}</h1>
+  <p class="lead">${t.worldIdea}</p>
+</div></section></main>
+${footer(t, rel, lang)}`;
+    }
     function indexPage() {
         const t = T[lang], rel = lang === 'de' ? '../' : '', home = './';
         const altHref = lang === 'de' ? '../index.html' : 'de/index.html';
@@ -263,5 +276,5 @@ ${hud(t, rel, './index.html', altHref)}
 ${footer(t, rel, lang)}`;
     }
     function notFoundPage() { return indexPage().replace(/<main[\s\S]*?<\/main>/, '<main id="main" class="wrap legal"><h1>404</h1><p>'+t.notFound+'</p></main>'); }
-    return { indexPage, statsPage, projectPage, legalPage, notFoundPage, head, hud, footer };
+    return { indexPage, statsPage, worldPage, projectPage, legalPage, notFoundPage, head, hud, footer };
 }

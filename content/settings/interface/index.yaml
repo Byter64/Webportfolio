@@ -3,10 +3,12 @@ en:
   nav:
     - target: "#shelf"
       label: Projects
-    - target: /stats.html
-      label: About & Contact
     - target: "#music"
       label: Music
+    - target: /portfolio-world.html
+      label: Portfolio World
+    - target: /stats.html
+      label: About & Contact
   kicker:
     - Technical Game Designer
     - Systems · Gameplay · Game Feel
@@ -39,6 +41,10 @@ en:
   musicTitle: Music
   musicCopy: I also write music, mostly in the style of video games and mostly for
     video games, plus orchestral and piano arrangements of game music I love.
+  worldTitle: Portfolio World
+  worldStatus: Work in progress
+  worldIdea: 'Idea: this will become a 3D world in the style of the Nintendo DS,
+    where you can explore my projects.'
   contactLabel: Press start
   contactTitle: Let’s make games
   contactCopy: Looking for a technical game designer or gameplay programmer? Write me.
@@ -69,10 +75,12 @@ de:
   nav:
     - target: "#shelf"
       label: Projekte
-    - target: /de/stats.html
-      label: Über mich & Kontakt
     - target: "#music"
       label: Musik
+    - target: /de/portfolio-world.html
+      label: Portfolio World
+    - target: /de/stats.html
+      label: Über mich & Kontakt
   kicker:
     - Technischer Game Designer
     - Systeme · Gameplay · Game Feel
@@ -106,6 +114,10 @@ de:
   musicCopy: Ich schreibe auch Musik, meist im Stil von Videospielen und meist für
     Videospiele, dazu Orchester- und Klavier-Arrangements von Spielemusik, die
     ich mag.
+  worldTitle: Portfolio World
+  worldStatus: in Arbeit
+  worldIdea: 'Idee: das hier wird eine 3D Welt im Nintendo DS stil, in dem man
+    meine Projekte erkunden kann'
   contactLabel: Press Start
   contactTitle: Lass uns Spiele machen
   contactCopy: Du suchst einen Technical Game Designer oder
