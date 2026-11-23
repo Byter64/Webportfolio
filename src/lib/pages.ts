@@ -19,6 +19,7 @@ export function createPages(c: any, lang: string) {
     const image = (m, cls = '', alt: string | undefined = undefined) => `<img src="${esc(m.url)}" alt="${esc(alt === undefined ? L(m.alt, lang) : alt)}" loading="lazy" decoding="async" class="${cls}${m.pixel ? ' pixel' : ''}">`;
     const renderMedia = (m, cls = '', poster = '') => m.kind === 'image' ? image(m, cls) : `<video class="${cls}" autoplay muted loop playsinline preload="metadata"${poster?` poster="${esc(poster)}"`:''} aria-label="${esc(L(m.alt, lang))}"><source src="${esc(m.url)}" type="${esc(m.mime)}"></video>`;
     const localHTML = v => `<span${lang === 'de' && v && typeof v === 'object' && !v.de?.trim() ? ' lang="en"' : ''}>${esc(L(v, lang))}</span>`;
+    const keywordList = p => L(p.keywords, lang).split(/\r?\n/).map(k => k.trim()).filter(Boolean);
     const specs = p => p.specs.map(s => [L(s.label, lang), L(s.value, lang)]);
     // ---------- helpers ----------
     const proj = id => data.projects.find(p => p.id === id);
@@ -73,7 +74,7 @@ export function createPages(c: any, lang: string) {
         const p = proj(id), m = MEDIA[id];
         return { id, tr, href: projUrl(id, rel), title: esc(p.title), year: esc(p.year),
             art: m.pixel ? img(m.tile, rel, '', 'pixel') : img(m.tile, rel, ''),
-            kw: L(p.keywords, lang).split(/\r?\n/).map(k => esc(k.trim())).filter(Boolean), meta: `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(teamTxt(p, t))} · ${localHTML(p.time)}`,
+            kw: keywordList(p).map(esc), meta: `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(teamTxt(p, t))} · ${localHTML(p.time)}`,
             sum: localHTML(p.summary) };
     }
     // just the drawn module as a link; same markup the insert animation clones
@@ -213,6 +214,7 @@ ${footer(t, rel, lang)}`;
         const prev = proj(order[(i + order.length - 1) % order.length]), next = proj(order[(i + 1) % order.length]);
         const sections = p.sections;
         const hero = renderMedia(p.heroAsset, 'hero-media', p.heroPosterAsset?.url);
+        const keywords = keywordList(p).map(esc).join(' · ');
         const links = p.links.map(({ label, url: u, primary }) => { const n = L(label, lang); return `<a class="btn${primary ? ' primary' : ''}" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`; }).join('');
         return `${head(t, `${p.title} · ${esc(c.site.name)}`, L(p.summary, lang), rel, altHref)}
 <body data-page="project" data-project="${p.id}" data-lang="${lang}">
@@ -221,10 +223,11 @@ ${hud(t, rel, homeLang, altHref)}
 <div class="wrap">
   <a class="back px" href="${homeLang}#shelf"><span class="ar">←</span> ${t.back}</a>
   <header class="p-head">
-    <span class="px accent">${localHTML(p.kind)}</span>
+    ${keywords ? `<span class="px accent"${lang === 'de' && !p.keywords.de?.trim() ? ' lang="en"' : ''}>${keywords}</span>` : ''}
     <h1>${esc(p.title)}</h1>
     <p class="lead">${localHTML(p.summary)}</p>
     <dl class="meta">
+      ${L(p.kind, lang) ? `<div class="meta-brief"><dt class="px">${t.shortInfo}</dt><dd>${localHTML(p.kind)}</dd></div>` : ''}
       ${p.year ? `<div><dt class="px">${t.year}</dt><dd>${esc(p.year)}</dd></div>` : ''}
       ${L(p.time, lang) ? `<div><dt class="px">${t.time}</dt><dd>${localHTML(p.time)}</dd></div>` : ''}
       <div><dt class="px">${t.team}</dt><dd>${esc(teamTxt(p, t).replace(t.team + ' ', ''))}</dd></div>

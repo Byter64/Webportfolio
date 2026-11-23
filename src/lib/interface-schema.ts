@@ -41,6 +41,7 @@ function languageFields(label: string) {
         copy: text('About & Contact: Kopieren-Knopf'),
         copied: text('About & Contact: Meldung nach dem Kopieren'),
         back: text('Projektseite: Zurück-Link'),
+        shortInfo: text('Projektseite: Kurzinfos-Beschriftung'),
         year: text('Projektseite: Jahr'),
         time: text('Projektseite: Zeitraum'),
         roles: text('Projektseite: Rolle'),

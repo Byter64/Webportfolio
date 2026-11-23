@@ -17,9 +17,16 @@ test('cartridge keywords are localized and independent from technologies', async
     project.keywords = { en: 'Cartridge tag\nSecond tag', de: 'Modulwort\nZweiter Begriff' };
     assert.ok(createPages(c, 'en').indexPage().includes('class="sp-kw">Cartridge tag · Second tag</span>'));
     assert.ok(createPages(c, 'de').indexPage().includes('class="sp-kw">Modulwort · Zweiter Begriff</span>'));
-    assert.ok(createPages(c, 'en').projectPage(project).includes('SystemVerilog'));
+    const enPage = createPages(c, 'en').projectPage(project);
+    assert.ok(enPage.includes('<span class="px accent">Cartridge tag · Second tag</span>'));
+    assert.ok(enPage.includes('<dt class="px">Quick facts</dt><dd><span>FPGA game console · Hobby</span></dd>'));
+    assert.ok(enPage.includes('SystemVerilog'));
+    const dePage = createPages(c, 'de').projectPage(project);
+    assert.ok(dePage.includes('<span class="px accent">Modulwort · Zweiter Begriff</span>'));
+    assert.ok(dePage.includes('<dt class="px">Kurzinfos</dt><dd><span>FPGA-Spielkonsole · Hobby</span></dd>'));
     project.keywords = { en: 'Cartridge tag', de: '' };
     assert.ok(createPages(c, 'de').indexPage().includes('class="sp-kw">Cartridge tag</span>'));
+    assert.ok(createPages(c, 'de').projectPage(project).includes('<span class="px accent" lang="en">Cartridge tag</span>'));
 });
 test('saved content changes update references and new routes; invalid media fail', async () => {
     const file = 'content/projects/wuehans/index.yaml', before = fs.readFileSync(file, 'utf8'), entry = parse(before);

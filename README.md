@@ -37,7 +37,7 @@ Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Abschnitt-IDs s
 
 Unter **About & Contact** stehen die Keystatic-Seiten **Profil und Kontakt** für gemeinsame Angaben, Porträt, Social-Links und PDF sowie **Skills und Stärken** für Skillgruppen und Perks. **Seitentexte und Oberfläche** enthält die Überschriften und Beschreibungen der Startseite, der About-&-Contact-Seite und weiterer Ansichten. **Rechtliches** ist eine eigene Einstellungsseite. Musik wird wie jedes andere Projekt in der **Projektübersicht** bearbeitet.
 
-Im Projektformular stehen **Kurzinfos** für die kurze Einordnung des Projekts. **Stichwörter** werden direkt in zwei Textfelder geschrieben, ein Stichwort pro Zeile für Englisch und Deutsch. Sie beschriften das Spielmodul neben dem Cover und erscheinen in seiner Vorschau. **Technologien** werden unabhängig davon auf der Projektseite angezeigt.
+Im Projektformular stehen **Kurzinfos** für die kurze Einordnung des Projekts. **Stichwörter** werden direkt in zwei Textfelder geschrieben, ein Stichwort pro Zeile für Englisch und Deutsch. Sie beschriften das Spielmodul neben dem Cover, erscheinen in seiner Vorschau und stehen über dem Titel der Projektseite. Die Kurzinfos stehen dort in den Projektangaben. **Technologien** werden unabhängig davon auf der Projektseite angezeigt.
 
 Englisch ist die Ausgangssprache; leeres Deutsch verwendet Englisch. Längere Texte liegen als Markdoc, Metadaten als YAML vor. Forschung unter `content/research/` ist keine veröffentlichte Datenquelle. Rechtliche Platzhalter und das gekennzeichnete KI-Porträt müssen vor einer Veröffentlichung geprüft beziehungsweise ersetzt werden.
 

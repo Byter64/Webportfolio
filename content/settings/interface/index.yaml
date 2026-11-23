@@ -43,6 +43,7 @@ en:
   copy: Copy
   copied: Copied
   back: Projects
+  shortInfo: Quick facts
   year: Year
   time: Time
   roles: Role
@@ -108,6 +109,7 @@ de:
   copy: Kopieren
   copied: Kopiert
   back: Projekte
+  shortInfo: Kurzinfos
   year: Jahr
   time: Dauer
   roles: Rolle

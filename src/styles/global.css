@@ -183,6 +183,7 @@ p{margin:0}
 .p-head h1{font-size:clamp(40px,7vw,80px)}
 .meta{display:flex;flex-wrap:wrap;gap:14px 34px;margin:10px 0 0}
 .meta div{display:grid;gap:4px}
+.meta .meta-brief{flex-basis:100%}
 .meta dt{color:var(--muted);font-size:8px}
 .meta dd{margin:0;font-size:15px}
 .hero-fig{margin:40px 0 0}
