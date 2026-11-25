@@ -1,5 +1,7 @@
 import { initAnimations } from './animations.js';
 import { sanitize, evaluate, readProgress } from './progress.mjs';
+import { initProjectExperiments } from './project-experiments.js';
+initProjectExperiments();
 // Light gamification: explored cartridges, XP, achievements, konami easter egg.
 // State lives only in localStorage (never sent anywhere). Page works fully without it.
 (function () {

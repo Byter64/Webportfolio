@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/astro.mjs", "dev"],
+      "port": 8080
+    },
+    {
       "name": "site",
       "runtimeExecutable": "C:/Espressif/tools/python/python.exe",
       "runtimeArgs": ["-m", "http.server", "8080","--directory", "site"],
