@@ -33,7 +33,10 @@ export default config({
                 }, { label: 'Stichwörter' }),
                 tech: list('Technologien'),
                 roles: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Rollen' }),
-                summary: localized('Zusammenfassung', true), credits: localized('Credits'),
+                summary: localized('Zusammenfassung', true),
+                // shown as "My part" on the first screen of the project page; empty = the role list is shown instead
+                contributions: localized('Mein Beitrag (höchstens 3 Sätze; leer = Rollenliste)'),
+                credits: localized('Credits'),
                 sections: fields.array(fields.object({ key: text('Abschnitt-ID', true), heading: localized('Überschrift', true), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
                 cover: relation('Coverbild'), hero: relation('Hero (Bild oder Video)'), heroCaption: localized('Hero-Bildunterschrift'),
                 heroPoster: withHelp(mediaRelationship('Vorschaubild für das Startvideo'), 'Video-Vorschaubild', 'Optionales Bild, das angezeigt wird, bevor das Startvideo geladen ist. Es ist ein eigenes Bildmedium und gehört zur Darstellung dieses Projekts.'),
