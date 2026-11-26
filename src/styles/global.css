@@ -664,17 +664,17 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .tv,.room-con{display:none}
 }
 
-/* ---------- project page: first screen (layout/theme experiment, temporary) ----------
-   main.project[data-pl] picks the layout (0 = page as before, 1 game box back, 2 title screen, 3 magazine page),
-   main.project[data-pt] the theme (0 neutral, 1 cartridge colours, 2 cartridge colours + device frame),
-   main.project[data-tier] the module type (n64 / gba / ds). One markup, the layouts only move the blocks. */
-.project{--acc:var(--gold-text);--acc-2:var(--blue-hi);--acc-line:var(--line);--tint:transparent}
+/* ---------- project page: first screen (layout experiment, temporary) ----------
+   main.project[data-pl] picks the layout: 0 the page as before, 2 title screen, and three TVs:
+   4 the whole first screen is an old tube TV, 5 the whole first screen is a flat TV,
+   6 a tube TV in the middle of a room with a TV guide on the left and a remote on the right.
+   One markup for all of them; the layouts only move and dress the blocks. .pf-tvdeco holds the
+   purely decorative TV parts (knobs, speaker, stand, input banner, remote buttons). */
+.project{--acc:var(--gold-text);--acc-2:var(--blue-hi);--acc-line:var(--line)}
 .project[data-pl="0"] .pf{display:none}
 .project:not([data-pl="0"]) .pf-old{display:none}
 .pf{display:grid;gap:20px 32px;margin-bottom:64px;grid-template-areas:"back" "media" "head" "mine" "facts" "cta"}
 .pf-back{grid-area:back;margin:0;justify-self:start}
-/* the two columns of layout 1; every other layout dissolves them and places the blocks one by one */
-.pf-col{display:contents}
 .pf-media{grid-area:media;min-width:0}
 .pf-frame{position:relative}
 .pf .hero-media{width:100%;max-height:none;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink)}
@@ -695,24 +695,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-pawns i{width:9px;height:13px;background:var(--acc);border-radius:5px 5px 1px 1px}
 .pf-cta{grid-area:cta;display:flex;flex-wrap:wrap;gap:10px;align-content:start}
 .pf-cta .btn{padding:9px 13px;font-size:14px}
-.pf-tier{display:none}
-
-/* 1 · game box back: big screenshot on the left with the facts as icon tiles under it,
-   title, blurb and a feature checklist ("my part") on the right, like the back of a game box */
-@media (min-width:761px){
-  .project[data-pl="1"] .pf{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;grid-template-areas:"back back" "a b"}
-  .project[data-pl="1"] .pf-col{display:grid;gap:20px;align-content:start;min-width:0}
-  .project[data-pl="1"] .pf-col-a{grid-area:a}.project[data-pl="1"] .pf-col-b{grid-area:b}
-  .project[data-pl="1"] .pf-col>*{grid-area:auto}
-  .project[data-pl="1"] .pf .hero-media{box-shadow:8px 8px 0 var(--acc-2)}
-  .project[data-pl="1"] .pf-mine{padding:14px 16px;background:var(--surface);border-left:4px solid var(--acc)}
-  .project[data-pl="1"] .pf-mine ul{display:grid;gap:4px}
-  .project[data-pl="1"] .pf-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
-  .project[data-pl="1"] .pf-facts>div{padding:8px 10px;border:2px solid var(--line);background:var(--surface)}
-  .project[data-pl="1"] .pf-f-kind,.project[data-pl="1"] .pf-f-tech{grid-column:span 3;order:1}
-  .project[data-pl="1"] .pf .hero-media{max-height:max(240px,calc(100svh - 500px))}
-  .project[data-pl="1"] .pf-f-tech dd{font:13px/1.5 var(--f-mono)}
-}
+.pf-tvdeco,.pf-tvdeco>*{display:none}
 
 /* 2 · title screen: the picture/video fills the first screen edge to edge; HUD facts in the top corner,
    the title like a game logo bottom left, my part in an RPG dialog box bottom right */
@@ -733,7 +716,6 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .project[data-pl="2"] .pf-facts dt,.project[data-pl="2"] .pf-facts dd{text-align:right}
   .project[data-pl="2"] .pf-facts>div{padding:6px 10px;background:rgba(11,17,32,.78);border:1px solid var(--acc-line)}
   .project[data-pl="2"] .pf-facts dd{font-size:13px}
-  .project[data-pl="2"] .pf-f-kind,.project[data-pl="2"] .pf-f-tech{max-width:100%}
   .project[data-pl="2"] .pf-head h1{font-size:clamp(48px,6.4vw,92px);text-shadow:4px 4px 0 var(--ink),6px 6px 0 var(--acc-2)}
   .project[data-pl="2"] .pf-sum{font-size:19px;text-shadow:0 2px 8px var(--ink)}
   .project[data-pl="2"] .pf-mine{position:relative;padding:20px 20px 26px;background:rgba(11,17,32,.88);border:3px solid var(--fg);box-shadow:6px 6px 0 var(--acc)}
@@ -741,76 +723,183 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .project[data-pl="2"] .pf-mine::after{content:"▼";position:absolute;right:12px;bottom:6px;font-size:11px;color:var(--acc);animation:blink 1s steps(2) infinite}
 }
 
-/* 3 · magazine page: headline across the top with the keywords as the section line and the summary as the
-   bold teaser; below a fact box ("Steckbrief") on the left, the picture in the middle, "my part" on the right */
+/* 4 · tube TV, whole first screen: a wood-veneer set fills the screen. The picture runs on the curved,
+   lined tube; keywords, title, summary and my part glow on it like on-screen text. On the right a metal
+   control panel: brand plate, channel and volume knobs, speaker grille, the facts as embossed label tape,
+   the links as chunky panel buttons. --cas: wood rim, --pan: panel width. */
 @media (min-width:761px){
-  .project[data-pl="3"] .pf{grid-template-columns:230px minmax(0,1fr) 270px;align-items:start;grid-template-rows:auto auto auto 1fr;
-    grid-template-areas:"back back back" "head head head" "facts media mine" "facts media cta"}
-  .project[data-pl="3"] .pf .hero-media{max-height:max(260px,calc(100svh - 430px))}
-  .project[data-pl="3"] .pf-cta{padding-left:18px}
-  .project[data-pl="3"] .pf-cta .btn{padding:7px 10px;font-size:13px}
-  .project[data-pl="3"] .pf-head{padding-bottom:16px;border-bottom:4px solid var(--acc)}
-  .project[data-pl="3"] .pf-kw li{border:0;padding:0 10px 0 0;background:none;font:9px/1.7 var(--f-pixel);text-transform:uppercase}
-  .project[data-pl="3"] .pf-kw li+li::before{content:"/ ";color:var(--muted)}
-  .project[data-pl="3"] .pf-head h1{font-size:clamp(44px,4.8vw,72px)}
-  .project[data-pl="3"] .pf-sum{font-weight:600;font-size:19px;max-width:80ch}
-  .project[data-pl="3"] .pf-facts{display:grid;gap:10px;padding:0 14px 14px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--acc)}
-  .project[data-pl="3"] .pf-facts::before{content:attr(data-label);margin:0 -14px;padding:7px 14px;background:var(--ink);color:var(--paper);font:9px/1.7 var(--f-pixel);text-transform:uppercase}
-  .project[data-pl="3"] .pf-facts dt{color:#515662}
-  .project[data-pl="3"] .pf-facts dd{font-size:14px}
-  .project[data-pl="3"] .pf-pawns i{background:var(--ink)}
-  .project[data-pl="3"] .pf-mine{padding-left:16px;border-left:2px solid var(--acc-line)}
-  .project[data-pl="3"] .pf-mine ul{display:grid;gap:5px}
-  .project[data-pl="3"] .pf-mine p:not(.px),.project[data-pl="3"] .pf-mine ul{font-size:15px;line-height:1.5}
+  .project[data-pl="4"]{padding-top:0;--cas:28px;--pan:250px;--osd:#8DFFB6}
+  .project[data-pl="4"] .pf{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 61px);
+    padding:calc(var(--cas) + 26px) calc(var(--cas) + 18px) calc(var(--cas) + 26px) calc(var(--cas) + 44px);column-gap:0;row-gap:14px;
+    grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) calc(var(--cas) + 62px) var(--pan);grid-template-rows:auto 1fr auto auto;
+    grid-template-areas:"back . . deco" ". . . facts" "head mine . facts" "head mine . cta";align-items:end;
+    background:repeating-linear-gradient(91deg,rgba(0,0,0,.13) 0 2px,transparent 2px 9px),repeating-linear-gradient(89deg,rgba(255,220,170,.05) 0 1px,transparent 1px 27px),linear-gradient(180deg,#6E4529,#4B2D1A);
+    border-bottom:4px solid var(--ink)}
+  /* the metal control panel on the right */
+  .project[data-pl="4"] .pf::after{content:"";position:absolute;z-index:-1;top:var(--cas);bottom:var(--cas);right:var(--cas);width:calc(var(--pan) + 36px);
+    border-radius:12px;border:2px solid #2B1A0F;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),linear-gradient(90deg,#868F94,#B8C0C4 45%,#8C9599)}
+  /* the tube: dark rim, curved glass with lines, a vignette and a glare */
+  .project[data-pl="4"] .pf-media{position:absolute;z-index:-1;top:var(--cas);bottom:var(--cas);left:var(--cas);right:calc(var(--cas) * 2 + var(--pan) + 36px);
+    padding:16px;background:#17191C;border-radius:28px;box-shadow:inset 0 0 0 3px #0A0B0D,0 0 0 4px #2B1A0F}
+  .project[data-pl="4"] .pf-frame{height:100%;overflow:hidden;border-radius:9%/13%;background:#000}
+  .project[data-pl="4"] .pf .hero-media{height:100%;aspect-ratio:auto;border:0;filter:saturate(1.15) contrast(1.05)}
+  .project[data-pl="4"] .pf-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(0deg,rgba(3,8,6,.94) 0,rgba(3,8,6,.7) 38%,rgba(3,8,6,.1) 68%,rgba(3,8,6,.45) 100%)}
+  .project[data-pl="4"] .pf-frame::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(155deg,rgba(255,255,255,.11),transparent 28%),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.7) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px)}
+  /* on-screen text: phosphor green */
+  .project[data-pl="4"] .pf-back{align-self:start;color:var(--osd)}
+  .project[data-pl="4"] .pf-head,.project[data-pl="4"] .pf-mine{z-index:3}
+  .project[data-pl="4"] .pf-kw li{border-color:rgba(141,255,182,.5);color:var(--osd);background:rgba(0,0,0,.45)}
+  .project[data-pl="4"] .pf-head h1{font-size:clamp(46px,5.4vw,82px);color:#EFFFF4;text-shadow:0 0 14px rgba(141,255,182,.45),3px 3px 0 #000}
+  .project[data-pl="4"] .pf-sum{color:#DDEBE2;text-shadow:0 0 8px rgba(141,255,182,.25)}
+  .project[data-pl="4"] .pf-mine{margin-left:24px;padding:14px 16px;border:2px solid var(--osd);background:rgba(0,0,0,.55);box-shadow:0 0 18px rgba(141,255,182,.18)}
+  .project[data-pl="4"] .pf-mine .px,.project[data-pl="4"] .pf-mine li::before{color:var(--osd)}
+  .project[data-pl="4"] .pf-mine p:not(.px),.project[data-pl="4"] .pf-mine ul{color:#E6F4EA;font-size:15px}
+  /* panel parts */
+  .project[data-pl="4"] .pf-tvdeco{grid-area:deco;align-self:start;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;justify-items:center}
+  .project[data-pl="4"] .td-brand{display:block;grid-column:span 2;justify-self:stretch;padding:6px 0;text-align:center;background:#1E2226;color:var(--gold);border:2px solid #0B0D0F;border-radius:4px;font-size:10px;letter-spacing:.3em}
+  .project[data-pl="4"] .td-knob{display:block;position:relative;width:64px;height:64px;border-radius:50%;border:3px solid #0B0D0F;
+    background:repeating-conic-gradient(#2A2F33 0 6deg,#3A4146 6deg 12deg);box-shadow:0 4px 0 #0B0D0F}
+  .project[data-pl="4"] .td-knob::before{content:"";position:absolute;left:50%;top:5px;width:4px;height:20px;margin-left:-2px;background:#E9E2C8;border-radius:2px}
+  .project[data-pl="4"] .td-knob.td-vol{transform:rotate(130deg)}
+  .project[data-pl="4"] .td-grill{display:block;grid-column:span 2;justify-self:stretch;height:34px;border-radius:6px;background:repeating-linear-gradient(0deg,#1B1F22 0 3px,transparent 3px 7px)}
+  /* facts on embossed label tape */
+  .project[data-pl="4"] .pf-facts{align-self:start;flex-direction:column;flex-wrap:nowrap;gap:8px;padding:0 4px}
+  .project[data-pl="4"] .pf-facts>div{display:grid;gap:2px;padding:5px 9px 6px;background:#16181B;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(0,0,0,.35);transform:rotate(-.6deg)}
+  .project[data-pl="4"] .pf-facts>div:nth-child(even){transform:rotate(.5deg);margin-left:8px}
+  .project[data-pl="4"] .pf-facts dt{color:#9AA3A8;font-size:7px}
+  .project[data-pl="4"] .pf-facts dd{font:600 12px/1.4 var(--f-mono);color:#F2F2EE;letter-spacing:.04em;text-transform:uppercase}
+  .project[data-pl="4"] .pf-pawns i{background:#F2F2EE}
+  /* links as panel buttons */
+  .project[data-pl="4"] .pf-cta{display:grid;gap:7px}
+  .project[data-pl="4"] .pf-cta .btn{justify-content:center;padding:8px 10px;font-size:13px;color:#F4F7FB;background:#2A2F33;border:2px solid #0B0D0F;border-radius:4px;box-shadow:0 3px 0 #0B0D0F}
+  .project[data-pl="4"] .pf-cta .btn.primary{background:var(--gold);color:var(--on-gold)}
+  .project[data-pl="4"] .pf-cta .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #0B0D0F}
 }
 
-/* ----- theme 1 + 2: page coloured after its cartridge type ----- */
-.project[data-pt="1"],.project[data-pt="2"]{background-image:radial-gradient(ellipse 80% 55% at 75% -5%,var(--tint),transparent 70%)}
-.project[data-pt="1"][data-tier="n64"],.project[data-pt="2"][data-tier="n64"]{--acc:#FFD500;--acc-2:#3DDC84;--acc-line:#6B5F1E;--tint:rgba(255,213,0,.10)}
-.project[data-pt="1"][data-tier="gba"],.project[data-pt="2"][data-tier="gba"]{--acc:#B3A6FF;--acc-2:#76D5EB;--acc-line:#4A4190;--tint:rgba(124,104,255,.16)}
-.project[data-pt="1"][data-tier="ds"],.project[data-pt="2"][data-tier="ds"]{--acc:#D6DEE3;--acc-2:#00C8FF;--acc-line:#4A5660;--tint:rgba(190,215,230,.10)}
-.project[data-pt="1"] .btn.primary,.project[data-pt="2"] .btn.primary{background:var(--acc);border-color:var(--acc);box-shadow:4px 4px 0 var(--acc-2)}
-.project[data-pt="1"] .pf-cta .btn:not(.primary),.project[data-pt="2"] .pf-cta .btn:not(.primary){border-color:var(--acc);color:var(--acc)}
-/* a small mark of the cartridge type above the keywords */
-.project[data-pt="1"] .pf-tier,.project[data-pt="2"] .pf-tier{display:block;height:12px}
-.project[data-tier="n64"] .pf-tier{width:66px;background:linear-gradient(90deg,var(--blue-hi) 0 15px,transparent 15px 17px,#FFD500 17px 32px,transparent 32px 34px,#3DDC84 34px 49px,transparent 49px 51px,#FF4D4D 51px)}
-.project[data-tier="gba"] .pf-tier{width:90px;background:repeating-linear-gradient(90deg,var(--acc) 0 4px,transparent 4px 8px)}
-.project[data-tier="ds"] .pf-tier{width:44px;height:16px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 100%,22% 100%,0 70%)}
+/* tube TV on short screens: a more compact control panel so the set still fits the first screen */
+@media (min-width:761px) and (max-height:900px){
+  .project[data-pl="4"]{--cas:22px}
+  .project[data-pl="4"] .pf{row-gap:10px;padding-top:calc(var(--cas) + 18px);padding-bottom:calc(var(--cas) + 18px)}
+  .project[data-pl="4"] .td-knob{width:46px;height:46px}
+  .project[data-pl="4"] .td-knob::before{height:14px;top:4px}
+  .project[data-pl="4"] .td-grill{height:20px}
+  .project[data-pl="4"] .pf-tvdeco{gap:8px 12px}
+  .project[data-pl="4"] .pf-facts{gap:5px}
+  .project[data-pl="4"] .pf-facts>div{padding:3px 8px 4px}
+  .project[data-pl="4"] .pf-facts dd{font-size:11px;line-height:1.35}
+  .project[data-pl="4"] .pf-cta{grid-template-columns:1fr 1fr;gap:6px}
+  .project[data-pl="4"] .pf-cta .btn{padding:6px 6px;font-size:12px;text-align:center}
+}
 
-/* ----- theme 2: the picture sits in the device of its cartridge type (layouts 1 and 3) ----- */
+/* 5 · flat TV, whole first screen: a thin black set on a stand, with a soft glow on the wall behind it.
+   The screen shows an info page like a streaming app: title, a metadata row, summary, my part and
+   play-style buttons over the picture; an "HDMI 1" input banner fades out in the corner. */
 @media (min-width:761px){
-  /* N64: shown on the TV from the shelf room */
-  .project[data-pt="2"][data-tier="n64"]:not([data-pl="2"]) .pf-frame{padding:12px 12px 40px;background:#B2C2CA;border:2px solid var(--ink);border-radius:18px 18px 10px 10px;box-shadow:6px 6px 0 #112C3B,inset 0 -4px 0 #94A6AF}
-  .project[data-pt="2"][data-tier="n64"]:not([data-pl="2"]) .pf .hero-media{border:3px solid var(--ink);border-radius:22px/16px;box-shadow:none}
-  .project[data-pt="2"][data-tier="n64"]:not([data-pl="2"]) .pf-deco{position:absolute;right:16px;bottom:9px;width:96px;height:20px;
-    background:radial-gradient(circle at 10px 10px,var(--blue-hi) 0 4px,var(--ink) 4.5px 6px,transparent 6.5px),
-      radial-gradient(circle at 56px 10px,#7E8D96 0 8px,var(--ink) 8.5px 10px,transparent 10.5px),
-      radial-gradient(circle at 84px 10px,#7E8D96 0 8px,var(--ink) 8.5px 10px,transparent 10.5px)}
-  .project[data-pt="2"][data-tier="n64"]:not([data-pl="2"]) .pf-deco::before{content:"YS";position:absolute;right:calc(100% + 18px);top:2px;padding:3px 5px;background:var(--ink);color:var(--gold);font:7px/1 var(--f-pixel)}
-  /* GBA: wide body with grips, D-pad on the left, A/B on the right */
-  .project[data-pt="2"][data-tier="gba"]:not([data-pl="2"]) .pf-frame{padding:18px 74px 22px;background:#4F4596;border:2px solid var(--ink);border-radius:46px 46px 70px 70px/40px 40px 60px 60px;box-shadow:6px 6px 0 var(--acc-2)}
-  .project[data-pt="2"][data-tier="gba"]:not([data-pl="2"]) .pf .hero-media{border:7px solid var(--ink);border-radius:6px 6px 22px 6px;box-shadow:none}
-  .project[data-pt="2"][data-tier="gba"]:not([data-pl="2"]) .pf-deco::before{content:"";position:absolute;left:18px;top:calc(50% - 20px);width:38px;height:38px;
-    background:linear-gradient(#C9D3D8,#C9D3D8) center/12px 100% no-repeat,linear-gradient(#C9D3D8,#C9D3D8) center/100% 12px no-repeat;filter:drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink))}
-  .project[data-pt="2"][data-tier="gba"]:not([data-pl="2"]) .pf-deco::after{content:"";position:absolute;right:14px;top:calc(50% - 24px);width:46px;height:40px;
-    background:radial-gradient(circle at 72% 30%,#C9D3D8 0 9px,var(--ink) 9.5px 11px,transparent 11.5px),radial-gradient(circle at 28% 70%,#C9D3D8 0 9px,var(--ink) 9.5px 11px,transparent 11.5px)}
-  /* DS Lite: the top screen, speaker holes on both sides, the hinge under it */
-  .project[data-pt="2"][data-tier="ds"]:not([data-pl="2"]) .pf-frame{margin-bottom:16px;padding:16px 58px;background:#5E6A73;border:2px solid var(--ink);border-radius:12px 12px 4px 4px;box-shadow:6px 6px 0 var(--acc-2)}
-  .project[data-pt="2"][data-tier="ds"]:not([data-pl="2"]) .pf .hero-media{border:6px solid var(--ink);border-radius:3px;box-shadow:none}
-  .project[data-pt="2"][data-tier="ds"]:not([data-pl="2"]) .pf-deco{position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(circle,var(--ink) 0 1.6px,transparent 2.2px) 18px calc(50% - 9px)/8px 8px,radial-gradient(circle,var(--ink) 0 1.6px,transparent 2.2px) calc(100% - 18px) calc(50% - 9px)/8px 8px;
-    background-repeat:no-repeat}
-  .project[data-pt="2"][data-tier="ds"]:not([data-pl="2"]) .pf-deco::before,.project[data-pt="2"][data-tier="ds"]:not([data-pl="2"]) .pf-deco::after{content:"";position:absolute;top:calc(50% - 12px);width:24px;height:16px;
-    background:radial-gradient(circle,var(--ink) 0 1.6px,transparent 2.2px) 0 0/8px 8px}
-  .project[data-pt="2"][data-tier="ds"]:not([data-pl="2"]) .pf-deco::before{left:17px}
-  .project[data-pt="2"][data-tier="ds"]:not([data-pl="2"]) .pf-deco::after{right:17px}
-  .project[data-pt="2"][data-tier="ds"]:not([data-pl="2"]) .pf-frame::after{content:"";position:absolute;left:-2px;right:-2px;top:calc(100% + 2px);height:14px;background:#3D4850;border:2px solid var(--ink);border-radius:7px}
-  /* on the title screen the picture keeps the full screen; it gets the screen of the device instead:
-     tube lines and a dark rim on the N64's TV, a fine LCD grid on the handhelds */
-  .project[data-pt="2"][data-pl="2"] .pf-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
-  .project[data-pt="2"][data-pl="2"][data-tier="n64"] .pf-frame::before{background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
-  .project[data-pt="2"][data-pl="2"][data-tier="gba"] .pf-frame::before,.project[data-pt="2"][data-pl="2"][data-tier="ds"] .pf-frame::before{
-    background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px)}
+  .project[data-pl="5"]{padding-top:0;--tvx:30px;--tvt:20px;--tvb:62px}
+  .project[data-pl="5"] .pf{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 61px);
+    padding:calc(var(--tvt) + 44px) calc(var(--tvx) + 44px) calc(var(--tvb) + 46px);row-gap:16px;
+    grid-template-columns:minmax(0,620px) 1fr;grid-template-rows:auto 1fr auto auto auto auto;
+    grid-template-areas:"back ." ". ." "head ." "facts ." "mine ." "cta .";
+    background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(0,200,255,.16),transparent 72%),linear-gradient(180deg,#080C16,#0B1120 70%,#121826)}
+  .project[data-pl="5"] .pf-media{position:absolute;z-index:-1;top:var(--tvt);left:var(--tvx);right:var(--tvx);bottom:var(--tvb);
+    border:10px solid #050608;border-bottom-width:16px;border-radius:10px;background:#000;box-shadow:0 0 0 1px #30363F,0 0 70px rgba(0,200,255,.22)}
+  .project[data-pl="5"] .pf-frame{height:100%;overflow:hidden}
+  .project[data-pl="5"] .pf .hero-media{height:100%;aspect-ratio:auto;border:0}
+  .project[data-pl="5"] .pf-frame::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(6,9,16,.96) 0,rgba(6,9,16,.82) 34%,rgba(6,9,16,.2) 62%,transparent 80%),linear-gradient(0deg,rgba(6,9,16,.7) 0,transparent 35%)}
+  .project[data-pl="5"] .pf-back{align-self:start;color:#C8CED8}
+  .project[data-pl="5"] .pf-kw{gap:0}
+  .project[data-pl="5"] .pf-kw li{padding:0;border:0;background:none;color:#AEB6C2;font:13px/1.4 var(--f-body)}
+  .project[data-pl="5"] .pf-kw li+li::before{content:"•";margin:0 8px;color:#5D6573}
+  .project[data-pl="5"] .pf-head h1{font-size:clamp(46px,5.2vw,80px);letter-spacing:-.01em}
+  .project[data-pl="5"] .pf-sum{color:#E3E7EE}
+  /* metadata row: values only (the labels stay for screen readers), the year highlighted */
+  .project[data-pl="5"] .pf-facts{gap:6px 18px;align-items:center}
+  .project[data-pl="5"] .pf-facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .project[data-pl="5"] .pf-facts dd{font-size:14px;color:#C8CED8}
+  .project[data-pl="5"] .pf-f-year dd{color:#46D369;font-weight:600}
+  .project[data-pl="5"] .pf-f-team dd{padding:1px 7px;border:1px solid #6B7380;border-radius:3px}
+  .project[data-pl="5"] .pf-f-tech{flex-basis:100%}
+  .project[data-pl="5"] .pf-f-tech dd{font-size:13px;color:#8F98A6}
+  .project[data-pl="5"] .pf-pawns i{background:#C8CED8;width:7px;height:10px}
+  .project[data-pl="5"] .pf-mine{padding-left:14px;border-left:3px solid #E50914}
+  .project[data-pl="5"] .pf-mine .px{color:#AEB6C2}
+  .project[data-pl="5"] .pf-mine li::before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 2px 0;background:#E3E7EE;border-radius:50%}
+  .project[data-pl="5"] .pf-cta .btn{border:0;border-radius:4px;background:rgba(109,109,110,.7);color:#fff;font:600 15px/1 var(--f-body);padding:11px 18px;box-shadow:none}
+  .project[data-pl="5"] .pf-cta .btn.primary{background:#fff;color:#000}
+  .project[data-pl="5"] .pf-cta .btn.primary::before{content:"▶";font-size:12px}
+  .project[data-pl="5"] .pf-cta .btn:hover{transform:none;filter:brightness(1.15)}
+  /* stand, power light and the input banner */
+  .project[data-pl="5"] .pf-tvdeco{display:block;position:absolute;inset:0;pointer-events:none}
+  .project[data-pl="5"] .td-stand{display:block;position:absolute;left:50%;bottom:6px;width:280px;height:calc(var(--tvb) - 8px);margin-left:-140px;
+    background:linear-gradient(#22262C,#22262C) center top/34px 70% no-repeat,linear-gradient(#2E333A,#15181C) center bottom/100% 12px no-repeat;border-radius:0 0 6px 6px}
+  .project[data-pl="5"] .td-brand{display:block;position:absolute;left:50%;bottom:calc(var(--tvb) + 2px);transform:translateX(-50%);font-size:7px;color:#59606B;letter-spacing:.3em}
+  .project[data-pl="5"] .td-osd{display:block;position:absolute;top:calc(var(--tvt) + 30px);right:calc(var(--tvx) + 34px);padding:8px 14px;background:rgba(10,12,16,.75);border-radius:4px;color:#E3E7EE;font:600 14px var(--f-body);
+    animation:td-osd 3.2s ease-in forwards}
+  @keyframes td-osd{0%,75%{opacity:1}100%{opacity:0}}
+}
+
+/* 6 · tube TV in the middle: a small game room (wall and desk as on the start page). The TV stands on the
+   desk and plays the picture; on the left a page from a TV guide is pinned to the wall (keywords as the
+   genre line, title, summary, the facts as programme details); on the right a remote control shows my
+   part on its display, the links are its keys. */
+@media (min-width:761px){
+  .project[data-pl="6"]{padding-top:0}
+  .project[data-pl="6"] .pf{position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 61px);
+    padding:24px max(30px,calc(50vw - 780px)) 0;border-bottom:2px solid var(--ink);
+    grid-template-columns:minmax(0,320px) minmax(0,1fr) minmax(0,270px);grid-template-rows:auto auto 1fr 70px;column-gap:40px;row-gap:0;
+    grid-template-areas:"back back back" "head media mine" "facts media cta" "desk desk desk";align-items:start;
+    background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
+  .project[data-pl="6"] .pf::after{content:"";grid-area:desk;margin:0 calc(-1 * max(30px,calc(50vw - 780px)));background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
+  .project[data-pl="6"] .pf-back{margin-bottom:16px;padding:5px 8px;background:var(--ink)}
+  /* the TV on the desk */
+  .project[data-pl="6"] .pf-media{grid-row:2 / span 2;align-self:end;justify-self:center;width:min(100%,calc((100svh - 61px - 24px - 70px - 150px) * 16 / 9));position:relative;margin-bottom:-14px;z-index:1;padding:14px 14px 48px;background:#B2C2CA;border:2px solid var(--ink);border-radius:18px 18px 10px 10px;box-shadow:6px 6px 0 #112C3B,inset 0 -4px 0 #94A6AF}
+  /* rabbit-ear antenna behind the TV */
+  .project[data-pl="6"] .pf-media::before,.project[data-pl="6"] .pf-media::after{content:"";position:absolute;z-index:-1;left:50%;bottom:calc(100% - 6px);width:4px;height:96px;margin-left:-2px;background:var(--ink);border-radius:2px;transform-origin:50% 100%;transform:rotate(-28deg)}
+  .project[data-pl="6"] .pf-media::after{height:84px;transform:rotate(24deg)}
+  .project[data-pl="6"] .pf-frame{overflow:hidden;border:3px solid var(--ink);border-radius:22px/16px;background:#000}
+  .project[data-pl="6"] .pf .hero-media{border:0}
+  .project[data-pl="6"] .pf-frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(155deg,rgba(255,255,255,.12),transparent 30%),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.5) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 4px)}
+  .project[data-pl="6"] .pf-tvdeco{grid-row:3;grid-column:2;align-self:end;justify-self:center;z-index:2;display:flex;align-items:center;gap:10px;
+    width:min(100%,calc((100svh - 61px - 24px - 70px - 150px) * 16 / 9));justify-content:flex-end;padding-right:20px;margin-bottom:-2px}
+  .project[data-pl="6"] .td-brand{display:block;padding:3px 6px;background:var(--ink);color:var(--gold);font-size:7px}
+  .project[data-pl="6"] .td-knob{display:block;width:22px;height:22px;border-radius:50%;background:#7E8D96;border:2px solid var(--ink)}
+  /* the TV guide page pinned to the wall */
+  .project[data-pl="6"] .pf-head,.project[data-pl="6"] .pf-facts{background:#F2EEE3;color:var(--ink)}
+  .project[data-pl="6"] .pf-head{position:relative;gap:8px;margin-top:20px;padding:34px 18px 12px;box-shadow:5px 0 0 rgba(0,0,0,.25)}
+  .project[data-pl="6"] .pf-mine{margin-top:20px}
+  /* guide page and remote are each two blocks in two grid rows; stretching the upper block closes the gap */
+  .project[data-pl="6"] .pf-head,.project[data-pl="6"] .pf-mine{align-self:stretch;align-content:start}
+  .project[data-pl="6"] .pf-head::before{content:"20:15";position:absolute;left:0;right:0;top:0;padding:4px 18px;background:#D62828;color:#fff;font:700 15px/1.3 var(--f-display);letter-spacing:.06em}
+  .project[data-pl="6"] .pf-head::after{content:"";position:absolute;left:50%;top:-10px;width:70px;height:20px;margin-left:-35px;background:rgba(255,236,170,.65);transform:rotate(-3deg)}
+  .project[data-pl="6"] .pf-kw li{padding:0;border:0;background:none;color:#D62828;font:italic 13px/1.3 var(--f-body)}
+  .project[data-pl="6"] .pf-kw li+li::before{content:", ";color:#D62828}
+  .project[data-pl="6"] .pf-head h1{font-size:clamp(30px,2.6vw,44px);color:var(--ink)}
+  .project[data-pl="6"] .pf-sum{font-size:16px;line-height:1.5;color:#2B303B}
+  .project[data-pl="6"] .pf-facts{display:grid;gap:4px;padding:10px 18px 16px;border-top:1px dashed #8B8F98;box-shadow:5px 5px 0 rgba(0,0,0,.25)}
+  .project[data-pl="6"] .pf-facts>div{display:flex;gap:8px;align-items:baseline}
+  .project[data-pl="6"] .pf-facts dt{flex:0 0 60px;color:#6A6F7A;font-size:7px}
+  .project[data-pl="6"] .pf-facts dd{font-size:13px;line-height:1.4}
+  .project[data-pl="6"] .pf-pawns i{background:var(--ink);width:7px;height:10px}
+  /* the remote control: display on top (my part), keys below (links) */
+  .project[data-pl="6"] .pf-mine,.project[data-pl="6"] .pf-cta{background:#2B3036;border:2px solid var(--ink);box-shadow:5px 5px 0 #112C3B}
+  .project[data-pl="6"] .pf-mine{position:relative;padding:44px 16px 12px;border-bottom:0;border-radius:38px 38px 0 0;box-shadow:5px 0 0 #112C3B}
+  .project[data-pl="6"] .pf-mine::before{content:"";position:absolute;left:18px;top:14px;width:18px;height:18px;border-radius:50%;background:#D62828;border:2px solid var(--ink)}
+  .project[data-pl="6"] .pf-mine::after{content:"";position:absolute;right:18px;top:18px;width:46px;height:10px;background:radial-gradient(circle,#8A9199 0 2px,transparent 2.5px) 0 0/10px 10px}
+  .project[data-pl="6"] .pf-mine>*{position:relative;z-index:1}
+  .project[data-pl="6"] .pf-mine{gap:6px}
+  .project[data-pl="6"] .pf-mine .px,.project[data-pl="6"] .pf-mine p:not(.px),.project[data-pl="6"] .pf-mine ul{background:#A8C68F;color:#1C2A14;margin:0}
+  .project[data-pl="6"] .pf-mine .px{padding:8px 10px 0;border-radius:6px 6px 0 0;border:3px solid #15181B;border-bottom:0}
+  .project[data-pl="6"] .pf-mine p:not(.px),.project[data-pl="6"] .pf-mine ul{margin-top:-6px;padding:4px 10px 10px;border-radius:0 0 6px 6px;border:3px solid #15181B;border-top:0;font:13px/1.45 var(--f-mono)}
+  .project[data-pl="6"] .pf-mine ul{display:grid;gap:2px}
+  .project[data-pl="6"] .pf-mine li::before{content:"> ";color:#1C2A14}
+  .project[data-pl="6"] .pf-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px 26px;border-top:0;border-radius:0 0 30px 30px}
+  .project[data-pl="6"] .pf-cta .btn{justify-content:center;min-width:0;padding:8px 6px;font-size:12px;color:#E3E7EE;background:#454C55;border:2px solid #15181B;border-radius:12px;box-shadow:0 3px 0 #15181B;text-align:center}
+  .project[data-pl="6"] .pf-cta .btn.primary{grid-column:span 2;background:var(--gold);color:var(--on-gold)}
+  .project[data-pl="6"] .pf-cta .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #15181B}
 }
 
 /* the temporary switch bar for comparing the variants */

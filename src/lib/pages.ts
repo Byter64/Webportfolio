@@ -216,9 +216,9 @@ ${footer(t, rel, lang)}`;
         const hero = renderMedia(p.heroAsset, 'hero-media', p.heroPosterAsset?.url);
         const keywords = keywordList(p).map(esc).join(' · ');
         const links = p.links.map(({ label, url: u, primary }) => { const n = L(label, lang); return `<a class="btn${primary ? ' primary' : ''}" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`; }).join('');
-        // ---- first screen (layout/theme experiment, temporary; switched with the bar at the bottom, ?pl=0..3&pt=0..2) ----
-        // One markup for all layouts: media, head (keywords, title, summary), my part, quick facts, links.
-        // The layouts only rearrange these blocks in CSS (main[data-pl]); themes recolour/frame them (main[data-pt]).
+        // ---- first screen (layout experiment, temporary; switched with the bar at the bottom, ?pl=0|2|4|5|6) ----
+        // One markup for all layouts: media, head (keywords, title, summary), my part, quick facts, links, and the
+        // decorative TV parts. The layouts only arrange and dress these blocks in CSS (main[data-pl]).
         const kwItems = keywordList(p).map(esc);
         const roleList = L(p.roles, lang);
         const mineText = L(p.contributions, lang);
@@ -233,25 +233,21 @@ ${footer(t, rel, lang)}`;
         ].filter(Boolean);
         const first = `<section class="pf" aria-labelledby="pf-title">
   <a class="back px pf-back" href="${homeLang}#shelf"><span class="ar">←</span> ${t.back}</a>
-  <div class="pf-col pf-col-a">
   <div class="pf-media"><div class="pf-frame">${hero}<span class="pf-deco" aria-hidden="true"></span></div></div>
   <dl class="pf-facts" data-label="${t.shortInfo}">${facts.map(([key, label, v]) => `<div class="pf-f-${key}"><dt class="px">${label}</dt><dd>${v}</dd></div>`).join('')}</dl>
-  </div>
-  <div class="pf-col pf-col-b">
   <header class="pf-head">
-    <span class="pf-tier" aria-hidden="true"></span>
     ${kwItems.length ? `<ul class="pf-kw"${lang === 'de' && !p.keywords.de?.trim() ? ' lang="en"' : ''}>${kwItems.map(k => `<li>${k}</li>`).join('')}</ul>` : ''}
     <h1 id="pf-title">${esc(p.title)}</h1>
     <p class="pf-sum">${localHTML(p.summary)}</p>
   </header>
   <div class="pf-mine"><p class="px">${myPart}</p>${mineText ? `<p>${esc(mineText)}</p>` : `<ul>${roleList.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`}</div>
   ${links ? `<div class="pf-cta">${links}</div>` : ''}
-  </div>
+  <div class="pf-tvdeco" aria-hidden="true"><span class="td-brand px">YS</span><span class="td-knob td-ch"></span><span class="td-knob td-vol"></span><span class="td-grill"></span><span class="td-stand"></span><span class="td-osd">HDMI 1</span></div>
 </section>`;
         return `${head(t, `${p.title} · ${esc(c.site.name)}`, L(p.summary, lang), rel, altHref)}
 <body data-page="project" data-project="${p.id}" data-lang="${lang}">
 ${hud(t, rel, homeLang, altHref)}
-<main id="main" class="project" data-pl="1" data-pt="0" data-tier="${esc(p.cartridgeType)}">
+<main id="main" class="project" data-pl="4" data-tier="${esc(p.cartridgeType)}">
 <div class="wrap">
   ${first}
   <div class="pf-old">
