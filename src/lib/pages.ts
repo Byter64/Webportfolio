@@ -102,9 +102,8 @@ export function createPages(c: any, lang: string) {
 <div class="tw-back"><div class="tw-face tw-cartface">${cartOnly(g)}</div></div></div></div><div class="tw-infobox">${infoCard(g, 'tw-info')}</div></div>`).join('');
         return `<div class="tower"><span class="tw-lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="tw-head"><span class="px">YS</span><b>${t.collection}</b></div><div class="tw-stack">${items}</div>
 <div class="tw-base" aria-hidden="true"><span class="tw-grill"></span><span class="tw-led"></span><span class="tw-grill"></span></div><div class="tw-feet" aria-hidden="true"></div><span class="tw-stage" aria-hidden="true"></span>
-<div class="tv" aria-hidden="true"><span class="tv-ant"><i></i><i></i></span><div class="tv-bezel"><div class="tv-screen"><span class="tv-idle px">${t.insert}<br><span class="tv-arrow">&#9664;</span></span>
-<span class="tv-boot"><span class="tb-logo"><i></i><i></i><i></i><i></i></span><span class="tb-name px">YS&middot;64</span><span class="tb-title px"></span></span></div></div>
-<div class="tv-panel"><span class="tv-badge px">YS</span><span class="tv-grill"></span><span class="tv-gap"></span><b class="tv-led"></b><span class="tv-pwr"></span><i class="tv-knob"></i><i class="tv-knob"></i></div></div>
+<div class="tv ftv" aria-hidden="true"><div class="ftv-screen tv-screen"><span class="tv-idle px">${t.insert}<br><span class="tv-arrow">&#9664;</span></span>
+<span class="tv-boot"><span class="tb-logo"><i></i><i></i><i></i><i></i></span><span class="tb-name px">YS&middot;64</span><span class="tb-title px"></span></span></div><span class="ftv-led"></span><span class="ftv-foot"></span></div>
 ${ROOM_CON.n64}
 ${ROOM_CON.gba}
 ${ROOM_CON.ds}</div>`;
@@ -221,43 +220,63 @@ ${footer(t, rel, lang)}`;
         const sections = p.sections;
         const hero = renderMedia(p.heroAsset, 'hero-media', p.heroPosterAsset?.url);
         const links = p.links.map(({ label, url: u, primary }) => { const n = L(label, lang); return `<a class="btn${primary ? ' primary' : ''}" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`; }).join('');
-        // ---- first screen (layout experiment, temporary; switched with the bar at the bottom, ?pl=7..10) ----
-        // One markup for all layouts: media, head (keywords, title, summary), my part, quick facts, links, and the
-        // decorative TV parts. The layouts only arrange and dress these blocks in CSS (main[data-pl]).
+        // ---- first screen: everything important without scrolling ----
+        // A flat TV (the same .ftv as in the game room of the start page) shows the hero picture with a slim
+        // streaming-style info on it: keywords, title, summary and one row of quick facts. Beside it the note
+        // "my contribution" and below it a TV remote; its keys are the project links, its other buttons
+        // switch the TV off, hide the info, mute, change the volume, or zap to the previous / next project.
         const kwItems = keywordList(p).map(esc);
         const roleList = L(p.roles, lang);
         const mineText = L(p.contributions, lang);
-        const myPart = lang === 'de' ? 'Mein Beitrag' : 'My part';
+        const de = lang === 'de';
+        const myPart = de ? 'Mein Beitrag' : 'My contribution';
         const pawns = `<span class="pf-pawns" aria-hidden="true">${'<i></i>'.repeat(Math.min(p.team, 8))}</span>`;
         const facts = [
             p.year ? ['year', t.year, esc(p.year)] : null,
-            L(p.kind, lang) ? ['kind', lang === 'de' ? 'Art' : 'Type', localHTML(p.kind)] : null,
+            L(p.kind, lang) ? ['kind', de ? 'Art' : 'Type', localHTML(p.kind)] : null,
             L(p.time, lang) ? ['time', t.time, localHTML(p.time)] : null,
             ['team', t.team, `${pawns}<span>${esc(p.team === 1 ? t.solo : String(p.team))}</span>`],
             p.tech.length ? ['tech', t.tech, p.tech.map(esc).join(' · ')] : null,
         ].filter(Boolean);
-        // picture for the glow behind the TV (layout 8): the hero image, or for a video its poster / the cover
-        const glow = p.heroAsset.kind === 'image' ? p.heroAsset.url : (p.heroPosterAsset?.url || p.coverAsset.url);
-        // the project's console with its module still plugged in (layout 9); the module is only a picture here, no link
-        const cartPic = cartOnly(info(p.id, t, rel, lang)).replace('<a class="cart', '<span class="cart').replace(/ href="[^"]*"| data-cart="[^"]*"| data-tier="[^"]*"| aria-label="[^"]*"/g, '').replace(/<\/a>$/, '</span>');
-        const first = `<section class="pf" aria-labelledby="pf-title" style="--pf-glow:url('${esc(glow)}')">
+        const zap = p.visible && order.length > 1;
+        const rcLabel = de
+            ? { power: 'Fernseher aus/an', info: 'Bildschirmtext aus/an', mute: 'Ton aus', up: 'Lauter', down: 'Leiser', next: 'Nächstes Projekt', prev: 'Vorheriges Projekt' }
+            : { power: 'TV off/on', info: 'Hide/show the on-screen info', mute: 'Mute', up: 'Volume up', down: 'Volume down', next: 'Next project', prev: 'Previous project' };
+        const remote = `<div class="pf-remote">
+    <div class="rc-top"><button type="button" class="rc-b rc-power" data-rc="power" aria-label="${rcLabel.power}"></button><button type="button" class="rc-b rc-info" data-rc="info" aria-label="${rcLabel.info}">i</button><button type="button" class="rc-b rc-mute px" data-rc="mute" aria-label="${rcLabel.mute}">M</button></div>
+    <div class="rc-rockers">
+      <div class="rc-rock"><button type="button" data-rc="up" aria-label="${rcLabel.up}">+</button><span class="px" aria-hidden="true">Vol</span><button type="button" data-rc="down" aria-label="${rcLabel.down}">−</button></div>
+      ${zap ? `<div class="rc-rock"><a href="${next.id}.html" aria-label="${rcLabel.next}: ${esc(next.title)}">▲</a><span class="px" aria-hidden="true">CH</span><a href="${prev.id}.html" aria-label="${rcLabel.prev}: ${esc(prev.title)}">▼</a></div>` : ''}
+    </div>
+    ${links ? `<div class="pf-cta">${links}</div>` : ''}
+    <span class="rc-logo px" aria-hidden="true">YS</span>
+  </div>`;
+        const first = `<section class="pf" aria-labelledby="pf-title">
   <a class="back px pf-back" href="${homeLang}#shelf"><span class="ar">←</span> ${t.back}</a>
-  <div class="pf-media"><div class="pf-frame">${hero}<span class="pf-deco" aria-hidden="true"></span></div></div>
-  <dl class="pf-facts" data-label="${t.shortInfo}">${facts.map(([key, label, v]) => `<div class="pf-f-${key}"><dt class="px">${label}</dt><dd>${v}</dd></div>`).join('')}</dl>
-  <header class="pf-head">
-    ${kwItems.length ? `<ul class="pf-kw"${lang === 'de' && !p.keywords.de?.trim() ? ' lang="en"' : ''}>${kwItems.map(k => `<li>${k}</li>`).join('')}</ul>` : ''}
-    <h1 id="pf-title">${esc(p.title)}</h1>
-    <p class="pf-sum">${localHTML(p.summary)}</p>
-  </header>
-  <div class="pf-mine"><p class="px">${myPart}</p>${mineText ? `<p>${esc(mineText)}</p>` : `<ul>${roleList.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`}</div>
-  ${links ? `<div class="pf-cta">${links}</div>` : ''}
-  <div class="pf-con pf-con-${esc(p.cartridgeType)}" aria-hidden="true">${cartPic}${ROOM_CON[p.cartridgeType] || ''}</div>
-  <div class="pf-tvdeco" aria-hidden="true"><span class="td-stand"></span></div>
+  <div class="pf-tv ftv">
+    <div class="ftv-screen pf-screen">
+      <div class="pf-shot">${hero}</div>
+      <div class="pf-osd">
+        <header class="pf-head">
+          ${kwItems.length ? `<ul class="pf-kw"${de && !p.keywords.de?.trim() ? ' lang="en"' : ''}>${kwItems.map(k => `<li>${k}</li>`).join('')}</ul>` : ''}
+          <h1 id="pf-title">${esc(p.title)}</h1>
+          <p class="pf-sum">${localHTML(p.summary)}</p>
+        </header>
+        <dl class="pf-facts">${facts.map(([key, label, v]) => `<div class="pf-f-${key}"><dt class="px">${label}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      </div>
+      <div class="pf-msg" aria-live="polite"></div>
+    </div>
+    <span class="ftv-led" aria-hidden="true"></span><span class="ftv-foot" aria-hidden="true"></span>
+  </div>
+  <div class="pf-side">
+    <div class="pf-mine"><p class="px">${myPart}</p>${mineText ? `<p>${esc(mineText)}</p>` : `<ul>${roleList.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`}</div>
+    ${remote}
+  </div>
 </section>`;
         return `${head(t, `${p.title} · ${esc(c.site.name)}`, L(p.summary, lang), rel, altHref)}
 <body data-page="project" data-project="${p.id}" data-lang="${lang}">
 ${hud(t, rel, homeLang, altHref)}
-<main id="main" class="project" data-pl="10" data-tier="${esc(p.cartridgeType)}">
+<main id="main" class="project" data-tier="${esc(p.cartridgeType)}">
 <div class="wrap">
   ${first}
   <div class="p-body">

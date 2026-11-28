@@ -436,7 +436,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .lay-3 .tw-it.t-n64{--cw:360px;--ch:calc(360px * 365 / 538)}.lay-3 .tw-it.t-gba{--cw:290px;--ch:calc(290px * 35 / 57)}.lay-3 .tw-it.t-ds{--cw:200px;--ch:calc(200px * 35 / 33)}
 /* the info card always sits at the same spot (top left anchor): under the tallest module (N64).
    Smaller modules land lower by --sdy, so every module's bottom edge meets that same line. */
-.lay-3 .tower{--chmax:calc(360px * 365 / 538);--tvh:310px;--tvw:420px;margin-left:0}
+.lay-3 .tower{--chmax:calc(360px * 365 / 538);--tvh:295px;--tvw:420px;margin-left:0}
 .lay-3 .tw-it{--sdy:calc((var(--chmax) - var(--ch)) / 2)}
 /* the stage: one fixed line beside the tower; every selected module flies there, module above it, info below */
 /* stage line = centre of the tallest module, which stands on top of the TV */
@@ -513,33 +513,21 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-it.turned .tw-back .cart{transform:none}
 .tw-feet{position:absolute;left:18%;right:18%;bottom:-14px;height:12px;background:linear-gradient(90deg,var(--ink) 0 22%,transparent 22% 78%,var(--ink) 78%)}
 
+/* the flat TV, one component for the game room on the start page and the project pages (.ftv):
+   a 16:9 screen in a thin black bezel (a little thicker at the bottom), a green power light in the bottom
+   bezel and a foot. Bezel, light and foot have the same pixel sizes everywhere; only the width changes. */
+.ftv{--ftv-foot:46px;position:relative;display:grid;justify-items:center}
+.ftv-screen{position:relative;box-sizing:content-box;width:calc(100% - 20px);aspect-ratio:16/9;overflow:hidden;background:#000;
+  border:10px solid #050608;border-bottom-width:14px;border-radius:8px;box-shadow:0 0 0 1px #30363F,8px 8px 0 rgba(0,0,0,.35)}
+.ftv-led{position:absolute;right:22px;bottom:calc(var(--ftv-foot) + 5px);width:5px;height:5px;border-radius:50%;background:#46D369;box-shadow:0 0 5px #46D369;transition:background .2s,box-shadow .2s}
+.ftv-foot{width:max(110px,26%);height:var(--ftv-foot);
+  background:linear-gradient(#22262C,#22262C) center top/36px 72% no-repeat,linear-gradient(#2E333A,#15181C) center bottom/100% 13px no-repeat}
+
 /* TV next to the tower, standing on the desk; its screen shows the info card, the module lands on top.
-   Idle (no module out): "Insert cartridge" with a blinking arrow towards the tower. */
-.tv{position:absolute;z-index:0;left:calc(100% + 8px);bottom:-14px;width:var(--tvw);height:var(--tvh);padding:10px 10px 0;background:#B2C2CA;border:2px solid var(--ink);border-radius:18px 18px 10px 10px;
-  box-shadow:6px 6px 0 #112C3B,inset 0 -4px 0 #94A6AF,inset 0 3px 0 #CFDBE0}
-/* rabbit-ear antenna on top (behind a module that stands on the TV) */
-.tv-ant{position:absolute;left:50%;bottom:100%;width:44px;height:14px;margin-left:-22px;background:#7E8D96;border:2px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0}
-.tv-ant i{position:absolute;bottom:6px;left:50%;width:4px;height:92px;margin-left:-2px;background:var(--ink);border-radius:2px;transform-origin:50% 100%;transform:rotate(-30deg)}
-.tv-ant i:last-child{transform:rotate(24deg);height:80px}
-.tv-ant i::after{content:"";position:absolute;top:-4px;left:-2px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
-/* screen in a darker bezel; curved glass with a soft glare in the corner */
-.tv-bezel{height:calc(100% - 66px);padding:6px;background:#7E8D96;border:2px solid var(--ink);border-radius:26px/20px}
-.tv-screen{position:relative;height:100%;background:#0E2632;border:3px solid var(--ink);border-radius:22px/16px;overflow:hidden;
-  background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,200,255,.06) 3px 4px)}
-.tv-screen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 36px rgba(0,0,0,.55);
-  background:linear-gradient(125deg,rgba(255,255,255,.09) 0 16%,transparent 16.5%)}
-/* the lower panel: badge and speaker on the left, power light, button and two dials on the right.
-   The middle hides behind the N64 standing in front of the TV. */
-.tv-panel{display:flex;align-items:flex-start;gap:8px;height:56px;padding:8px 6px 0}
-.tv-badge{padding:3px 5px;background:var(--ink);color:var(--gold);font-size:7px;border-radius:3px}
-.tv-grill{width:46px;height:20px;background:repeating-linear-gradient(0deg,var(--ink) 0 2px,transparent 2px 5px)}
-.tv-gap{flex:1}
-.tv-led{margin-top:6px;width:8px;height:8px;border-radius:50%;background:var(--gold-deep);border:2px solid var(--ink);transition:background .1s}
-.tv-pwr{margin-top:3px;width:14px;height:12px;background:#7E8D96;border:2px solid var(--ink);border-radius:3px}
-.tv-knob{position:relative;width:20px;height:20px;border-radius:50%;background:#7E8D96;border:2px solid var(--ink)}
-.tv-knob::after{content:"";position:absolute;left:50%;top:1px;width:2px;height:7px;margin-left:-1px;background:var(--ink);border-radius:1px}
-.tv-knob+.tv-knob::after{transform:rotate(130deg);transform-origin:50% 7px}
-.tower:has(.tw-it.info) .tv-led{background:var(--blue-hi)}
+   Idle (no module out): "Insert cartridge" with a blinking arrow towards the tower. --tvh is the whole TV's
+   height (screen 400 × 225 + bezel + foot), the stage above it depends on it. */
+.tv{position:absolute;z-index:0;left:calc(100% + 8px);bottom:-14px;width:var(--tvw)}
+.tv .tv-screen{background:#0E2632}
 .tv-idle{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--gold);font-size:11px;line-height:2.2;transition:opacity .1s}
 .tv-arrow{display:inline-block;animation:blink 1s steps(2) infinite}
 .tower:has(.tw-it.info) .tv-idle{opacity:0}
@@ -551,7 +539,6 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   background:radial-gradient(circle at 50% 42%,#1F5470,#0E2632 72%)}
 .tv.boot .tv-idle{opacity:0}
 .tv.boot .tv-boot{opacity:1;animation:tb-on .22s cubic-bezier(.2,.8,.3,1) both}
-.tv.boot .tv-led{background:var(--blue-hi)}
 @keyframes tb-on{0%{transform:scale(1,.012);filter:brightness(1.5)}60%{transform:scale(1,1.04);filter:brightness(1.2)}100%{transform:none;filter:none}}
 .tb-logo{display:grid;grid-template-columns:repeat(2,24px);gap:5px;perspective:300px}
 .tb-logo i{height:24px;border:2px solid var(--ink);border-radius:5px;opacity:0;box-shadow:2px 2px 0 rgba(0,0,0,.35)}
@@ -664,187 +651,110 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .tv,.room-con{display:none}
 }
 
-/* ---------- project page: first screen (layout experiment, temporary) ----------
-   main.project[data-pl] picks the layout, all with a flat TV standing in a room: 7 the TV in the middle with
-   slim info on it, 8 an ambilight wall with the info beside the TV, 9 the project's console and module in
-   front of the TV, 10 like 7 with the remote on the left and a larger TV. One markup for all of them; the
-   layouts only move and dress the blocks. .pf-tvdeco holds the TV foot, .pf-con the console (layout 9). */
-.project{--acc:var(--gold-text);--acc-2:var(--blue-hi);--acc-line:var(--line)}
-.pf{display:grid;gap:20px 32px;margin-bottom:64px;grid-template-areas:"back" "media" "head" "mine" "facts" "cta"}
-.pf-back{grid-area:back;margin:0;justify-self:start}
-.pf-media{grid-area:media;min-width:0}
-.pf-frame{position:relative}
-.pf .hero-media{width:100%;max-height:none;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink)}
-.pf-head{grid-area:head;display:grid;gap:12px;align-content:start;min-width:0}
-.pf-head h1{font-size:clamp(38px,4.6vw,62px)}
-.pf-kw{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
-.pf-kw li{font:12px/1 var(--f-mono);padding:5px 8px;border:1px solid var(--acc-line);color:var(--acc);background:color-mix(in srgb,var(--bg) 70%,transparent)}
-.pf-sum{font-size:18px;line-height:1.55;max-width:62ch}
-.pf-mine{grid-area:mine;display:grid;gap:8px;align-content:start;min-width:0}
-.pf-mine .px{color:var(--acc)}
-.pf-mine p:not(.px){font-size:16px;line-height:1.55}
-.pf-mine ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:16px}
-.pf-mine li::before{content:"★ ";color:var(--acc)}
-.pf-facts{grid-area:facts;margin:0;display:flex;flex-wrap:wrap;gap:12px 28px;min-width:0}
-.pf-facts dt{color:var(--muted);font-size:8px}
-.pf-facts dd{margin:0;font-size:15px;line-height:1.45}
-.pf-pawns{display:inline-flex;gap:3px;margin-right:8px;vertical-align:-1px}
-.pf-pawns i{width:9px;height:13px;background:var(--acc);border-radius:5px 5px 1px 1px}
-.pf-cta{grid-area:cta;display:flex;flex-wrap:wrap;gap:10px;align-content:start}
-.pf-cta .btn{padding:9px 13px;font-size:14px}
-.pf-tvdeco,.pf-tvdeco>*,.pf-con{display:none}
+/* ---------- project page: first screen ----------
+   Everything important without scrolling. A flat TV (.ftv, the same as in the start page's game room) stands
+   on the desk of the game room and shows the hero picture with a slim streaming-style info on it: keywords,
+   title, summary and one row of quick facts (.pf-osd). Beside the TV the note "my contribution" hangs on
+   the wall and the remote stands on the desk below it; the remote's keys are the project links, its other
+   buttons are handled in project-tv.js. On phones everything stacks: TV (info under the picture), note, remote. */
+.pf{display:grid;gap:22px;margin-bottom:64px}
+.pf-back{justify-self:start;margin:0}
+.pf-tv{min-width:0}
+.pf-screen{container-type:inline-size;aspect-ratio:auto}
+.pf-shot{position:relative;aspect-ratio:16/9;transition:opacity .35s}
+.pf-shot .hero-media{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border:0}
+.pf-osd{display:grid;gap:12px;padding:16px;transition:opacity .3s}
+.pf-head{display:grid;gap:10px;min-width:0}
+.pf-kw{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.pf-kw li{color:#AEB6C2;font:13px/1.4 var(--f-body)}
+.pf-kw li+li::before{content:"•";margin:0 8px;color:#6B7380}
+.pf-head h1{font-size:clamp(34px,5.6cqw,92px);text-shadow:4px 4px 0 var(--ink),6px 6px 0 var(--blue-hi)}
+.pf-sum{font-size:16px;line-height:1.5;color:#E3E7EE;max-width:62ch}
+/* quick facts: values only (the labels stay for screen readers), the year in green, the team as a badge;
+   the kind and the tools are not repeated here, the keyword line already names the tools */
+.pf-facts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0}
+.pf-facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pf-facts dd{margin:0;font-size:14px;color:#C8CED8}
+.pf-f-year dd{color:#46D369;font-weight:600}
+.pf-f-team dd{padding:1px 7px;border:1px solid #6B7380;border-radius:3px}
+.pf-f-kind,.pf-f-tech{display:none}
+.pf-pawns{display:inline-flex;gap:3px;margin-right:7px;vertical-align:-1px}
+.pf-pawns i{width:7px;height:10px;background:#C8CED8;border-radius:4px 4px 1px 1px}
+/* messages of the remote on the screen (volume, mute, info) */
+.pf-msg{position:absolute;z-index:3;top:16px;right:16px;padding:8px 14px;background:rgba(10,12,16,.8);border-radius:4px;color:#E3E7EE;font:600 14px/1.2 var(--f-body);opacity:0;transition:opacity .2s;pointer-events:none}
+.pf-msg.show{opacity:1}
+.pf-msg .vol{display:inline-flex;gap:3px;margin-left:10px;vertical-align:-2px}
+.pf-msg .vol i{width:6px;height:14px;background:#46D369}
+.pf-msg .vol i.off{background:#3A414A}
+/* TV states set by the remote */
+.pf-tv.noinfo .pf-osd{opacity:0}
+.pf-tv.off :is(.pf-shot,.pf-osd,.pf-msg){opacity:0}
+.pf-tv.off .ftv-led{background:#D62828;box-shadow:0 0 5px #D62828}
 
-/* ----- 7 · 8 · 9: a flat TV in the middle of the first screen, standing on a desk -----
-   Shared: full width, as tall as the first screen; the middle column is as wide as a 16:9 TV that still
-   fits the screen height, the side columns hold the information. The TV stands on its foot (.td-stand),
-   the remote with the links as keys stands on the desk. */
-@media (min-width:761px){
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]){padding-top:0;--tvw:calc((100svh - 300px) * 16 / 9)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf{position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 61px);
-    padding:22px max(30px,calc(50vw - 900px)) 0;border-bottom:2px solid var(--ink);column-gap:44px;row-gap:0;justify-content:center;
-    grid-template-columns:minmax(0,320px) minmax(0,var(--tvw)) minmax(0,250px)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf::after{content:"";grid-column:1 / -1;grid-row:-2;margin:0 calc(-1 * max(30px,calc(50vw - 900px)))}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-back{grid-column:1 / -1;margin-bottom:14px;padding:5px 8px;background:var(--ink)}
-  /* the TV: thin black bezel, a little thicker at the bottom */
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-media{grid-column:2;align-self:end;position:relative;z-index:1;
-    border:10px solid #050608;border-bottom-width:14px;border-radius:8px;background:#000;box-shadow:0 0 0 1px #30363F,8px 8px 0 rgba(0,0,0,.35)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-frame{overflow:hidden}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf .hero-media{border:0}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-tvdeco{display:contents}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .td-stand{display:block;grid-column:2;grid-row:-3;justify-self:center;width:230px;height:46px;
-    background:linear-gradient(#22262C,#22262C) center top/36px 72% no-repeat,linear-gradient(#2E333A,#15181C) center bottom/100% 13px no-repeat}
-  /* the title as on the title screen: big, with a hard double shadow */
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-head h1{font-size:clamp(40px,4.2vw,74px);text-shadow:4px 4px 0 var(--ink),6px 6px 0 var(--acc-2)}
-  /* streaming-style metadata: values only (labels stay for screen readers), the year in green, the team as a badge */
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-kw{gap:0}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-kw li{padding:0;border:0;background:none;color:#AEB6C2;font:13px/1.4 var(--f-body)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-kw li+li::before{content:"•";margin:0 8px;color:#6B7380}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-facts{gap:6px 16px;align-items:center;align-content:start}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-facts dd{font-size:14px;color:#C8CED8}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-f-year dd{color:#46D369;font-weight:600}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-f-team dd{padding:1px 7px;border:1px solid #6B7380;border-radius:3px}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-pawns i{background:#C8CED8;width:7px;height:10px}
-  /* the remote control: power button and a D-pad on top, the links as rubber keys, "YS" at the bottom */
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta{grid-column:3;align-self:end;justify-self:center;position:relative;z-index:2;width:min(100%,176px);margin-bottom:-8px;
-    display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:112px 16px 34px;background:#2B3036;border:2px solid var(--ink);border-radius:44px 44px 34px 34px;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta::before{content:"";position:absolute;left:0;right:0;top:12px;height:96px;
-    background:radial-gradient(circle at 30px 14px,#D62828 0 8px,#15181B 8.5px 10px,transparent 10.5px),
-      radial-gradient(circle at calc(100% - 30px) 14px,#5D6573 0 3px,transparent 3.5px),
-      radial-gradient(circle at 50% 62px,#8A9199 0 10px,#15181B 10.5px 12px,#454C55 12.5px 30px,#15181B 30.5px 32px,transparent 32.5px)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta::after{content:"YS";position:absolute;left:0;right:0;bottom:10px;text-align:center;font:7px/1 var(--f-pixel);color:#8A9199;letter-spacing:.2em}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta .btn{justify-content:center;min-width:0;padding:8px 6px;font-size:12px;line-height:1.2;color:#E3E7EE;background:#454C55;border:2px solid #15181B;border-radius:12px;box-shadow:0 3px 0 #15181B;text-align:center}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta .btn.primary{background:var(--gold);color:var(--on-gold)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #15181B}
-  /* the game room of the start page: pegboard wall, desk (7 and 9) */
-  .project:is([data-pl="7"],[data-pl="9"],[data-pl="10"]) .pf{background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
-  .project:is([data-pl="7"],[data-pl="9"],[data-pl="10"]) .pf::after{background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
-}
+/* my contribution: an info card pinned to the wall */
+.pf-side{display:flex;flex-direction:column;gap:24px;min-width:0}
+.pf-mine{position:relative;display:grid;gap:8px;padding:0 18px 16px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 #112C3B}
+.pf-mine::before{content:"";position:absolute;left:50%;top:-11px;width:72px;height:20px;margin-left:-36px;background:rgba(255,236,170,.75);transform:rotate(-3deg)}
+.pf-mine .px{margin:0 -18px 2px;padding:8px 18px 6px;background:var(--gold);color:var(--ink);border-bottom:2px solid var(--ink)}
+.pf-mine p:not(.px),.pf-mine ul{font-size:15px;line-height:1.5}
+.pf-mine ul{display:grid;gap:3px;list-style:none;margin:0;padding:0}
+.pf-mine li::before{content:"★ ";color:#8A6D00}
 
-/* 7 · flat TV in the middle: the TV shows the picture with a slim streaming-style info on it (keywords, title,
-   summary, one metadata row); my part hangs on the wall as an info card, the remote stands on the right */
+/* the remote: power, info and mute on top, volume and channel rockers, the links as rubber keys */
+.pf-remote{position:relative;align-self:center;width:min(100%,226px);display:grid;gap:13px;padding:18px 16px 28px;background:#2B3036;border:2px solid var(--ink);border-radius:42px 42px 28px 28px;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.rc-top{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.rc-b{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid #15181B;background:#454C55;color:#E3E7EE;font:700 15px/1 Georgia,serif;cursor:pointer;box-shadow:0 3px 0 #15181B}
+.rc-b.px{font:8px/1 var(--f-pixel)}
+.rc-power{position:relative;width:34px;height:34px;background:#D62828}
+.rc-power::before{content:"";width:12px;height:12px;border:2px solid #fff;border-top-color:transparent;border-radius:50%}
+.rc-power::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:9px;margin-left:-1px;background:#fff;border-radius:1px}
+.rc-b:active,.rc-rock :is(button,a):active{transform:translateY(2px)}
+.rc-b:active{box-shadow:0 1px 0 #15181B}
+.rc-rockers{display:flex;justify-content:space-around}
+.rc-rock{display:grid;justify-items:center;width:46px;padding:3px 0;background:#3A4149;border:2px solid #15181B;border-radius:23px;box-shadow:0 3px 0 #15181B}
+.rc-rock button,.rc-rock a{display:grid;place-items:center;width:100%;height:28px;padding:0;color:#E3E7EE;background:none;border:0;font:700 17px/1 var(--f-display);text-decoration:none;cursor:pointer}
+.rc-rock a{font-size:12px}
+.rc-rock .px{font-size:7px;color:#8A9199}
+.rc-rock :is(button,a):hover,.rc-b:hover{color:var(--gold)}
+.pf-remote .pf-cta{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pf-remote .btn{justify-content:center;min-width:0;padding:7px 5px;font-size:11.5px;line-height:1.2;color:#E3E7EE;background:#454C55;border:2px solid #15181B;border-radius:10px;box-shadow:0 3px 0 #15181B;text-align:center}
+.pf-remote .btn.primary{grid-column:span 2;background:var(--gold);color:var(--on-gold)}
+.pf-remote .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #15181B}
+.rc-logo{justify-self:center;font-size:7px;color:#8A9199;letter-spacing:.2em}
+
+/* desktop: the game room fills the first screen; the TV is as large as the screen height allows */
 @media (min-width:761px){
-  .project:is([data-pl="7"],[data-pl="10"]) .pf{grid-template-rows:auto 1fr auto auto 46px 70px}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-media{grid-row:2 / 5}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  .project{padding-top:0}
+  .pf{--side:max(30px,calc(50vw - 900px));--tvw:calc((100svh - 287px) * 16 / 9 + 20px);
+    position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 61px);
+    padding:20px var(--side) 0;border-bottom:2px solid var(--ink);column-gap:44px;row-gap:0;justify-content:center;
+    grid-template-columns:minmax(0,250px) minmax(0,var(--tvw));grid-template-rows:auto 1fr 70px;grid-template-areas:"back back" "side tv" "desk desk";
+    background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
+  .pf::after{content:"";grid-area:desk;margin:0 calc(-1 * var(--side));background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
+  .pf-back{grid-area:back;margin-bottom:14px;padding:5px 8px;background:var(--ink)}
+  .pf-tv{grid-area:tv;align-self:end;margin-bottom:-2px}
+  .pf-side{grid-area:side;justify-content:space-between;padding-top:22px}
+  .pf-remote{margin-bottom:-10px}
+  /* on the screen: the info lies over the lower left of the picture */
+  .pf-screen{aspect-ratio:16/9}
+  .pf-shot{position:absolute;inset:0;aspect-ratio:auto}
+  .pf-screen::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .3s;
     background:linear-gradient(90deg,rgba(6,9,16,.94) 0,rgba(6,9,16,.75) 38%,rgba(6,9,16,.1) 70%,transparent),linear-gradient(0deg,rgba(6,9,16,.85) 0,transparent 50%)}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-head{grid-column:2;grid-row:3;z-index:2;gap:8px;padding:0 34% 0 40px}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-sum{font-size:16px;line-height:1.5;color:#E3E7EE}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-facts{grid-column:2;grid-row:4;z-index:2;padding:12px 40px 40px}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-f-kind,.project:is([data-pl="7"],[data-pl="10"]) .pf-f-tech{display:none}
-  /* my part: an info card pinned to the wall */
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine{grid-column:1;grid-row:2 / 5;align-self:center;position:relative;padding:0 18px 16px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 #112C3B}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine::before{content:"";position:absolute;left:50%;top:-11px;width:72px;height:20px;margin-left:-36px;background:rgba(255,236,170,.75);transform:rotate(-3deg)}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine .px{margin:0 -18px 4px;padding:8px 18px 6px;background:var(--gold);color:var(--ink);border-bottom:2px solid var(--ink)}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine p:not(.px),.project:is([data-pl="7"],[data-pl="10"]) .pf-mine ul{font-size:15px;line-height:1.5}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine ul{display:grid;gap:3px}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine li::before{color:#8A6D00}
-  .project:is([data-pl="7"],[data-pl="10"]) .pf-cta{grid-row:2 / 6}
+  .pf-tv:is(.noinfo,.off) .pf-screen::before{opacity:0}
+  .pf-osd{position:absolute;z-index:2;left:0;right:0;bottom:0;gap:1.3cqw;padding:0 34% 3.4cqw 3.4cqw}
+  .pf-head{gap:.9cqw}
+  .pf-kw li{font-size:clamp(12px,1.1cqw,16px)}
+  .pf-sum{font-size:clamp(14px,1.5cqw,21px)}
+  .pf-facts dd{font-size:clamp(13px,1.25cqw,17px)}
+  .pf-msg{top:2.6cqw;right:2.6cqw;font-size:clamp(13px,1.3cqw,18px)}
 }
-
-/* 10 · like 7, but the remote stands on the left next to the note, and the TV, now the right-hand column,
-   gets the room the remote had: further right and larger */
-@media (min-width:761px){
-  .project[data-pl="10"] .pf{grid-template-columns:minmax(0,250px) 176px minmax(0,var(--tvw));column-gap:34px}
-  .project[data-pl="10"]{--tvw:calc((100svh - 290px) * 16 / 9)}
-  .project[data-pl="10"] :is(.pf-media,.pf-head,.pf-facts,.td-stand){grid-column:3}
-  .project[data-pl="10"] .pf-mine{grid-column:1;align-self:center}
-  .project[data-pl="10"] .pf-cta{grid-column:2}
-}
-
-/* 8 · ambilight: the TV shows only the picture; the wall of the dark room glows in the picture's colours
-   (a blurred copy of it behind the TV). Title and facts stand on the lit wall to the left, my part and
-   the remote to the right. */
-@media (min-width:761px){
-  .project[data-pl="8"] .pf{grid-template-rows:auto 1fr auto 46px 70px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#101827,#070A12 75%)}
-  .project[data-pl="8"] .pf::after{background:linear-gradient(180deg,#2A211A,#17120E);border-top:2px solid #000;box-shadow:inset 0 10px 0 #3A2E24}
-  .project[data-pl="8"] .pf-media{grid-row:2 / 4}
-  .project[data-pl="8"] .pf-media::before{content:"";position:absolute;z-index:-1;inset:-26% -22%;background:var(--pf-glow) center/cover;filter:blur(80px) saturate(2) brightness(1.25);opacity:.8;pointer-events:none}
-  /* the info stands in front of the glow */
-  .project[data-pl="8"] :is(.pf-head,.pf-facts,.pf-mine,.pf-back){position:relative;z-index:2}
-  .project[data-pl="8"] .pf-media{z-index:1}
-  .project[data-pl="8"] .pf-head{grid-column:1;grid-row:2;align-self:end;gap:10px;padding-bottom:16px}
-  .project[data-pl="8"] .pf-sum{font-size:16px;line-height:1.55;color:#DCE1E8}
-  .project[data-pl="8"] .pf-facts{grid-column:1;grid-row:3 / 5;padding-top:4px}
-  .project[data-pl="8"] .pf-f-kind,.project[data-pl="8"] .pf-f-tech{flex-basis:100%}
-  .project[data-pl="8"] .pf-f-kind dd,.project[data-pl="8"] .pf-f-tech dd{font-size:13px;color:#8F98A6}
-  .project[data-pl="8"] .pf-mine{grid-column:3;grid-row:2;align-self:end;margin-bottom:22px;padding-left:14px;border-left:3px solid var(--acc)}
-  .project[data-pl="8"] .pf-mine p:not(.px),.project[data-pl="8"] .pf-mine ul{font-size:15px;line-height:1.5;color:#DCE1E8}
-  .project[data-pl="8"] .pf-mine ul{display:grid;gap:3px}
-  .project[data-pl="8"] .pf-cta{grid-row:3 / 5}
-}
-
-/* 9 · console: the start page's story goes on. In front of the TV stands the project's console with its
-   module still plugged in, switched on; the TV shows the picture. Title, facts and my part on the left,
-   the remote on the right. */
-@media (min-width:761px){
-  .project[data-pl="9"] .pf{grid-template-rows:auto 1fr auto auto auto 46px 70px}
-  .project[data-pl="9"] .pf-media{grid-row:2 / 6}
-  .project[data-pl="9"] .pf-head{grid-column:1;grid-row:3;gap:10px;padding-bottom:12px}
-  .project[data-pl="9"] .pf-sum{font-size:16px;line-height:1.5}
-  .project[data-pl="9"] .pf-facts{grid-column:1;grid-row:4;padding:10px 12px;background:rgba(11,17,32,.72)}
-  .project[data-pl="9"] .pf-f-kind{flex-basis:100%}
-  .project[data-pl="9"] .pf-f-tech{display:none} /* the keyword line above already lists the tools */
-  .project[data-pl="9"] .pf-f-kind dd,.project[data-pl="9"] .pf-f-tech dd{font-size:13px;color:#AEB6C2}
-  .project[data-pl="9"] .pf-mine{grid-column:1;grid-row:5;margin-top:12px;padding:12px;background:rgba(11,17,32,.72);border-left:3px solid var(--acc)}
-  .project[data-pl="9"] .pf-mine p:not(.px),.project[data-pl="9"] .pf-mine ul{font-size:15px;line-height:1.5}
-  .project[data-pl="9"] .pf-mine ul{display:grid;gap:2px}
-  .project[data-pl="9"] .pf-cta{grid-row:2 / 7}
-  /* the console on the desk in front of the TV foot, the module sticking out of its slot (behind the console) */
-  .project[data-pl="9"] .pf-con{display:block;grid-column:2;grid-row:6 / 8;align-self:end;justify-self:center;position:relative;z-index:3;margin-bottom:16px;
-    transform:scale(var(--con-k,1.6));transform-origin:50% 100%}
-  .project[data-pl="9"] .pf-con-n64{--con-k:1.7}.project[data-pl="9"] .pf-con-gba{--con-k:1.6}.project[data-pl="9"] .pf-con-ds{--con-k:1.25}
-  .project[data-pl="9"] .pf-con .room-con{display:block;position:relative;left:auto;bottom:auto;z-index:1}
-  .project[data-pl="9"] .pf-con .cart{position:absolute;z-index:0;left:50%;transform:translateX(-50%)}
-  .project[data-pl="9"] .pf-con .cart .body{transform:none}
-  .project[data-pl="9"] .pf-con-n64 .cart{--w:92px;bottom:calc(100% - 36px)}
-  .project[data-pl="9"] .pf-con-gba .cart{--w:46px;bottom:calc(100% - 14px)}
-  .project[data-pl="9"] .pf-con-ds .cart{--w:26px;bottom:calc(100% - 12px)}
-  /* switched on: lit screens, N64 power switch up and its light red */
-  .project[data-pl="9"] .pf-con .rc-scr{background:var(--paper)}
-  .project[data-pl="9"] .pf-con .logo-ys{opacity:1}
-  .project[data-pl="9"] .pf-con .n-pwr{transform:translateX(9px);fill:var(--gold)}
-  .project[data-pl="9"] .pf-con .n-led{fill:#FF4D4D}
-}
-
-/* 7 · 8 · 9 on short screens: a smaller remote (D-pad higher, slimmer keys), a smaller title,
-   and my part as one flowing line of roles, so the side columns stay as tall as the TV */
+/* short screens: a smaller remote so the side column stays as tall as the TV */
 @media (min-width:761px) and (max-height:900px){
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta{padding:86px 14px 28px;gap:6px}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta::before{top:6px;transform:scale(.8);transform-origin:50% 0}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta .btn{padding:6px 6px;font-size:11.5px}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-head h1{font-size:clamp(36px,3.8vw,56px)}
-  .project:is([data-pl="8"],[data-pl="9"]) .pf-mine ul{display:flex;gap:2px 14px}
-  .project:is([data-pl="8"],[data-pl="9"]) .pf-sum{font-size:15px}
-  .project[data-pl="9"] .pf-head{padding-bottom:8px}
-  .project[data-pl="9"] .pf-mine{margin-top:8px;padding:9px 12px}
+  .pf-remote{gap:9px;padding:14px 14px 22px}
+  .rc-b{width:26px;height:26px}.rc-power{width:30px;height:30px}
+  .rc-rock button,.rc-rock a{height:23px}
+  .pf-remote .btn{padding:5px 4px;font-size:11px}
+  .pf-mine p:not(.px),.pf-mine ul{font-size:13.5px;line-height:1.45}
+  .pf-mine{padding-bottom:12px}
+  .pf-side{gap:14px;padding-top:10px}
 }
-
-/* the temporary switch bar for comparing the variants */
-.pf-switch{position:fixed;right:14px;top:72px;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:calc(100vw - 24px);
-  padding:8px 12px;background:var(--surface);border:2px solid var(--line);box-shadow:4px 4px 0 var(--ink)}
-.pf-switch>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-.pf-switch .px{color:var(--muted);margin-right:3px}
-.pf-switch button{font:600 13px/1 var(--f-display);padding:6px 9px;color:var(--fg);background:var(--bg);border:1px solid var(--line);cursor:pointer}
-.pf-switch button:hover{border-color:var(--fg)}
-.pf-switch button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
