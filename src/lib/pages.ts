@@ -221,7 +221,7 @@ ${footer(t, rel, lang)}`;
         const sections = p.sections;
         const hero = renderMedia(p.heroAsset, 'hero-media', p.heroPosterAsset?.url);
         const links = p.links.map(({ label, url: u, primary }) => { const n = L(label, lang); return `<a class="btn${primary ? ' primary' : ''}" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`; }).join('');
-        // ---- first screen (layout experiment, temporary; switched with the bar at the bottom, ?pl=5..9) ----
+        // ---- first screen (layout experiment, temporary; switched with the bar at the bottom, ?pl=7..10) ----
         // One markup for all layouts: media, head (keywords, title, summary), my part, quick facts, links, and the
         // decorative TV parts. The layouts only arrange and dress these blocks in CSS (main[data-pl]).
         const kwItems = keywordList(p).map(esc);
@@ -252,12 +252,12 @@ ${footer(t, rel, lang)}`;
   <div class="pf-mine"><p class="px">${myPart}</p>${mineText ? `<p>${esc(mineText)}</p>` : `<ul>${roleList.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`}</div>
   ${links ? `<div class="pf-cta">${links}</div>` : ''}
   <div class="pf-con pf-con-${esc(p.cartridgeType)}" aria-hidden="true">${cartPic}${ROOM_CON[p.cartridgeType] || ''}</div>
-  <div class="pf-tvdeco" aria-hidden="true"><span class="td-brand px">YS</span><span class="td-knob td-ch"></span><span class="td-knob td-vol"></span><span class="td-grill"></span><span class="td-stand"></span><span class="td-osd">HDMI 1</span></div>
+  <div class="pf-tvdeco" aria-hidden="true"><span class="td-stand"></span></div>
 </section>`;
         return `${head(t, `${p.title} · ${esc(c.site.name)}`, L(p.summary, lang), rel, altHref)}
 <body data-page="project" data-project="${p.id}" data-lang="${lang}">
 ${hud(t, rel, homeLang, altHref)}
-<main id="main" class="project" data-pl="7" data-tier="${esc(p.cartridgeType)}">
+<main id="main" class="project" data-pl="10" data-tier="${esc(p.cartridgeType)}">
 <div class="wrap">
   ${first}
   <div class="p-body">

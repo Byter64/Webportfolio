@@ -1,10 +1,10 @@
-// Project page first-screen comparison (temporary): a bar at the bottom switches the layout (?pl=5..9).
+// Project page first-screen comparison (temporary): a bar at the bottom switches the layout (?pl=7..10).
 // The choice is kept in the URL and in localStorage, so it stays the same while you go from project to project.
 export function initProjectExperiments() {
     var main = document.querySelector('main.project[data-pl]');
     if (!main) return;
     var KEY = 'ys-project-variant';
-    var layouts = [['5', 'Flachbild'], ['6', 'Röhre Mitte'], ['7', 'Flach Mitte'], ['8', 'Ambilight'], ['9', 'Konsole']];
+    var layouts = [['7', 'Flach Mitte'], ['8', 'Ambilight'], ['9', 'Konsole'], ['10', 'Flach rechts']];
     var valid = function (v) { return layouts.some(function (l) { return l[0] === v; }); };
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { }

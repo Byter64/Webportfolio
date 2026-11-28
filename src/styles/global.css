@@ -665,10 +665,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 }
 
 /* ---------- project page: first screen (layout experiment, temporary) ----------
-   main.project[data-pl] picks the layout: 5 the whole first screen is a flat TV, 6 a tube TV in a room,
-   7 a flat TV in the middle with slim info on it, 8 the same TV with an ambilight wall and the info beside it,
-   9 the same TV with the project's console and module in front. One markup for all of them; the layouts only
-   move and dress the blocks. .pf-tvdeco holds purely decorative TV parts, .pf-con the console (layout 9). */
+   main.project[data-pl] picks the layout, all with a flat TV standing in a room: 7 the TV in the middle with
+   slim info on it, 8 an ambilight wall with the info beside the TV, 9 the project's console and module in
+   front of the TV, 10 like 7 with the remote on the left and a larger TV. One markup for all of them; the
+   layouts only move and dress the blocks. .pf-tvdeco holds the TV foot, .pf-con the console (layout 9). */
 .project{--acc:var(--gold-text);--acc-2:var(--blue-hi);--acc-line:var(--line)}
 .pf{display:grid;gap:20px 32px;margin-bottom:64px;grid-template-areas:"back" "media" "head" "mine" "facts" "cta"}
 .pf-back{grid-area:back;margin:0;justify-self:start}
@@ -694,181 +694,82 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-cta .btn{padding:9px 13px;font-size:14px}
 .pf-tvdeco,.pf-tvdeco>*,.pf-con{display:none}
 
-/* 5 · flat TV, whole first screen: a thin black set on a stand, with a soft glow on the wall behind it.
-   The screen shows an info page like a streaming app: title, a metadata row, summary, my part and
-   play-style buttons over the picture; an "HDMI 1" input banner fades out in the corner. */
-@media (min-width:761px){
-  .project[data-pl="5"]{padding-top:0;--tvx:30px;--tvt:20px;--tvb:62px}
-  .project[data-pl="5"] .pf{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 61px);
-    padding:calc(var(--tvt) + 44px) calc(var(--tvx) + 44px) calc(var(--tvb) + 46px);row-gap:16px;
-    grid-template-columns:minmax(0,620px) 1fr;grid-template-rows:auto 1fr auto auto auto auto;
-    grid-template-areas:"back ." ". ." "head ." "facts ." "mine ." "cta .";
-    background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(0,200,255,.16),transparent 72%),linear-gradient(180deg,#080C16,#0B1120 70%,#121826)}
-  .project[data-pl="5"] .pf-media{position:absolute;z-index:-1;top:var(--tvt);left:var(--tvx);right:var(--tvx);bottom:var(--tvb);
-    border:10px solid #050608;border-bottom-width:16px;border-radius:10px;background:#000;box-shadow:0 0 0 1px #30363F,0 0 70px rgba(0,200,255,.22)}
-  .project[data-pl="5"] .pf-frame{height:100%;overflow:hidden}
-  .project[data-pl="5"] .pf .hero-media{height:100%;aspect-ratio:auto;border:0}
-  .project[data-pl="5"] .pf-frame::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(90deg,rgba(6,9,16,.96) 0,rgba(6,9,16,.82) 34%,rgba(6,9,16,.2) 62%,transparent 80%),linear-gradient(0deg,rgba(6,9,16,.7) 0,transparent 35%)}
-  .project[data-pl="5"] .pf-back{align-self:start;color:#C8CED8}
-  .project[data-pl="5"] .pf-kw{gap:0}
-  .project[data-pl="5"] .pf-kw li{padding:0;border:0;background:none;color:#AEB6C2;font:13px/1.4 var(--f-body)}
-  .project[data-pl="5"] .pf-kw li+li::before{content:"•";margin:0 8px;color:#5D6573}
-  .project[data-pl="5"] .pf-head h1{font-size:clamp(46px,5.2vw,80px);letter-spacing:-.01em}
-  .project[data-pl="5"] .pf-sum{color:#E3E7EE}
-  /* metadata row: values only (the labels stay for screen readers), the year highlighted */
-  .project[data-pl="5"] .pf-facts{gap:6px 18px;align-items:center}
-  .project[data-pl="5"] .pf-facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .project[data-pl="5"] .pf-facts dd{font-size:14px;color:#C8CED8}
-  .project[data-pl="5"] .pf-f-year dd{color:#46D369;font-weight:600}
-  .project[data-pl="5"] .pf-f-team dd{padding:1px 7px;border:1px solid #6B7380;border-radius:3px}
-  .project[data-pl="5"] .pf-f-tech{flex-basis:100%}
-  .project[data-pl="5"] .pf-f-tech dd{font-size:13px;color:#8F98A6}
-  .project[data-pl="5"] .pf-pawns i{background:#C8CED8;width:7px;height:10px}
-  .project[data-pl="5"] .pf-mine{padding-left:14px;border-left:3px solid #E50914}
-  .project[data-pl="5"] .pf-mine .px{color:#AEB6C2}
-  .project[data-pl="5"] .pf-mine li::before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 2px 0;background:#E3E7EE;border-radius:50%}
-  .project[data-pl="5"] .pf-cta .btn{border:0;border-radius:4px;background:rgba(109,109,110,.7);color:#fff;font:600 15px/1 var(--f-body);padding:11px 18px;box-shadow:none}
-  .project[data-pl="5"] .pf-cta .btn.primary{background:#fff;color:#000}
-  .project[data-pl="5"] .pf-cta .btn.primary::before{content:"▶";font-size:12px}
-  .project[data-pl="5"] .pf-cta .btn:hover{transform:none;filter:brightness(1.15)}
-  /* stand, power light and the input banner */
-  .project[data-pl="5"] .pf-tvdeco{display:block;position:absolute;inset:0;pointer-events:none}
-  .project[data-pl="5"] .td-stand{display:block;position:absolute;left:50%;bottom:6px;width:280px;height:calc(var(--tvb) - 8px);margin-left:-140px;
-    background:linear-gradient(#22262C,#22262C) center top/34px 70% no-repeat,linear-gradient(#2E333A,#15181C) center bottom/100% 12px no-repeat;border-radius:0 0 6px 6px}
-  .project[data-pl="5"] .td-brand{display:block;position:absolute;left:50%;bottom:calc(var(--tvb) + 2px);transform:translateX(-50%);font-size:7px;color:#59606B;letter-spacing:.3em}
-  .project[data-pl="5"] .td-osd{display:block;position:absolute;top:calc(var(--tvt) + 30px);right:calc(var(--tvx) + 34px);padding:8px 14px;background:rgba(10,12,16,.75);border-radius:4px;color:#E3E7EE;font:600 14px var(--f-body);
-    animation:td-osd 3.2s ease-in forwards}
-  @keyframes td-osd{0%,75%{opacity:1}100%{opacity:0}}
-}
-
-/* 6 · tube TV in the middle: a small game room (wall and desk as on the start page). The TV stands on the
-   desk and plays the picture; on the left a page from a TV guide is pinned to the wall (keywords as the
-   genre line, title, summary, the facts as programme details); on the right a remote control shows my
-   part on its display, the links are its keys. */
-@media (min-width:761px){
-  .project[data-pl="6"]{padding-top:0}
-  .project[data-pl="6"] .pf{position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 61px);
-    padding:24px max(30px,calc(50vw - 780px)) 0;border-bottom:2px solid var(--ink);
-    grid-template-columns:minmax(0,320px) minmax(0,1fr) minmax(0,270px);grid-template-rows:auto auto 1fr 70px;column-gap:40px;row-gap:0;
-    grid-template-areas:"back back back" "head media mine" "facts media cta" "desk desk desk";align-items:start;
-    background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
-  .project[data-pl="6"] .pf::after{content:"";grid-area:desk;margin:0 calc(-1 * max(30px,calc(50vw - 780px)));background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
-  .project[data-pl="6"] .pf-back{margin-bottom:16px;padding:5px 8px;background:var(--ink)}
-  /* the TV on the desk */
-  .project[data-pl="6"] .pf-media{grid-row:2 / span 2;align-self:end;justify-self:center;width:min(100%,calc((100svh - 61px - 24px - 70px - 150px) * 16 / 9));position:relative;margin-bottom:-14px;z-index:1;padding:14px 14px 48px;background:#B2C2CA;border:2px solid var(--ink);border-radius:18px 18px 10px 10px;box-shadow:6px 6px 0 #112C3B,inset 0 -4px 0 #94A6AF}
-  /* rabbit-ear antenna behind the TV */
-  .project[data-pl="6"] .pf-media::before,.project[data-pl="6"] .pf-media::after{content:"";position:absolute;z-index:-1;left:50%;bottom:calc(100% - 6px);width:4px;height:96px;margin-left:-2px;background:var(--ink);border-radius:2px;transform-origin:50% 100%;transform:rotate(-28deg)}
-  .project[data-pl="6"] .pf-media::after{height:84px;transform:rotate(24deg)}
-  .project[data-pl="6"] .pf-frame{overflow:hidden;border:3px solid var(--ink);border-radius:22px/16px;background:#000}
-  .project[data-pl="6"] .pf .hero-media{border:0}
-  .project[data-pl="6"] .pf-frame::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(155deg,rgba(255,255,255,.12),transparent 30%),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.5) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 4px)}
-  .project[data-pl="6"] .pf-tvdeco{grid-row:3;grid-column:2;align-self:end;justify-self:center;z-index:2;display:flex;align-items:center;gap:10px;
-    width:min(100%,calc((100svh - 61px - 24px - 70px - 150px) * 16 / 9));justify-content:flex-end;padding-right:20px;margin-bottom:-2px}
-  .project[data-pl="6"] .td-brand{display:block;padding:3px 6px;background:var(--ink);color:var(--gold);font-size:7px}
-  .project[data-pl="6"] .td-knob{display:block;width:22px;height:22px;border-radius:50%;background:#7E8D96;border:2px solid var(--ink)}
-  /* the TV guide page pinned to the wall */
-  .project[data-pl="6"] .pf-head,.project[data-pl="6"] .pf-facts{background:#F2EEE3;color:var(--ink)}
-  .project[data-pl="6"] .pf-head{position:relative;gap:8px;margin-top:20px;padding:34px 18px 12px;box-shadow:5px 0 0 rgba(0,0,0,.25)}
-  .project[data-pl="6"] .pf-mine{margin-top:20px}
-  /* guide page and remote are each two blocks in two grid rows; stretching the upper block closes the gap */
-  .project[data-pl="6"] .pf-head,.project[data-pl="6"] .pf-mine{align-self:stretch;align-content:start}
-  .project[data-pl="6"] .pf-head::before{content:"20:15";position:absolute;left:0;right:0;top:0;padding:4px 18px;background:#D62828;color:#fff;font:700 15px/1.3 var(--f-display);letter-spacing:.06em}
-  .project[data-pl="6"] .pf-head::after{content:"";position:absolute;left:50%;top:-10px;width:70px;height:20px;margin-left:-35px;background:rgba(255,236,170,.65);transform:rotate(-3deg)}
-  .project[data-pl="6"] .pf-kw li{padding:0;border:0;background:none;color:#D62828;font:italic 13px/1.3 var(--f-body)}
-  .project[data-pl="6"] .pf-kw li+li::before{content:", ";color:#D62828}
-  .project[data-pl="6"] .pf-head h1{font-size:clamp(30px,2.6vw,44px);color:var(--ink)}
-  .project[data-pl="6"] .pf-sum{font-size:16px;line-height:1.5;color:#2B303B}
-  .project[data-pl="6"] .pf-facts{display:grid;gap:4px;padding:10px 18px 16px;border-top:1px dashed #8B8F98;box-shadow:5px 5px 0 rgba(0,0,0,.25)}
-  .project[data-pl="6"] .pf-facts>div{display:flex;gap:8px;align-items:baseline}
-  .project[data-pl="6"] .pf-facts dt{flex:0 0 60px;color:#6A6F7A;font-size:7px}
-  .project[data-pl="6"] .pf-facts dd{font-size:13px;line-height:1.4}
-  .project[data-pl="6"] .pf-pawns i{background:var(--ink);width:7px;height:10px}
-  /* the remote control: display on top (my part), keys below (links) */
-  .project[data-pl="6"] .pf-mine,.project[data-pl="6"] .pf-cta{background:#2B3036;border:2px solid var(--ink);box-shadow:5px 5px 0 #112C3B}
-  .project[data-pl="6"] .pf-mine{position:relative;padding:44px 16px 12px;border-bottom:0;border-radius:38px 38px 0 0;box-shadow:5px 0 0 #112C3B}
-  .project[data-pl="6"] .pf-mine::before{content:"";position:absolute;left:18px;top:14px;width:18px;height:18px;border-radius:50%;background:#D62828;border:2px solid var(--ink)}
-  .project[data-pl="6"] .pf-mine::after{content:"";position:absolute;right:18px;top:18px;width:46px;height:10px;background:radial-gradient(circle,#8A9199 0 2px,transparent 2.5px) 0 0/10px 10px}
-  .project[data-pl="6"] .pf-mine>*{position:relative;z-index:1}
-  .project[data-pl="6"] .pf-mine{gap:6px}
-  .project[data-pl="6"] .pf-mine .px,.project[data-pl="6"] .pf-mine p:not(.px),.project[data-pl="6"] .pf-mine ul{background:#A8C68F;color:#1C2A14;margin:0}
-  .project[data-pl="6"] .pf-mine .px{padding:8px 10px 0;border-radius:6px 6px 0 0;border:3px solid #15181B;border-bottom:0}
-  .project[data-pl="6"] .pf-mine p:not(.px),.project[data-pl="6"] .pf-mine ul{margin-top:-6px;padding:4px 10px 10px;border-radius:0 0 6px 6px;border:3px solid #15181B;border-top:0;font:13px/1.45 var(--f-mono)}
-  .project[data-pl="6"] .pf-mine ul{display:grid;gap:2px}
-  .project[data-pl="6"] .pf-mine li::before{content:"> ";color:#1C2A14}
-  .project[data-pl="6"] .pf-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px 26px;border-top:0;border-radius:0 0 30px 30px}
-  .project[data-pl="6"] .pf-cta .btn{justify-content:center;min-width:0;padding:8px 6px;font-size:12px;color:#E3E7EE;background:#454C55;border:2px solid #15181B;border-radius:12px;box-shadow:0 3px 0 #15181B;text-align:center}
-  .project[data-pl="6"] .pf-cta .btn.primary{grid-column:span 2;background:var(--gold);color:var(--on-gold)}
-  .project[data-pl="6"] .pf-cta .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #15181B}
-}
-
 /* ----- 7 · 8 · 9: a flat TV in the middle of the first screen, standing on a desk -----
    Shared: full width, as tall as the first screen; the middle column is as wide as a 16:9 TV that still
    fits the screen height, the side columns hold the information. The TV stands on its foot (.td-stand),
    the remote with the links as keys stands on the desk. */
 @media (min-width:761px){
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]){padding-top:0;--tvw:calc((100svh - 300px) * 16 / 9)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf{position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 61px);
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]){padding-top:0;--tvw:calc((100svh - 300px) * 16 / 9)}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf{position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 61px);
     padding:22px max(30px,calc(50vw - 900px)) 0;border-bottom:2px solid var(--ink);column-gap:44px;row-gap:0;justify-content:center;
     grid-template-columns:minmax(0,320px) minmax(0,var(--tvw)) minmax(0,250px)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf::after{content:"";grid-column:1 / -1;grid-row:-2;margin:0 calc(-1 * max(30px,calc(50vw - 900px)))}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-back{grid-column:1 / -1;margin-bottom:14px;padding:5px 8px;background:var(--ink)}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf::after{content:"";grid-column:1 / -1;grid-row:-2;margin:0 calc(-1 * max(30px,calc(50vw - 900px)))}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-back{grid-column:1 / -1;margin-bottom:14px;padding:5px 8px;background:var(--ink)}
   /* the TV: thin black bezel, a little thicker at the bottom */
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-media{grid-column:2;align-self:end;position:relative;z-index:1;
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-media{grid-column:2;align-self:end;position:relative;z-index:1;
     border:10px solid #050608;border-bottom-width:14px;border-radius:8px;background:#000;box-shadow:0 0 0 1px #30363F,8px 8px 0 rgba(0,0,0,.35)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-frame{overflow:hidden}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf .hero-media{border:0}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-tvdeco{display:contents}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .td-stand{display:block;grid-column:2;grid-row:-3;justify-self:center;width:230px;height:46px;
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-frame{overflow:hidden}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf .hero-media{border:0}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-tvdeco{display:contents}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .td-stand{display:block;grid-column:2;grid-row:-3;justify-self:center;width:230px;height:46px;
     background:linear-gradient(#22262C,#22262C) center top/36px 72% no-repeat,linear-gradient(#2E333A,#15181C) center bottom/100% 13px no-repeat}
   /* the title as on the title screen: big, with a hard double shadow */
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-head h1{font-size:clamp(40px,4.2vw,74px);text-shadow:4px 4px 0 var(--ink),6px 6px 0 var(--acc-2)}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-head h1{font-size:clamp(40px,4.2vw,74px);text-shadow:4px 4px 0 var(--ink),6px 6px 0 var(--acc-2)}
   /* streaming-style metadata: values only (labels stay for screen readers), the year in green, the team as a badge */
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-kw{gap:0}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-kw li{padding:0;border:0;background:none;color:#AEB6C2;font:13px/1.4 var(--f-body)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-kw li+li::before{content:"•";margin:0 8px;color:#6B7380}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-facts{gap:6px 16px;align-items:center;align-content:start}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-facts dd{font-size:14px;color:#C8CED8}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-f-year dd{color:#46D369;font-weight:600}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-f-team dd{padding:1px 7px;border:1px solid #6B7380;border-radius:3px}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-pawns i{background:#C8CED8;width:7px;height:10px}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-kw{gap:0}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-kw li{padding:0;border:0;background:none;color:#AEB6C2;font:13px/1.4 var(--f-body)}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-kw li+li::before{content:"•";margin:0 8px;color:#6B7380}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-facts{gap:6px 16px;align-items:center;align-content:start}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-facts dd{font-size:14px;color:#C8CED8}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-f-year dd{color:#46D369;font-weight:600}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-f-team dd{padding:1px 7px;border:1px solid #6B7380;border-radius:3px}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-pawns i{background:#C8CED8;width:7px;height:10px}
   /* the remote control: power button and a D-pad on top, the links as rubber keys, "YS" at the bottom */
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-cta{grid-column:3;align-self:end;justify-self:center;position:relative;z-index:2;width:min(100%,176px);margin-bottom:-8px;
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta{grid-column:3;align-self:end;justify-self:center;position:relative;z-index:2;width:min(100%,176px);margin-bottom:-8px;
     display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:112px 16px 34px;background:#2B3036;border:2px solid var(--ink);border-radius:44px 44px 34px 34px;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-cta::before{content:"";position:absolute;left:0;right:0;top:12px;height:96px;
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta::before{content:"";position:absolute;left:0;right:0;top:12px;height:96px;
     background:radial-gradient(circle at 30px 14px,#D62828 0 8px,#15181B 8.5px 10px,transparent 10.5px),
       radial-gradient(circle at calc(100% - 30px) 14px,#5D6573 0 3px,transparent 3.5px),
       radial-gradient(circle at 50% 62px,#8A9199 0 10px,#15181B 10.5px 12px,#454C55 12.5px 30px,#15181B 30.5px 32px,transparent 32.5px)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-cta::after{content:"YS";position:absolute;left:0;right:0;bottom:10px;text-align:center;font:7px/1 var(--f-pixel);color:#8A9199;letter-spacing:.2em}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-cta .btn{justify-content:center;min-width:0;padding:8px 6px;font-size:12px;line-height:1.2;color:#E3E7EE;background:#454C55;border:2px solid #15181B;border-radius:12px;box-shadow:0 3px 0 #15181B;text-align:center}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-cta .btn.primary{background:var(--gold);color:var(--on-gold)}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-cta .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #15181B}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta::after{content:"YS";position:absolute;left:0;right:0;bottom:10px;text-align:center;font:7px/1 var(--f-pixel);color:#8A9199;letter-spacing:.2em}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta .btn{justify-content:center;min-width:0;padding:8px 6px;font-size:12px;line-height:1.2;color:#E3E7EE;background:#454C55;border:2px solid #15181B;border-radius:12px;box-shadow:0 3px 0 #15181B;text-align:center}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta .btn.primary{background:var(--gold);color:var(--on-gold)}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #15181B}
   /* the game room of the start page: pegboard wall, desk (7 and 9) */
-  .project:is([data-pl="7"],[data-pl="9"]) .pf{background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
-  .project:is([data-pl="7"],[data-pl="9"]) .pf::after{background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
+  .project:is([data-pl="7"],[data-pl="9"],[data-pl="10"]) .pf{background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
+  .project:is([data-pl="7"],[data-pl="9"],[data-pl="10"]) .pf::after{background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
 }
 
 /* 7 · flat TV in the middle: the TV shows the picture with a slim streaming-style info on it (keywords, title,
    summary, one metadata row); my part hangs on the wall as an info card, the remote stands on the right */
 @media (min-width:761px){
-  .project[data-pl="7"] .pf{grid-template-rows:auto 1fr auto auto 46px 70px}
-  .project[data-pl="7"] .pf-media{grid-row:2 / 5}
-  .project[data-pl="7"] .pf-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  .project:is([data-pl="7"],[data-pl="10"]) .pf{grid-template-rows:auto 1fr auto auto 46px 70px}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-media{grid-row:2 / 5}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(90deg,rgba(6,9,16,.94) 0,rgba(6,9,16,.75) 38%,rgba(6,9,16,.1) 70%,transparent),linear-gradient(0deg,rgba(6,9,16,.85) 0,transparent 50%)}
-  .project[data-pl="7"] .pf-head{grid-column:2;grid-row:3;z-index:2;gap:8px;padding:0 34% 0 40px}
-  .project[data-pl="7"] .pf-sum{font-size:16px;line-height:1.5;color:#E3E7EE}
-  .project[data-pl="7"] .pf-facts{grid-column:2;grid-row:4;z-index:2;padding:12px 40px 40px}
-  .project[data-pl="7"] .pf-f-kind,.project[data-pl="7"] .pf-f-tech{display:none}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-head{grid-column:2;grid-row:3;z-index:2;gap:8px;padding:0 34% 0 40px}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-sum{font-size:16px;line-height:1.5;color:#E3E7EE}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-facts{grid-column:2;grid-row:4;z-index:2;padding:12px 40px 40px}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-f-kind,.project:is([data-pl="7"],[data-pl="10"]) .pf-f-tech{display:none}
   /* my part: an info card pinned to the wall */
-  .project[data-pl="7"] .pf-mine{grid-column:1;grid-row:2 / 5;align-self:center;position:relative;padding:0 18px 16px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 #112C3B}
-  .project[data-pl="7"] .pf-mine::before{content:"";position:absolute;left:50%;top:-11px;width:72px;height:20px;margin-left:-36px;background:rgba(255,236,170,.75);transform:rotate(-3deg)}
-  .project[data-pl="7"] .pf-mine .px{margin:0 -18px 4px;padding:8px 18px 6px;background:var(--gold);color:var(--ink);border-bottom:2px solid var(--ink)}
-  .project[data-pl="7"] .pf-mine p:not(.px),.project[data-pl="7"] .pf-mine ul{font-size:15px;line-height:1.5}
-  .project[data-pl="7"] .pf-mine ul{display:grid;gap:3px}
-  .project[data-pl="7"] .pf-mine li::before{color:#8A6D00}
-  .project[data-pl="7"] .pf-cta{grid-row:2 / 6}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine{grid-column:1;grid-row:2 / 5;align-self:center;position:relative;padding:0 18px 16px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 #112C3B}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine::before{content:"";position:absolute;left:50%;top:-11px;width:72px;height:20px;margin-left:-36px;background:rgba(255,236,170,.75);transform:rotate(-3deg)}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine .px{margin:0 -18px 4px;padding:8px 18px 6px;background:var(--gold);color:var(--ink);border-bottom:2px solid var(--ink)}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine p:not(.px),.project:is([data-pl="7"],[data-pl="10"]) .pf-mine ul{font-size:15px;line-height:1.5}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine ul{display:grid;gap:3px}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-mine li::before{color:#8A6D00}
+  .project:is([data-pl="7"],[data-pl="10"]) .pf-cta{grid-row:2 / 6}
+}
+
+/* 10 · like 7, but the remote stands on the left next to the note, and the TV, now the right-hand column,
+   gets the room the remote had: further right and larger */
+@media (min-width:761px){
+  .project[data-pl="10"] .pf{grid-template-columns:minmax(0,250px) 176px minmax(0,var(--tvw));column-gap:34px}
+  .project[data-pl="10"]{--tvw:calc((100svh - 290px) * 16 / 9)}
+  .project[data-pl="10"] :is(.pf-media,.pf-head,.pf-facts,.td-stand){grid-column:3}
+  .project[data-pl="10"] .pf-mine{grid-column:1;align-self:center}
+  .project[data-pl="10"] .pf-cta{grid-column:2}
 }
 
 /* 8 · ambilight: the TV shows only the picture; the wall of the dark room glows in the picture's colours
@@ -929,10 +830,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* 7 · 8 · 9 on short screens: a smaller remote (D-pad higher, slimmer keys), a smaller title,
    and my part as one flowing line of roles, so the side columns stay as tall as the TV */
 @media (min-width:761px) and (max-height:900px){
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-cta{padding:86px 14px 28px;gap:6px}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-cta::before{top:6px;transform:scale(.8);transform-origin:50% 0}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-cta .btn{padding:6px 6px;font-size:11.5px}
-  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"]) .pf-head h1{font-size:clamp(36px,3.8vw,56px)}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta{padding:86px 14px 28px;gap:6px}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta::before{top:6px;transform:scale(.8);transform-origin:50% 0}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-cta .btn{padding:6px 6px;font-size:11.5px}
+  .project:is([data-pl="7"],[data-pl="8"],[data-pl="9"],[data-pl="10"]) .pf-head h1{font-size:clamp(36px,3.8vw,56px)}
   .project:is([data-pl="8"],[data-pl="9"]) .pf-mine ul{display:flex;gap:2px 14px}
   .project:is([data-pl="8"],[data-pl="9"]) .pf-sum{font-size:15px}
   .project[data-pl="9"] .pf-head{padding-bottom:8px}
