@@ -718,7 +718,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-side{display:flex;flex-direction:column;gap:24px;min-width:0}
 .pf-mine{position:relative;padding:14px 14px 50px;border-radius:4px;box-shadow:5px 5px 0 var(--ink);
   background:radial-gradient(circle at 18% 22%,rgba(0,200,255,.35) 0 7%,transparent 28%),radial-gradient(circle at 78% 64%,rgba(0,200,255,.35) 0 9%,transparent 32%),
-    radial-gradient(circle at 40% 92%,rgba(0,200,255,.3) 0 5%,transparent 24%),radial-gradient(circle at 88% 10%,rgba(0,200,255,.3) 0 6%,transparent 24%),var(--blue-soft)}
+    radial-gradient(circle at 40% 92%,rgba(0,200,255,.3) 0 5%,transparent 24%),var(--blue-soft)}
 .pf-mine::before{content:"";position:absolute;z-index:2;left:50%;top:-11px;width:72px;height:20px;margin-left:-36px;background:rgba(244,247,251,.7);transform:rotate(-3deg)}
 .pf-mine-h,.pf-mf-h{color:var(--paper);text-transform:uppercase;letter-spacing:.02em;
   text-shadow:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink),2px 3px 0 var(--ink)}
