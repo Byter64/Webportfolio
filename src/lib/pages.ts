@@ -223,8 +223,8 @@ ${footer(t, rel, lang)}`;
         // ---- first screen: everything important without scrolling ----
         // A flat TV (the same .ftv as in the game room of the start page) shows the hero picture with a slim
         // streaming-style info on it: keywords, title, summary and one row of quick facts. Beside it the note
-        // "my contribution" and below it a TV remote; its keys are the project links, its other buttons
-        // switch the TV off, hide the info, mute, change the volume, or zap to the previous / next project.
+        // "my contribution" (styled as a game manual page) and below it a TV remote; its keys are the project
+        // links, its other buttons switch the TV off, hide the info, mute, change the volume and switch channels.
         const kwItems = keywordList(p).map(esc);
         const roleList = L(p.roles, lang);
         const mineText = L(p.contributions, lang);
@@ -238,19 +238,30 @@ ${footer(t, rel, lang)}`;
             ['team', t.team, `${pawns}<span>${esc(p.team === 1 ? t.solo : String(p.team))}</span>`],
             p.tech.length ? ['tech', t.tech, p.tech.map(esc).join(' · ')] : null,
         ].filter(Boolean);
-        const zap = p.visible && order.length > 1;
+        // TV channels: 1 is the project itself, 2–4 are old public-domain TV clips (Wikimedia Commons),
+        // every other number shows snow and "no signal". The clips are only loaded when their channel is chosen.
+        const channels = [
+            { src: '/assets/video/tv/apollo-11-moonwalk.webm', en: 'Apollo 11 · first steps on the Moon · NASA, 1969', de: 'Apollo 11 · erste Schritte auf dem Mond · NASA, 1969' },
+            { src: '/assets/video/tv/gillette-ad-1956.webm', en: 'TV commercial · Gillette Super-Speed · c. 1956', de: 'Fernsehwerbung · Gillette Super-Speed · um 1956' },
+            { src: '/assets/video/tv/feline-follies-1919.webm', en: 'Cartoon · Felix the Cat in “Feline Follies” · 1919', de: 'Zeichentrick · Felix the Cat in „Feline Follies“ · 1919' },
+        ];
+        const pd = de ? 'gemeinfrei · Wikimedia Commons' : 'public domain · Wikimedia Commons';
         const rcLabel = de
-            ? { power: 'Fernseher aus/an', info: 'Bildschirmtext aus/an', mute: 'Ton aus', up: 'Lauter', down: 'Leiser', next: 'Nächstes Projekt', prev: 'Vorheriges Projekt' }
-            : { power: 'TV off/on', info: 'Hide/show the on-screen info', mute: 'Mute', up: 'Volume up', down: 'Volume down', next: 'Next project', prev: 'Previous project' };
+            ? { power: 'Fernseher aus/an', info: 'Bildschirmtext aus/an', mute: 'Ton aus/an', up: 'Lauter', down: 'Leiser', chup: 'Nächster Sender', chdown: 'Vorheriger Sender', ch: 'Sender', color: 'Farbtaste' }
+            : { power: 'TV off/on', info: 'Hide/show the on-screen info', mute: 'Mute/unmute', up: 'Volume up', down: 'Volume down', chup: 'Next channel', chdown: 'Previous channel', ch: 'Channel', color: 'Colour key' };
         const remote = `<div class="pf-remote">
     <div class="rc-top"><button type="button" class="rc-b rc-power" data-rc="power" aria-label="${rcLabel.power}"></button><button type="button" class="rc-b rc-info" data-rc="info" aria-label="${rcLabel.info}">i</button><button type="button" class="rc-b rc-mute px" data-rc="mute" aria-label="${rcLabel.mute}">M</button></div>
+    <div class="rc-pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(n => `<button type="button" data-rc="ch" data-ch="${n}" aria-label="${rcLabel.ch} ${n}">${n}</button>`).join('')}</div>
     <div class="rc-rockers">
       <div class="rc-rock"><button type="button" data-rc="up" aria-label="${rcLabel.up}">+</button><span class="px" aria-hidden="true">Vol</span><button type="button" data-rc="down" aria-label="${rcLabel.down}">−</button></div>
-      ${zap ? `<div class="rc-rock"><a href="${next.id}.html" aria-label="${rcLabel.next}: ${esc(next.title)}">▲</a><span class="px" aria-hidden="true">CH</span><a href="${prev.id}.html" aria-label="${rcLabel.prev}: ${esc(prev.title)}">▼</a></div>` : ''}
+      <div class="rc-rock"><button type="button" data-rc="chup" aria-label="${rcLabel.chup}">▲</button><span class="px" aria-hidden="true">CH</span><button type="button" data-rc="chdown" aria-label="${rcLabel.chdown}">▼</button></div>
     </div>
+    <div class="rc-colors" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     ${links ? `<div class="pf-cta">${links}</div>` : ''}
     <span class="rc-logo px" aria-hidden="true">YS</span>
   </div>`;
+        // the note as a page of an old game manual, with a page number at the bottom
+        const manualPage = 2 * (Math.max(0, order.indexOf(p.id)) + 2) + 1;
         const first = `<section class="pf" aria-labelledby="pf-title">
   <a class="back px pf-back" href="${homeLang}#shelf"><span class="ar">←</span> ${t.back}</a>
   <div class="pf-tv ftv">
@@ -264,12 +275,15 @@ ${footer(t, rel, lang)}`;
         </header>
         <dl class="pf-facts">${facts.map(([key, label, v]) => `<div class="pf-f-${key}"><dt class="px">${label}</dt><dd>${v}</dd></div>`).join('')}</dl>
       </div>
+      ${channels.map((ch, n) => `<div class="pf-chan" data-ch="${n + 2}" data-src="${ch.src}" hidden><p class="pf-chan-cap">${esc(ch[de ? 'de' : 'en'])} <span>(${pd})</span></p></div>`).join('')}
+      <div class="pf-nosig" hidden><span class="px">${de ? 'Kein Signal' : 'No signal'}</span></div>
+      <div class="pf-static" aria-hidden="true"></div>
       <div class="pf-msg" aria-live="polite"></div>
     </div>
     <span class="ftv-led" aria-hidden="true"></span><span class="ftv-foot" aria-hidden="true"></span>
   </div>
   <div class="pf-side">
-    <div class="pf-mine"><p class="px">${myPart}</p>${mineText ? `<p>${esc(mineText)}</p>` : `<ul>${roleList.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`}</div>
+    <div class="pf-mine"><p class="px">${myPart}</p>${mineText ? `<p>${esc(mineText)}</p>` : `<ul>${roleList.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`}<span class="pf-page" aria-hidden="true">– ${manualPage} –</span></div>
     ${remote}
   </div>
 </section>`;
