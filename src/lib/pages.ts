@@ -258,8 +258,7 @@ ${footer(t, rel, lang)}`;
     ${links ? `<div class="pf-cta">${links}</div>` : ''}
     <span class="rc-logo px" aria-hidden="true">YS</span>
   </div>`;
-        // the note as a page of an old game manual, with a page number at the bottom
-        const manualPage = 2 * (Math.max(0, order.indexOf(p.id)) + 2) + 1;
+        // the note as a page of an old game manual, with the page number 1 at the bottom
         const first = `<section class="pf" aria-labelledby="pf-title">
   <a class="back px pf-back" href="${homeLang}#shelf"><span class="ar">←</span> ${t.back}</a>
   <div class="pf-tv ftv">
@@ -283,7 +282,7 @@ ${footer(t, rel, lang)}`;
   <div class="pf-side">
     ${mineFields.length ? `<div class="pf-mine"><h2 class="pf-mine-h">${myPart}</h2>
       <ul class="pf-mf" data-n="${mineFields.length}">${mineFields.map((f, i) => `<li><span class="pf-mf-h"><b class="pf-key k-${keys[i]}" aria-hidden="true">${keys[i]}</b>${esc(f.h)}</span>${f.t ? `<span class="pf-mf-box">${esc(f.t)}</span>` : ''}</li>`).join('')}</ul>
-      <span class="pf-page" aria-hidden="true">${manualPage}</span></div>` : ''}
+      <span class="pf-page" aria-hidden="true">1</span></div>` : ''}
     ${remote}
   </div>
 </section>`;

@@ -711,7 +711,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-tv.off :is(.pf-shot,.pf-osd,.pf-msg){opacity:0}
 .pf-tv.off .ftv-led{background:#D62828;box-shadow:0 0 5px #D62828}
 
-/* my contribution: a page in the style of the Super Mario 64 DS manual, taped to the wall, in the site's colours:
+/* my contribution: a page in the style of the Super Mario 64 DS manual, on the wall, in the site's colours:
    only colours of PortfolioPalette.gpl: a mottled soft blue page (the palette's Unterakzent blue, lighter than the wall), a big outlined title, then the fields in two columns like the manual's button boxes: a chunky white
    heading with a controller button badge sits on the top edge of a pale green rounded box holding one sentence.
    The boxes sit slightly askew and wiggle when pointed at; the page number sits in a light green semicircle. */
@@ -719,7 +719,6 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-mine{position:relative;padding:14px 14px 50px;border-radius:4px;box-shadow:5px 5px 0 var(--ink);
   background:radial-gradient(circle at 18% 22%,rgba(0,200,255,.35) 0 7%,transparent 28%),radial-gradient(circle at 78% 64%,rgba(0,200,255,.35) 0 9%,transparent 32%),
     radial-gradient(circle at 40% 92%,rgba(0,200,255,.3) 0 5%,transparent 24%),var(--blue-soft)}
-.pf-mine::before{content:"";position:absolute;z-index:2;left:50%;top:-11px;width:72px;height:20px;margin-left:-36px;background:rgba(244,247,251,.7);transform:rotate(-3deg)}
 .pf-mine-h,.pf-mf-h{color:var(--paper);text-transform:uppercase;letter-spacing:.02em;
   text-shadow:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink),2px 3px 0 var(--ink)}
 .pf-mine-h{margin:2px 0 16px 4px;font:700 22px/1 var(--f-display);color:var(--ink);text-shadow:-1.5px -1.5px 0 var(--paper),1.5px -1.5px 0 var(--paper),-1.5px 1.5px 0 var(--paper),1.5px 1.5px 0 var(--paper),2px 3px 0 var(--paper);transform:rotate(-2deg);transform-origin:left}
