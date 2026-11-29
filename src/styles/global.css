@@ -778,7 +778,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf{--side:max(30px,calc(50vw - 900px));--tvw:calc((100svh - 287px) * 16 / 9 + 20px);
     position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 61px);
     padding:20px var(--side) 0;border-bottom:2px solid var(--ink);column-gap:44px;row-gap:0;justify-content:center;
-    grid-template-columns:minmax(0,370px) minmax(0,var(--tvw));grid-template-rows:auto 1fr 70px;grid-template-areas:"back back" "side tv" "desk desk";
+    grid-template-columns:minmax(0,var(--tvw)) minmax(0,370px);grid-template-rows:auto 1fr 70px;grid-template-areas:"back back" "tv side" "desk desk";
     background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
   /* the desk reaches from one edge of the window to the other (outside the grid, which is centred) */
   .pf::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:70px;background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
@@ -803,7 +803,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 @media (min-width:761px) and (max-height:900px){
   /* the TV is limited by the height here, so the side column can be wider: the note needs fewer lines.
      The remote stands further forward on the desk. */
-  .pf{grid-template-columns:minmax(0,370px) minmax(0,var(--tvw))}
+  .pf{grid-template-columns:minmax(0,var(--tvw)) minmax(0,370px)}
   .pf-remote{gap:6px;padding:12px 14px 20px;margin-bottom:-62px;zoom:.88}
   .rc-b{width:26px;height:26px}.rc-power{width:30px;height:30px}
   .rc-rock button,.rc-rock a{height:23px}
