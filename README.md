@@ -19,6 +19,15 @@ Für normale Inhaltsänderungen die Einrichtung überspringen:
 
 **Veröffentlicht wird anschließend der Inhalt des Ordners `site/`.** Das Speichern im Editor allein veröffentlicht noch nichts. Git-Commits und Veröffentlichung erfolgen separat.
 
+### Rückgängig und Wiederholen
+
+Jede gespeicherte Änderung im Editor wird festgehalten: Texte, Einstellungen, neue und gelöschte Projekte, Medien und hochgeladene Dateien (alles in `content/` und `public/assets`). Mit **Strg+Z** machst du die letzte gespeicherte Änderung rückgängig, mit **Strg+Y** (oder Strg+Umschalt+Z) stellst du sie wieder her. Dasselbe geht über die Leiste unten links, die auch zeigt, was zuletzt geändert wurde. Nach dem Schritt lädt der Editor die Seite neu.
+
+- Steht der Cursor in einem Textfeld, machen Strg+Z/Strg+Y wie gewohnt nur das Tippen in diesem Feld rückgängig.
+- Hat das offene Formular ungespeicherte Änderungen („Unsaved“), wird der Verlauf nicht angefasst. Erst speichern oder verwerfen.
+- Speicherst du nach einem Rückgängig etwas Neues, entfallen die Wiederholen-Schritte, wie in anderen Programmen.
+- Der Verlauf (bis zu 300 Schritte) liegt in `.astro/editor-history` und bleibt auch nach einem Neustart des Editors erhalten. Änderungen, die ohne laufenden Editor gemacht wurden, werden beim nächsten Start als eigener Schritt aufgenommen.
+
 ## Projekte und Medien
 
 Unter **Projektübersicht** Projekte anhand des Coverbilds auswählen oder neu anlegen. Die Kennung ist dauerhaft und unabhängig vom sichtbaren Namen. Bestehende Kennungen nicht ändern. „Reihenfolge“ sortiert aufsteigend: kleinere Zahlen erscheinen zuerst, bei Gleichstand nach Kennung. „Versteckt“ entfernt das Projekt aus Regal, Belegen und XP; beide Direktlinks bleiben erreichbar und erhalten `noindex`. Löschen entfernt auch die Seiten. Ausblenden ist kein Zugriffsschutz. Ein Projekt-Achievement wird nur bei Bedarf aktiviert; sein Zeichen kann ein einzelnes Symbol oder Emoji sein.

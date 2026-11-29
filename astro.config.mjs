@@ -1,7 +1,9 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
+import path from 'node:path';
 import { mediaOverviewRedirect, projectOverviewRedirect } from './src/editor/routes';
+import { createHistory } from './src/editor/history';
 export default defineConfig({
     output: 'static',
     outDir: './site',
@@ -16,6 +18,74 @@ export default defineConfig({
                 injectRoute({ pattern: '/api/editor-media', entrypoint: './src/editor/media-endpoint.ts', prerender: false });
                 injectRoute({ pattern: '/api/editor-projects', entrypoint: './src/editor/project-endpoint.ts', prerender: false });
                 updateConfig({ vite: { plugins: [{
+                    name: 'editor-history',
+                    configureServer(server) {
+                        // Ctrl+Z / Ctrl+Y in the editor: Keystatic's page takes no Astro page scripts, so the script tag is
+                        // appended to the HTML of the /keystatic pages here
+                        server.middlewares.use((request, response, next) => {
+                            if (!/^\/keystatic(\/|\?|$)/.test(request.url || '')) return next();
+                            let html = false;
+                            const writeHead = response.writeHead;
+                            response.writeHead = function (status, ...rest) {
+                                const headers = rest.find(item => item && typeof item === 'object' && !Array.isArray(item));
+                                for (const key of Object.keys(headers || {})) {
+                                    if (key.toLowerCase() === 'content-type' && String(headers[key]).includes('text/html')) html = true;
+                                    if (key.toLowerCase() === 'content-length') delete headers[key];
+                                }
+                                if (String(this.getHeader('content-type') || '').includes('text/html')) html = true;
+                                if (html) this.removeHeader('content-length');
+                                return writeHead.call(this, status, ...rest);
+                            };
+                            const end = response.end;
+                            response.end = function (chunk, ...rest) {
+                                if (!html && !this.headersSent && String(this.getHeader('content-type') || '').includes('text/html')) {
+                                    html = true;
+                                    this.removeHeader('content-length');
+                                }
+                                if (html) {
+                                    if (typeof chunk === 'function') { rest.unshift(chunk); chunk = undefined; }
+                                    if (chunk != null) this.write(chunk, ...rest.filter(item => typeof item === 'string'));
+                                    chunk = '<script type="module" src="/src/editor/history-client.js"></script>';
+                                    rest = rest.filter(item => typeof item === 'function');
+                                }
+                                return end.call(this, chunk, ...rest);
+                            };
+                            next();
+                        });
+                        // every saved change in content/ and public/assets becomes an undo step
+                        const history = createHistory({ root: process.cwd(), dirs: ['content', 'public/assets'], store: '.astro/editor-history' });
+                        let timer = null;
+                        server.watcher.add(['content', 'public/assets']);
+                        server.watcher.on('all', (_event, file) => {
+                            const rel = path.relative(process.cwd(), file).replaceAll('\\', '/');
+                            if (!/^(content|public\/assets)\//.test(rel)) return;
+                            clearTimeout(timer);
+                            timer = setTimeout(() => { try { history.capture(); } catch (error) { console.error('[editor-history]', error); } }, 700);
+                        });
+                        server.middlewares.use('/api/editor-history', (request, response) => {
+                            const send = (status, body) => {
+                                response.statusCode = status;
+                                response.setHeader('Content-Type', 'application/json; charset=utf-8');
+                                response.setHeader('Cache-Control', 'no-store');
+                                response.end(JSON.stringify(body));
+                            };
+                            const step = (request.url || '/').split('?')[0].replace(/\/$/, '');
+                            if (request.method === 'GET' && step === '') return send(200, history.state());
+                            if (request.method !== 'POST' || !['/undo', '/redo'].includes(step)) return send(404, { error: 'not found' });
+                            // only the editor page itself may change files
+                            const origin = request.headers.origin;
+                            if (origin && new URL(origin).host !== request.headers.host) return send(403, { error: 'forbidden' });
+                            clearTimeout(timer);
+                            try {
+                                const done = step === '/undo' ? history.undo() : history.redo();
+                                send(200, { done, state: history.state() });
+                            } catch (error) {
+                                console.error('[editor-history]', error);
+                                send(500, { error: String(error) });
+                            }
+                        });
+                    },
+                }, {
                     name: 'retired-media-list',
                     configureServer(server) {
                         server.middlewares.use((request, response, next) => {
