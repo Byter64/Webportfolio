@@ -123,3 +123,17 @@ test('all pages, no featured section, one and zero projects', async () => {
     c.active = [c.projects[1]];
     assert.ok(!createPages(c, 'en').projectPage(c.projects[1]).includes('class="pager"'));
 });
+test('a new project page shows the console and title accent of its cartridge type', async () => {
+    const c = await loadContent();
+    const base = c.projects.find(p => p.id === 'wuehans');
+    for (const type of ['n64', 'gba', 'ds']) {
+        const project = { ...base, id: 'new-' + type, key: 'new-' + type, name: 'New ' + type, cartridgeType: type };
+        const pages = createPages({ ...c, projects: [...c.projects, project], active: [...c.active, project] }, 'de');
+        const page = pages.projectPage(project);
+        assert.ok(page.includes(`<main id="main" class="project" data-tier="${type}">`), type + ': Akzentfarbe');
+        const consoles = page.match(/class="room-con rc-(\w+)"/g) || [];
+        assert.deepEqual(consoles, [`class="room-con rc-${type}"`], type + ': Konsole neben dem Fernseher');
+        assert.ok(!page.includes('data-room-con'), type + ': keine Einschub-Animation auf der Projektseite');
+        assert.ok(page.includes('<span class="pf-page" aria-hidden="true">1</span>') || !page.includes('pf-mine'), type + ': Seitenzahl 1');
+    }
+});
