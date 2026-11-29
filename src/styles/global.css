@@ -708,19 +708,23 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-tv.off :is(.pf-shot,.pf-osd,.pf-msg){opacity:0}
 .pf-tv.off .ftv-led{background:#D62828;box-shadow:0 0 5px #D62828}
 
-/* my contribution: a page from an old game manual, taped to the wall. Cream paper in a black frame with a
-   thin inner line, the heading in a slanted black banner with a red stripe, red arrow bullets, a page number */
+/* my contribution: a page from the Super Mario 64 DS manual, taped to the wall. Mottled grass-green page,
+   a chunky white heading with a dark outline sitting on the top edge of a pale green rounded box, small green
+   squares as bullets, dark grey sans-serif text, the page number in a light green semicircle with a white rim */
 .pf-side{display:flex;flex-direction:column;gap:24px;min-width:0}
-.pf-mine{position:relative;display:grid;gap:10px;padding:14px 16px 30px;background:#FFFDF4;color:#1B1B1B;border:3px solid #1B1B1B;border-radius:4px;
-  box-shadow:5px 5px 0 #112C3B,inset 0 0 0 4px #FFFDF4,inset 0 0 0 5px #1B1B1B}
-.pf-mine::before{content:"";position:absolute;left:50%;top:-11px;width:72px;height:20px;margin-left:-36px;background:rgba(255,236,170,.75);transform:rotate(-3deg)}
-.pf-mine .px{justify-self:start;margin:0 0 2px -4px;padding:5px 14px 5px 10px;background:#1B1B1B;color:#fff;border-left:6px solid #E4000F;
-  font:italic 700 15px/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-.pf-mine p:not(.px),.pf-mine ul{font-size:15px;line-height:1.5}
-.pf-mine ul{display:grid;gap:4px;list-style:none;margin:0;padding:0}
-.pf-mine li{position:relative;padding-left:18px}
-.pf-mine li::before{content:"";position:absolute;left:2px;top:.52em;border:5px solid transparent;border-left:7px solid #E4000F;border-right:0}
-.pf-page{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:italic 600 12px/1 var(--f-display);color:#55524A;letter-spacing:.1em}
+.pf-mine{position:relative;display:grid;padding:16px 14px 46px;border-radius:3px;box-shadow:5px 5px 0 #112C3B;
+  background:radial-gradient(circle at 18% 22%,#6DB24A 0 8%,transparent 30%),radial-gradient(circle at 78% 64%,#4F9A34 0 10%,transparent 34%),
+    radial-gradient(circle at 40% 90%,#69AE45 0 6%,transparent 28%),radial-gradient(circle at 85% 12%,#5AA53D 0 7%,transparent 26%),#5EA83F}
+.pf-mine::before{content:"";position:absolute;z-index:2;left:50%;top:-11px;width:72px;height:20px;margin-left:-36px;background:rgba(255,236,170,.75);transform:rotate(-3deg)}
+.pf-mine-h{position:relative;z-index:1;margin:0 0 -9px 8px;font:700 19px/1 var(--f-display);color:#fff;text-transform:uppercase;letter-spacing:.02em;
+  text-shadow:-1.5px -1.5px 0 #1E3A12,1.5px -1.5px 0 #1E3A12,-1.5px 1.5px 0 #1E3A12,1.5px 1.5px 0 #1E3A12,2px 3px 0 #1E3A12}
+.pf-mine-box{padding:14px 12px 10px;background:#DCEBC6;border:2px solid #EEF6E2;border-radius:10px;color:#2A2A2A}
+.pf-mine-box p,.pf-mine-box ul{font-size:15px;line-height:1.45}
+.pf-mine-box ul{display:grid;gap:2px;list-style:none;margin:0;padding:0}
+.pf-mine-box li{position:relative;padding-left:22px}
+.pf-mine-box li::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:11px;background:#1E9A4E}
+.pf-page{position:absolute;left:50%;bottom:-3px;width:64px;height:34px;margin-left:-32px;padding-top:6px;text-align:center;background:#8CC63F;border:3px solid #fff;border-bottom:0;
+  border-radius:34px 34px 0 0;font:700 15px/1 var(--f-display);color:#1B1B1B}
 
 /* the remote: power, info and mute on top, volume and channel rockers, the links as rubber keys */
 .pf-remote{position:relative;align-self:center;width:min(100%,226px);display:grid;gap:13px;padding:18px 16px 28px;background:#2B3036;border:2px solid var(--ink);border-radius:42px 42px 28px 28px;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
@@ -784,13 +788,15 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   /* the TV is limited by the height here, so the side column can be wider: the note needs fewer lines.
      The remote stands further forward on the desk. */
   .pf{grid-template-columns:minmax(0,300px) minmax(0,var(--tvw))}
-  .pf-remote{gap:6px;padding:12px 14px 20px;margin-bottom:-56px}
+  .pf-remote{gap:6px;padding:12px 14px 20px;margin-bottom:-62px}
   .rc-b{width:26px;height:26px}.rc-power{width:30px;height:30px}
   .rc-rock button,.rc-rock a{height:23px}
   .rc-pad{gap:4px 10px}.rc-pad button{height:19px;font-size:11px;box-shadow:0 2px 0 #15181B}
   .rc-colors i{height:7px}
-  .pf-mine{padding-bottom:32px}
   .pf-remote .btn{padding:5px 4px;font-size:11px}
-  .pf-mine p:not(.px),.pf-mine ul{font-size:13.5px;line-height:1.45}
+  .pf-mine-box p,.pf-mine-box ul{font-size:13px;line-height:1.38}
+  .pf-mine{padding:14px 12px 34px}
+  .pf-mine-box{padding:12px 10px 8px}
+  .pf-page{width:50px;height:27px;margin-left:-25px;padding-top:5px;font-size:13px}
   .pf-side{gap:14px;padding-top:10px}
 }

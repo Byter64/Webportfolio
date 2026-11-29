@@ -278,7 +278,7 @@ ${footer(t, rel, lang)}`;
     <span class="ftv-led" aria-hidden="true"></span><span class="ftv-foot" aria-hidden="true"></span>
   </div>
   <div class="pf-side">
-    <div class="pf-mine"><p class="px">${myPart}</p>${mineText ? `<p>${esc(mineText)}</p>` : `<ul>${roleList.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`}<span class="pf-page" aria-hidden="true">– ${manualPage} –</span></div>
+    <div class="pf-mine"><p class="pf-mine-h">${myPart}</p><div class="pf-mine-box">${mineText ? `<p>${esc(mineText)}</p>` : `<ul>${roleList.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`}</div><span class="pf-page" aria-hidden="true">${manualPage}</span></div>
     ${remote}
   </div>
 </section>`;
