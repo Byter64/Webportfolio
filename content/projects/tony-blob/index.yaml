@@ -1,9 +1,10 @@
 key: tony-blob
 name: Tony Blob's Pro Bouncer
+title: {}
 hidden: false
 order: 20
 cartridgeType: n64
-year: "2023"
+year: '2023'
 time:
   en: 2 weeks
   de: 2 Wochen
@@ -11,19 +12,13 @@ team: 2
 kind:
   en: Unity · IGU Summer Jam 2023 · Theme “Change”
   de: Unity · IGU Summer Jam 2023 · Thema „Change“
+keywords:
+  en: Gameplay Prototype with scripting Language
+  de: Spielprototyp mit Skriptsprache
 tech:
   - Unity
   - C#
   - Reaper
-keywords:
-  en: |-
-    Unity
-    C#
-    Reaper
-  de: |-
-    Unity
-    C#
-    Reaper
 roles:
   en:
     - Player movement
@@ -36,15 +31,19 @@ roles:
     - Design
     - Musik
 summary:
-  en: Bounce through a toy-box sandbox and finish more tasks than you have time
+  en: >-
+    Bounce through a toy-box sandbox and finish more tasks than you have time
     for. The tasks reshuffle every minute.
-  de: Durch einen Sandkasten im Spielzeugformat hüpfen und mehr Aufgaben
+  de: >-
+    Durch einen Sandkasten im Spielzeugformat hüpfen und mehr Aufgaben
     erledigen, als Zeit ist. Jede Minute wechseln die Aufgaben.
 credits:
-  en: "Programming & design: Yannik Stamm & Miklas Neely · Music: Yannik Stamm ·
-    Art: Miklas Neely"
-  de: "Programmierung & Design: Yannik Stamm & Miklas Neely · Musik: Yannik Stamm
-    · Art: Miklas Neely"
+  en: >-
+    Programming & design: Yannik Stamm & Miklas Neely · Music: Yannik Stamm ·
+    Art: Miklas Neely
+  de: >-
+    Programmierung & Design: Yannik Stamm & Miklas Neely · Musik: Yannik Stamm ·
+    Art: Miklas Neely
 sections:
   - key: section-1
     heading:
@@ -65,15 +64,18 @@ sections:
 cover: tony-title
 hero: tonyblob-showreel
 heroCaption:
-  en: "Showcase capture: camera and route in most shots are scripted with a custom
-    mod; the cannon shot uses the game’s real physics."
-  de: "Showcase-Aufnahmen: Kamera und Route sind in den meisten Szenen per eigenem
-    Mod gescriptet, die Kanonen-Szene nutzt die echte Spielphysik."
+  en: >-
+    Showcase capture: camera and route in most shots are scripted with a custom
+    mod; the cannon shot uses the game’s real physics.
+  de: >-
+    Showcase-Aufnahmen: Kamera und Route sind in den meisten Szenen per eigenem
+    Mod gescriptet, die Kanonen-Szene nutzt die echte Spielphysik.
+heroPoster: tony-orbit
 gallery:
   - media: tony-orbit
     caption:
-      en: "The sandbox: a chain-link pen in an oversized living room."
-      de: "Der Sandkasten: ein Drahtgehege in einem riesigen Wohnzimmer."
+      en: 'The sandbox: a chain-link pen in an oversized living room.'
+      de: 'Der Sandkasten: ein Drahtgehege in einem riesigen Wohnzimmer.'
   - media: tony-slowmo
     caption:
       en: Squash and stretch in slow motion.
@@ -114,4 +116,28 @@ badge:
     hint:
       en: Open Tony Blob’s Pro Bouncer
       de: Tony Blob’s Pro Bouncer öffnen
-heroPoster: tony-orbit
+contributions:
+  - title:
+      en: "Movement"
+      de: "Bewegung"
+    text:
+      en: "Programmed how Tony moves, jumps and bounces."
+      de: "Programmiert, wie Tony läuft, springt und hüpft."
+  - title:
+      en: "Bounce"
+      de: "Hüpfen"
+    text:
+      en: "Let go of Shift right after a bounce to fly higher."
+      de: "Shift direkt nach dem Aufprall loslassen, um höher zu fliegen."
+  - title:
+      en: "Design"
+      de: "Design"
+    text:
+      en: "Sixty seconds, three tasks, never enough time."
+      de: "Sechzig Sekunden, drei Aufgaben, nie genug Zeit."
+  - title:
+      en: "Music"
+      de: "Musik"
+    text:
+      en: "Made the music."
+      de: "Die Musik gemacht."
