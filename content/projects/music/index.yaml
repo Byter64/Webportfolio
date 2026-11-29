@@ -85,3 +85,16 @@ badge:
     hint:
       en: Open the Music cartridge
       de: Das Musikmodul öffnen
+contributions:
+  - title:
+      en: "Composing"
+      de: "Komposition"
+    text:
+      en: "Music in the style of video games, mostly for games."
+      de: "Musik im Stil von Videospielen, meist für Spiele."
+  - title:
+      en: "Arranging"
+      de: "Arrangements"
+    text:
+      en: "Orchestral and piano arrangements of game music."
+      de: "Orchester- und Klavierarrangements von Spielemusik."

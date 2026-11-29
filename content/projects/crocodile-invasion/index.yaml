@@ -97,3 +97,28 @@ links:
     primary: false
 badge:
   discriminant: false
+contributions:
+  - title:
+      en: "Solo"
+      de: "Solo"
+    text:
+      en: "Made the whole game alone, engine included."
+      de: "Das ganze Spiel allein gemacht, Engine inklusive."
+  - title:
+      en: "Engine"
+      de: "Engine"
+    text:
+      en: "My own C++ engine with ECS, glTF, audio and A* pathfinding."
+      de: "Eigene C++-Engine mit ECS, glTF, Audio und A*-Wegfindung."
+  - title:
+      en: "Enemies"
+      de: "Gegner"
+    text:
+      en: "Four enemies, each beaten with a different trick."
+      de: "Vier Gegner, jeder mit einem anderen Trick zu besiegen."
+  - title:
+      en: "Levels"
+      de: "Levels"
+    text:
+      en: "A level is just a PNG and a tiny spawn script."
+      de: "Ein Level ist nur ein PNG und ein kleines Spawn-Skript."

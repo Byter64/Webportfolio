@@ -56,3 +56,16 @@ links:
     primary: true
 badge:
   discriminant: false
+contributions:
+  - title:
+      en: "Design"
+      de: "Design"
+    text:
+      en: "Co-designed the gameplay loop."
+      de: "Den Spielablauf mitentworfen."
+  - title:
+      en: "Code"
+      de: "Code"
+    text:
+      en: "Did all of the Unity work and programming."
+      de: "Die ganze Unity-Arbeit und Programmierung gemacht."

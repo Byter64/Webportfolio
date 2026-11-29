@@ -35,7 +35,10 @@ export default config({
                 roles: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Rollen' }),
                 summary: localized('Zusammenfassung', true),
                 // shown as "My part" on the first screen of the project page; empty = the role list is shown instead
-                contributions: localized('Mein Beitrag (höchstens 3 Sätze; leer = Rollenliste)'),
+                // "my contribution" on the project page: a few fields like the boxes of a game manual page
+                contributions: fields.array(fields.object({ title: localized('Überschrift (ein, zwei Wörter)'), text: localized('Ein Satz') }), {
+                    label: 'Mein Beitrag (je Feld eine kurze Überschrift und ein Satz; leer = Rollenliste)',
+                    itemLabel: p => p.fields.title.fields.de.value.trim() || p.fields.title.fields.en.value.trim() || 'Neues Feld' }),
                 credits: localized('Credits'),
                 sections: fields.array(fields.object({ key: text('Abschnitt-ID', true), heading: localized('Überschrift', true), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
                 cover: relation('Coverbild'), hero: relation('Hero (Bild oder Video)'), heroCaption: localized('Hero-Bildunterschrift'),

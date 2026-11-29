@@ -85,3 +85,28 @@ links:
     primary: false
 badge:
   discriminant: false
+contributions:
+  - title:
+      en: "Character"
+      de: "Figur"
+    text:
+      en: "Walk, climb, glide and possess: four states that hand over cleanly."
+      de: "Laufen, klettern, gleiten, besetzen: vier sauber verknüpfte Zustände."
+  - title:
+      en: "Inventory"
+      de: "Inventar"
+    text:
+      en: "Built the inventory."
+      de: "Das Inventar gebaut."
+  - title:
+      en: "Music"
+      de: "Musik"
+    text:
+      en: "Composed the music."
+      de: "Die Musik komponiert."
+  - title:
+      en: "Mentoring"
+      de: "Betreuung"
+    text:
+      en: "Reviewed a teammate’s dialogue parser and helped fit it into the game."
+      de: "Den Dialog-Parser eines Teammitglieds betreut und mit eingebaut."

@@ -183,3 +183,28 @@ badge:
     hint:
       en: Open wueHans
       de: wueHans öffnen
+contributions:
+  - title:
+      en: "Lead"
+      de: "Leitung"
+    text:
+      en: "Led the team of three and wrote about 590 of the 718 commits."
+      de: "Das Dreierteam geleitet und rund 590 der 718 Commits geschrieben."
+  - title:
+      en: "GPU"
+      de: "GPU"
+    text:
+      en: "A sprite blitter with scaling, mirroring and colour tables."
+      de: "Ein Sprite-Blitter mit Skalierung, Spiegelung und Farbtabellen."
+  - title:
+      en: "Audio"
+      de: "Audio"
+    text:
+      en: "Eight sample channels with stereo pairs and loops."
+      de: "Acht Sample-Kanäle mit Stereopaaren und Schleifen."
+  - title:
+      en: "Bootloader"
+      de: "Bootloader"
+    text:
+      en: "Loads games from the SD card and starts them."
+      de: "Lädt Spiele von der SD-Karte und startet sie."

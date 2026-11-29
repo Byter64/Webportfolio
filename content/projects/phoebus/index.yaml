@@ -65,3 +65,28 @@ links:
     primary: true
 badge:
   discriminant: false
+contributions:
+  - title:
+      en: "Idea"
+      de: "Idee"
+    text:
+      en: "You are the planned obsolescence of light bulbs."
+      de: "Du bist der geplante Verschleiß der Glühbirnen."
+  - title:
+      en: "Loop"
+      de: "Spielablauf"
+    text:
+      en: "Pick a window, shoot the bulb, cash in."
+      de: "Fenster wählen, Birne abschießen, kassieren."
+  - title:
+      en: "Controls"
+      de: "Steuerung"
+    text:
+      en: "Built the controls."
+      de: "Die Steuerung gebaut."
+  - title:
+      en: "Visuals"
+      de: "Grafik"
+    text:
+      en: "Made some of the visuals, like the windows and the car."
+      de: "Einige Grafiken gemacht, etwa die Fenster und das Auto."

@@ -78,3 +78,28 @@ links:
     primary: false
 badge:
   discriminant: false
+contributions:
+  - title:
+      en: "Puzzles"
+      de: "Rätsel"
+    text:
+      en: "Made the jam theme the goal: the ant has to get home."
+      de: "Das Jam-Thema wurde zum Ziel: Die Ameise muss nach Hause."
+  - title:
+      en: "Paper"
+      de: "Papier"
+    text:
+      en: "Tried every level idea on paper before building it."
+      de: "Jede Levelidee erst auf Papier ausprobiert, dann gebaut."
+  - title:
+      en: "Levels"
+      de: "Levels"
+    text:
+      en: "Tuned each level to the right number of pieces."
+      de: "Jedes Level auf die richtige Zahl an Teilen abgestimmt."
+  - title:
+      en: "Code"
+      de: "Code"
+    text:
+      en: "Programmed it in Unity during the 48-hour jam."
+      de: "Im 48-Stunden-Jam in Unity programmiert."

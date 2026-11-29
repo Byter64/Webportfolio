@@ -227,7 +227,11 @@ ${footer(t, rel, lang)}`;
         // links, its other buttons switch the TV off, hide the info, mute, change the volume and switch channels.
         const kwItems = keywordList(p).map(esc);
         const roleList = L(p.roles, lang);
-        const mineText = L(p.contributions, lang);
+        // my contribution: a few fields (short heading + one sentence) like the boxes of a game manual page;
+        // without fields the roles become the headings. Each field gets a controller button as a badge.
+        const mineFields = (p.contributions?.length ? p.contributions.map(f => ({ h: L(f.title, lang), t: L(f.text, lang) })) : roleList.map(r => ({ h: r, t: '' })))
+            .filter(f => f.h || f.t);
+        const keys = ['A', 'B', 'X', 'Y', 'L', 'R'];
         const de = lang === 'de';
         const myPart = de ? 'Mein Beitrag' : 'My contribution';
         const pawns = `<span class="pf-pawns" aria-hidden="true">${'<i></i>'.repeat(Math.min(p.team, 8))}</span>`;
@@ -278,7 +282,9 @@ ${footer(t, rel, lang)}`;
     <span class="ftv-led" aria-hidden="true"></span><span class="ftv-foot" aria-hidden="true"></span>
   </div>
   <div class="pf-side">
-    <div class="pf-mine"><p class="pf-mine-h">${myPart}</p><div class="pf-mine-box">${mineText ? `<p>${esc(mineText)}</p>` : `<ul>${roleList.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`}</div><span class="pf-page" aria-hidden="true">${manualPage}</span></div>
+    <div class="pf-mine"><h2 class="pf-mine-h">${myPart}</h2>
+      <ul class="pf-mf">${mineFields.map((f, i) => `<li><span class="pf-mf-h"><b class="pf-key k-${keys[i % keys.length]}" aria-hidden="true">${keys[i % keys.length]}</b>${esc(f.h)}</span><span class="pf-mf-box">${esc(f.t)}</span></li>`).join('')}</ul>
+      <span class="pf-page" aria-hidden="true">${manualPage}</span></div>
     ${remote}
   </div>
 </section>`;
