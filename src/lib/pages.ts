@@ -226,12 +226,11 @@ ${footer(t, rel, lang)}`;
         // "my contribution" (styled as a game manual page) and below it a TV remote; its keys are the project
         // links, its other buttons switch the TV off, hide the info, mute, change the volume and switch channels.
         const kwItems = keywordList(p).map(esc);
-        const roleList = L(p.roles, lang);
-        // my contribution: a few fields (short heading + one sentence) like the boxes of a game manual page;
-        // without fields the roles become the headings. Each field gets a controller button as a badge.
-        const mineFields = (p.contributions?.length ? p.contributions.map(f => ({ h: L(f.title, lang), t: L(f.text, lang) })) : roleList.map(r => ({ h: r, t: '' })))
-            .filter(f => f.h || f.t);
-        const keys = ['A', 'B', 'X', 'Y', 'L', 'R'];
+        // my contribution: up to 4 fields (short heading + one sentence) like the boxes of a game manual page,
+        // exactly the ones filled in in Keystatic; without any the note is left out. Each field gets a controller
+        // button as a badge.
+        const mineFields = (p.contributions || []).map(f => ({ h: L(f.title, lang), t: L(f.text, lang) })).filter(f => f.h || f.t).slice(0, 4);
+        const keys = ['A', 'B', 'X', 'Y'];
         const de = lang === 'de';
         const myPart = de ? 'Mein Beitrag' : 'My contribution';
         const pawns = `<span class="pf-pawns" aria-hidden="true">${'<i></i>'.repeat(Math.min(p.team, 8))}</span>`;
@@ -282,9 +281,9 @@ ${footer(t, rel, lang)}`;
     <span class="ftv-led" aria-hidden="true"></span><span class="ftv-foot" aria-hidden="true"></span>
   </div>
   <div class="pf-side">
-    <div class="pf-mine"><h2 class="pf-mine-h">${myPart}</h2>
-      <ul class="pf-mf">${mineFields.map((f, i) => `<li><span class="pf-mf-h"><b class="pf-key k-${keys[i % keys.length]}" aria-hidden="true">${keys[i % keys.length]}</b>${esc(f.h)}</span><span class="pf-mf-box">${esc(f.t)}</span></li>`).join('')}</ul>
-      <span class="pf-page" aria-hidden="true">${manualPage}</span></div>
+    ${mineFields.length ? `<div class="pf-mine"><h2 class="pf-mine-h">${myPart}</h2>
+      <ul class="pf-mf">${mineFields.map((f, i) => `<li><span class="pf-mf-h"><b class="pf-key k-${keys[i]}" aria-hidden="true">${keys[i]}</b>${esc(f.h)}</span>${f.t ? `<span class="pf-mf-box">${esc(f.t)}</span>` : ''}</li>`).join('')}</ul>
+      <span class="pf-page" aria-hidden="true">${manualPage}</span></div>` : ''}
     ${remote}
   </div>
 </section>`;

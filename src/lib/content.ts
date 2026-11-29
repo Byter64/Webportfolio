@@ -66,6 +66,8 @@ export async function loadContent() {
             throw new Error(where + ': ungültige ID');
         if (!p.summary.en.trim())
             throw new Error(where + ': englische Zusammenfassung fehlt');
+        if ((p.contributions || []).length > 4)
+            warnings.push(where + ': mehr als 4 Felder bei „Mein Beitrag“, nur die ersten 4 werden gezeigt');
         const keys = new Set();
         const sections = p.sections.map(s => {
             if (keys.has(s.key))
