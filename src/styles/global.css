@@ -712,13 +712,13 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-tv.off .ftv-led{background:#D62828;box-shadow:0 0 5px #D62828}
 
 /* my contribution: a page in the style of the Super Mario 64 DS manual, taped to the wall, in the site's colours:
-   only colours of PortfolioPalette.gpl: a mottled bright blue page (lighter than the wall), a big outlined title, then the fields in two columns like the manual's button boxes: a chunky white
+   only colours of PortfolioPalette.gpl: a mottled soft blue page (the palette's Unterakzent blue, lighter than the wall), a big outlined title, then the fields in two columns like the manual's button boxes: a chunky white
    heading with a controller button badge sits on the top edge of a pale green rounded box holding one sentence.
    The boxes sit slightly askew and wiggle when pointed at; the page number sits in a light green semicircle. */
 .pf-side{display:flex;flex-direction:column;gap:24px;min-width:0}
 .pf-mine{position:relative;padding:14px 14px 50px;border-radius:4px;box-shadow:5px 5px 0 var(--ink);
-  background:radial-gradient(circle at 18% 22%,var(--blue-soft) 0 7%,transparent 28%),radial-gradient(circle at 78% 64%,var(--blue-soft) 0 9%,transparent 32%),
-    radial-gradient(circle at 40% 92%,var(--blue-soft) 0 5%,transparent 24%),radial-gradient(circle at 88% 10%,var(--blue-soft) 0 6%,transparent 24%),var(--blue-hi)}
+  background:radial-gradient(circle at 18% 22%,rgba(0,200,255,.35) 0 7%,transparent 28%),radial-gradient(circle at 78% 64%,rgba(0,200,255,.35) 0 9%,transparent 32%),
+    radial-gradient(circle at 40% 92%,rgba(0,200,255,.3) 0 5%,transparent 24%),radial-gradient(circle at 88% 10%,rgba(0,200,255,.3) 0 6%,transparent 24%),var(--blue-soft)}
 .pf-mine::before{content:"";position:absolute;z-index:2;left:50%;top:-11px;width:72px;height:20px;margin-left:-36px;background:rgba(244,247,251,.7);transform:rotate(-3deg)}
 .pf-mine-h,.pf-mf-h{color:var(--paper);text-transform:uppercase;letter-spacing:.02em;
   text-shadow:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink),2px 3px 0 var(--ink)}
@@ -732,7 +732,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-key{flex:none;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);font:700 11px/1 var(--f-display);text-shadow:none}
 .pf-key.k-B{background:var(--ink);color:var(--paper)}.pf-key.k-X{background:var(--gold-soft)}.pf-key.k-Y{background:var(--gold-deep);color:var(--paper)}
 .pf-key.k-L,.pf-key.k-R{width:27px;border-radius:7px;background:var(--line);color:var(--paper)}
-.pf-mf-box{display:block;min-height:20px;padding:12px 9px 8px;background:var(--paper);border:2px solid var(--blue-soft);border-radius:9px;color:var(--ink);font-size:13.5px;line-height:1.35}
+.pf-mf-box{display:block;min-height:20px;padding:12px 9px 8px;background:var(--paper);border:2px solid var(--paper);border-radius:9px;color:var(--ink);font-size:13.5px;line-height:1.35}
 .pf-page{position:absolute;left:50%;bottom:-3px;width:60px;height:32px;margin-left:-30px;padding-top:6px;text-align:center;background:var(--gold);border:3px solid var(--paper);border-bottom:0;
   border-radius:32px 32px 0 0;font:700 15px/1 var(--f-display);color:var(--ink)}
 
