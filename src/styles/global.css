@@ -566,7 +566,8 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* all three consoles share one scale: 0.8 px per real millimetre (N64 260 mm, GBA 144.5 mm, DS 148.7 mm wide);
    the TV is a 21" set at the same scale */
 .room-con{--grey:#5E6A73;--grey-d:#3D4850;--grey-l:#7C8992}
-.rc-n64{left:calc(100% + 8px + (var(--tvw) - 208px) / 2);width:208px;height:58px}
+/* the N64 stands to the left, partly in front of the tower's corner, so the TV's foot stays visible */
+.rc-n64{left:calc(100% + 8px - 60px);width:208px;height:58px}
 .rc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(4px 4px 0 var(--gold))}
 .rc-svg *{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
 .rc-svg .n-body{fill:var(--grey)}
@@ -759,7 +760,8 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
     padding:20px var(--side) 0;border-bottom:2px solid var(--ink);column-gap:44px;row-gap:0;justify-content:center;
     grid-template-columns:minmax(0,250px) minmax(0,var(--tvw));grid-template-rows:auto 1fr 70px;grid-template-areas:"back back" "side tv" "desk desk";
     background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
-  .pf::after{content:"";grid-area:desk;margin:0 calc(-1 * var(--side));background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
+  /* the desk reaches from one edge of the window to the other (outside the grid, which is centred) */
+  .pf::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:70px;background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
   .pf-back{grid-area:back;margin-bottom:14px;padding:5px 8px;background:var(--ink)}
   .pf-tv{grid-area:tv;align-self:end;margin-bottom:-2px}
   .pf-side{grid-area:side;justify-content:space-between;padding-top:22px}

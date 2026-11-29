@@ -31,10 +31,11 @@ function rich(value: any, fallback?: any) {
     return Markdoc.renderers.html(Markdoc.transform(value.node));
 }
 export async function loadContent() {
-    const [projectEntries, mediaEntries, site, skills, legal, ui] = await Promise.all([
+    const [projectEntries, mediaEntries, site, skills, legal, ui, tvSettings] = await Promise.all([
         reader.collections.projects.all({ resolveLinkedFiles: true }), reader.collections.media.all(),
         reader.singletons.site.read(), reader.singletons.skills.read(),
         reader.singletons.legal.read({ resolveLinkedFiles: true }), reader.singletons.interface.read(),
+        reader.singletons.tv.read(),
     ]);
     if (!site || !skills || !legal || !ui)
         throw new Error('Eine Einstellungsseite fehlt.');
@@ -93,8 +94,10 @@ export async function loadContent() {
                 throw new Error('Doppelte Achievement-ID: ' + p.badge.id);
             badgeIds.add(p.badge.id);
         }
+    // TV channels 2, 3, 4 … on the project pages (channel 1 is the project); no settings page = no extra channels
+    const tv = { channels: (tvSettings?.channels || []).map((ch, i) => ({ ...ch, asset: asset(ch.video, ['video'], 'Fernsehsender ' + (i + 2)) })) };
     asset(site.portrait, ['image'], 'Porträt');
     asset(site.pdf, ['pdf'], 'Portfolio-PDF');
     asset(site.socialImage, ['image'], 'SEO-Bild');
-    return { projects, active, media, site, skills: cleanSkills, legal: { ...legal, html: { en: rich(legal.bodyEn), de: rich(legal.bodyDe, legal.bodyEn) } }, ui, warnings };
+    return { projects, active, media, site, skills: cleanSkills, legal: { ...legal, html: { en: rich(legal.bodyEn), de: rich(legal.bodyDe, legal.bodyEn) } }, ui, tv, warnings };
 }

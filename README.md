@@ -35,6 +35,8 @@ Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Abschnitt-IDs s
 
 ## Weitere Inhalte
 
+Unter **Einstellungen → Fernsehsender** stehen die Videos, die der Fernseher auf den Projektseiten zeigt, wenn man auf der Fernbedienung den Sender wechselt. Sender 1 ist immer das jeweilige Projekt; die Einträge der Liste sind die Sender 2, 3, 4 … in dieser Reihenfolge. Jeder Sender hat ein Video aus der Medienübersicht sowie Titel und Quelle/Lizenz für die Einblendung. Nur Videos verwenden, die veröffentlicht werden dürfen (z. B. gemeinfrei).
+
 Unter **About & Contact** stehen die Keystatic-Seiten **Profil und Kontakt** für gemeinsame Angaben, Porträt, Social-Links und PDF sowie **Skills und Stärken** für Skillgruppen und Perks. **Seitentexte und Oberfläche** enthält die Überschriften und Beschreibungen der Startseite, der About-&-Contact-Seite und weiterer Ansichten. **Rechtliches** ist eine eigene Einstellungsseite. Musik wird wie jedes andere Projekt in der **Projektübersicht** bearbeitet.
 
 Im Projektformular stehen **Kurzinfos** für die kurze Einordnung des Projekts. **Stichwörter** werden direkt in zwei Textfelder geschrieben, ein Stichwort pro Zeile für Englisch und Deutsch. Sie beschriften das Spielmodul neben dem Cover, erscheinen in seiner Vorschau und stehen über dem Titel der Projektseite. Die Kurzinfos stehen dort in den Projektangaben. **Technologien** werden unabhängig davon auf der Projektseite angezeigt. **Mein Beitrag** beschreibt in höchstens drei Sätzen, was du selbst am Projekt gemacht hast; der Text steht auf dem ersten Bildschirm der Projektseite. Bleibt das Feld leer, erscheinen dort stattdessen die **Rollen** als Liste.

@@ -17,7 +17,7 @@ export default config({
     ui: { navigation: {
         Inhalte: ['projectLibrary', 'mediaLibrary'],
         'About & Contact': ['site', 'skills'],
-        Einstellungen: ['legal', 'interface'],
+        Einstellungen: ['legal', 'interface', 'tv'],
     } },
     collections: {
         projects: collection({ label: 'Projektübersicht', path: 'content/projects/*/', slugField: 'key', columns: ['name', 'order', 'hidden'], schema: {
@@ -78,5 +78,13 @@ export default config({
             } }),
         legal: singleton({ label: 'Rechtliches', path: 'content/settings/legal/', schema: { address: localized('Anschrift'), bodyEn: document(), bodyDe: document() } }),
         interface: singleton({ label: 'Seitentexte und Oberfläche', path: 'content/settings/interface/', schema: interfaceSchema }),
+        // the TV on the project pages: channel 1 is always the project, these are channels 2, 3, 4 …
+        tv: singleton({ label: 'Fernsehsender', path: 'content/settings/tv/', schema: {
+                channels: fields.array(fields.object({
+                    video: withHelp(mediaRelationship('Video'), 'Video', 'Ein Video aus der Medienübersicht (MP4 oder WebM). Es wird erst geladen, wenn jemand den Sender auf der Fernbedienung wählt.'),
+                    caption: localized('Einblendung: Titel'),
+                    source: localized('Einblendung: Quelle und Lizenz'),
+                }), { label: 'Sender (Reihenfolge = Sender 2, 3, 4 …; Sender 1 ist immer das Projekt)', itemLabel: p => p.fields.caption.fields.de.value.trim() || p.fields.caption.fields.en.value.trim() || 'Neuer Sender' }),
+            } }),
     },
 });

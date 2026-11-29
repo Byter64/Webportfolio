@@ -1,7 +1,7 @@
 // The remote control on the project page. Its link keys are plain links; the other buttons play with the TV:
 // power switches it off and on, i hides / shows the on-screen info, M mutes, + / − changes the volume,
-// CH ▲ / ▼ and the number keys switch channels. Channel 1 is the project, 2–4 are old public-domain TV clips
-// (.pf-chan, loaded only when chosen), every other number shows snow and "no signal".
+// CH ▲ / ▼ and the number keys switch channels. Channel 1 is the project, the next ones are the TV clips set on
+// the Keystatic page "Fernsehsender" (.pf-chan, loaded only when chosen); every other number shows snow and "no signal".
 // Videos start muted (needed for autoplay); M and the volume buttons control the sound of the current one.
 export function initProjectTV() {
     var tv = document.querySelector('.pf-tv');
@@ -13,6 +13,7 @@ export function initProjectTV() {
     var nosig = tv.querySelector('.pf-nosig');
     var chans = {};
     tv.querySelectorAll('.pf-chan').forEach(function (c) { chans[c.getAttribute('data-ch')] = c; });
+    var total = 1 + Object.keys(chans).length;
     var state = { off: false, noinfo: false, muted: true, vol: 6, ch: 1 };
     var timer, zapTimer;
     function show(html) {
@@ -93,8 +94,9 @@ export function initProjectTV() {
         },
         up: function () { state.vol = Math.min(10, state.vol + 1); state.muted = false; sound(); show((de ? 'Lautstärke' : 'Volume') + bars()); },
         down: function () { state.vol = Math.max(0, state.vol - 1); sound(); show((de ? 'Lautstärke' : 'Volume') + bars()); },
-        chup: function () { zap(state.ch % 4 + 1); },
-        chdown: function () { zap((state.ch + 2) % 4 + 1); },
+        // CH ▲ / ▼ go round the real channels: the project and the clips set in Keystatic
+        chup: function () { zap(state.ch >= total ? 1 : state.ch + 1); },
+        chdown: function () { zap(state.ch <= 1 || state.ch > total ? total : state.ch - 1); },
         ch: function (b) { zap(+b.getAttribute('data-ch') || 10); },
     };
     document.querySelectorAll('.pf-remote [data-rc]').forEach(function (b) {

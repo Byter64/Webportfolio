@@ -238,14 +238,9 @@ ${footer(t, rel, lang)}`;
             ['team', t.team, `${pawns}<span>${esc(p.team === 1 ? t.solo : String(p.team))}</span>`],
             p.tech.length ? ['tech', t.tech, p.tech.map(esc).join(' · ')] : null,
         ].filter(Boolean);
-        // TV channels: 1 is the project itself, 2–4 are old public-domain TV clips (Wikimedia Commons),
-        // every other number shows snow and "no signal". The clips are only loaded when their channel is chosen.
-        const channels = [
-            { src: '/assets/video/tv/apollo-11-moonwalk.webm', en: 'Apollo 11 · first steps on the Moon · NASA, 1969', de: 'Apollo 11 · erste Schritte auf dem Mond · NASA, 1969' },
-            { src: '/assets/video/tv/gillette-ad-1956.webm', en: 'TV commercial · Gillette Super-Speed · c. 1956', de: 'Fernsehwerbung · Gillette Super-Speed · um 1956' },
-            { src: '/assets/video/tv/feline-follies-1919.webm', en: 'Cartoon · Felix the Cat in “Feline Follies” · 1919', de: 'Zeichentrick · Felix the Cat in „Feline Follies“ · 1919' },
-        ];
-        const pd = de ? 'gemeinfrei · Wikimedia Commons' : 'public domain · Wikimedia Commons';
+        // TV channels: 1 is the project itself, the next ones come from the Keystatic page "Fernsehsender"
+        // (old TV clips); every other number shows snow and "no signal". A clip loads only when its channel is chosen.
+        const channels = c.tv.channels;
         const rcLabel = de
             ? { power: 'Fernseher aus/an', info: 'Bildschirmtext aus/an', mute: 'Ton aus/an', up: 'Lauter', down: 'Leiser', chup: 'Nächster Sender', chdown: 'Vorheriger Sender', ch: 'Sender', color: 'Farbtaste' }
             : { power: 'TV off/on', info: 'Hide/show the on-screen info', mute: 'Mute/unmute', up: 'Volume up', down: 'Volume down', chup: 'Next channel', chdown: 'Previous channel', ch: 'Channel', color: 'Colour key' };
@@ -275,7 +270,7 @@ ${footer(t, rel, lang)}`;
         </header>
         <dl class="pf-facts">${facts.map(([key, label, v]) => `<div class="pf-f-${key}"><dt class="px">${label}</dt><dd>${v}</dd></div>`).join('')}</dl>
       </div>
-      ${channels.map((ch, n) => `<div class="pf-chan" data-ch="${n + 2}" data-src="${ch.src}" hidden><p class="pf-chan-cap">${esc(ch[de ? 'de' : 'en'])} <span>(${pd})</span></p></div>`).join('')}
+      ${channels.map((ch, n) => `<div class="pf-chan" data-ch="${n + 2}" data-src="${esc(ch.asset.url)}" hidden><p class="pf-chan-cap">${esc(L(ch.caption, lang))}${L(ch.source, lang) ? ` <span>(${esc(L(ch.source, lang))})</span>` : ''}</p></div>`).join('')}
       <div class="pf-nosig" hidden><span class="px">${de ? 'Kein Signal' : 'No signal'}</span></div>
       <div class="pf-static" aria-hidden="true"></div>
       <div class="pf-msg" aria-live="polite"></div>
