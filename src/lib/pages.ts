@@ -278,7 +278,7 @@ ${footer(t, rel, lang)}`;
       <div class="pf-msg" aria-live="polite"></div>
     </div>
     <span class="ftv-led" aria-hidden="true"></span><span class="ftv-foot" aria-hidden="true"></span>
-    ${ROOM_CON.n64.replace(' data-room-con="n64"', '')}
+    ${(ROOM_CON[p.cartridgeType as keyof typeof ROOM_CON] || '').replace(/ data-room-con="\w+"/, '')}
   </div>
   <div class="pf-side">
     ${mineFields.length ? `<div class="pf-mine"><h2 class="pf-mine-h">${myPart}</h2>

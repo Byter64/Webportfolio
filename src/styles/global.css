@@ -661,7 +661,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf{display:grid;gap:22px;margin-bottom:64px}
 .pf-back{justify-self:start;margin:0}
 .pf-tv{min-width:0}
-.pf-tv .rc-n64{display:none}
+.pf-tv .room-con{display:none}
 .pf-screen{container-type:inline-size;aspect-ratio:auto}
 .pf-shot{position:relative;aspect-ratio:16/9;transition:opacity .35s}
 .pf-shot .hero-media{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border:0}
@@ -786,11 +786,16 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:70px;background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
   .pf-back{grid-area:back;margin-bottom:14px;padding:5px 8px;background:var(--ink)}
   .pf-tv{grid-area:tv;align-self:end;margin-bottom:-2px;margin-left:calc(100% * 30 / 450)}
-  /* the same N64 as in the room on the start page, at the same place relative to the TV but half the size, so it
-     covers less of the big screen: there the TV is 420 px wide and the N64 (208 x 58 px) stands 60 px left of it on
-     the same floor; here it is 104 x 29 and 30 px left of it in those units. The TV column leaves room for it on the
-     left (30 / 450). */
-  .pf-tv .rc-n64{display:block;left:calc(100% * -30 / 420);bottom:0;width:calc(100% * 104 / 420);height:auto;aspect-ratio:208/58}
+  /* the project's console from the room on the start page stands next to the TV, at half the scale it has there so
+     it covers less of the big screen (units below: the TV is 420 wide, as on the start page).
+     N64: there 208 x 58, 60 left of the TV on the same floor; here 104 x 29, 30 left of it. The TV column leaves room
+     for it on the left (30 / 450).
+     GBA and DS: there on the desk to the right of the TV; here too, half size (58 x 33 and 53 x 55.5). The remote
+     leaves less room on that side, so they stand partly in front of the TV's lower right corner. */
+  .pf-tv .room-con{display:block;bottom:0;height:auto}
+  .pf-tv .rc-n64{left:calc(100% * -30 / 420);width:calc(100% * 104 / 420);aspect-ratio:208/58}
+  .pf-tv .rc-gba{left:auto;right:calc(100% * -34 / 420);width:calc(100% * 58 / 420);aspect-ratio:116/66}
+  .pf-tv .rc-ds{left:auto;right:calc(100% * -34 / 420);width:calc(100% * 53 / 420);aspect-ratio:106/111}
   .pf-side{grid-area:side;justify-content:space-between;padding-top:22px}
   .pf-remote{margin-bottom:-10px}
   /* on the screen: the info lies over the lower left of the picture */
@@ -799,8 +804,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf-screen::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .3s;
     background:linear-gradient(90deg,rgba(6,9,16,.94) 0,rgba(6,9,16,.75) 38%,rgba(6,9,16,.1) 70%,transparent),linear-gradient(0deg,rgba(6,9,16,.85) 0,transparent 50%)}
   .pf-tv:is(.noinfo,.off,.chan) .pf-screen::before{opacity:0}
-  .pf-osd{position:absolute;z-index:2;left:0;right:0;bottom:0;gap:1.3cqw;padding:0 34% max(3.4cqw,calc(8.4cqw - 57px)) 3.4cqw}
-  /* (the bottom padding keeps the text above the N64 in front of the screen: it reaches 6.9 % of the TV width up) */
+  .pf-osd{position:absolute;z-index:2;left:0;right:0;bottom:0;gap:1.3cqw;padding:0 34% 3.4cqw 3.4cqw}
+  /* the text stays above the N64 in front of the screen: it reaches 6.9 % of the TV width up */
+  .project[data-tier="n64"] .pf-osd{padding-bottom:max(3.4cqw,calc(8.4cqw - 57px))}
   .pf-head{gap:.9cqw}
   .pf-kw li{font-size:clamp(12px,1.1cqw,16px)}
   .pf-sum{font-size:clamp(14px,1.5cqw,21px)}
