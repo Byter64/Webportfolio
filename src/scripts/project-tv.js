@@ -40,6 +40,34 @@ export function initProjectTV() {
         v.volume = state.vol / 10;
     }
     function play(v) { if (v) v.play().catch(function () { }); }
+    // Browsers put a "pop out" (picture-in-picture) button on a video when the pointer is over it. On the TV the
+    // video element itself stays invisible: its frames are drawn onto a canvas in its place (the video keeps
+    // playing and gives the sound), so no browser shows the button. The attribute is set as well.
+    function onScreen(v) {
+        v.disablePictureInPicture = true;
+        v.setAttribute('disablepictureinpicture', '');
+        var cv = document.createElement('canvas');
+        cv.className = v.className + ' pf-canvas';
+        cv.setAttribute('aria-hidden', 'true');
+        v.after(cv);
+        v.classList.add('pf-src');
+        var ctx = cv.getContext('2d'), running = false;
+        function draw() {
+            if (v.videoWidth) {
+                if (cv.width !== v.videoWidth) { cv.width = v.videoWidth; cv.height = v.videoHeight; }
+                ctx.drawImage(v, 0, 0, cv.width, cv.height);
+            }
+        }
+        function loop() {
+            draw();
+            if (!v.paused && !v.ended) requestAnimationFrame(loop); else running = false;
+        }
+        v.addEventListener('play', function () { if (!running) { running = true; requestAnimationFrame(loop); } });
+        ['loadeddata', 'seeked'].forEach(function (e) { v.addEventListener(e, draw); });
+        if (!v.paused) { running = true; requestAnimationFrame(loop); }
+        draw();
+    }
+    tv.querySelectorAll('.pf-shot video').forEach(onScreen);
     function tune(n) {
         var hero = tv.querySelector('.pf-shot video');
         Object.keys(chans).forEach(function (k) {
@@ -58,6 +86,7 @@ export function initProjectTV() {
                 v.src = c.getAttribute('data-src');
                 v.loop = true; v.playsInline = true; v.preload = 'auto';
                 c.insertBefore(v, c.firstChild);
+                onScreen(v);
             }
             v.currentTime = 0;
             play(v);

@@ -690,7 +690,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* channels 2–4 (old TV clips, 4:3 with black bars) and "no signal" for every other number */
 .pf-chan,.pf-nosig{position:absolute;inset:0;z-index:2;background:#000}
 .pf-chan[hidden],.pf-nosig[hidden]{display:none}
-.pf-chan video{width:100%;height:100%;object-fit:contain}
+.pf-chan :is(video,canvas){width:100%;height:100%;object-fit:contain}
+/* the video element only feeds the canvas drawn in its place (project-tv.js), so no "pop out" button appears on it */
+.pf-src{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
+.pf-shot canvas.hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pf-chan-cap{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 10px;background:rgba(10,12,16,.78);border-radius:4px;color:#E3E7EE;font:600 13px/1.3 var(--f-body)}
 .pf-chan-cap span{font-weight:400;color:#AEB6C2}
 /* snow: grey noise, kept soft (low contrast, no flashes) */
@@ -708,60 +711,60 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-tv.off :is(.pf-shot,.pf-osd,.pf-msg){opacity:0}
 .pf-tv.off .ftv-led{background:#D62828;box-shadow:0 0 5px #D62828}
 
-/* my contribution: a page in the style of the Super Mario 64 DS manual, taped to the wall. Mottled grass-green
-   page, a big outlined title, then the fields in two columns like the manual's button boxes: a chunky white
+/* my contribution: a page in the style of the Super Mario 64 DS manual, taped to the wall, in the site's colours:
+   mottled cyan-blue page, a big outlined title, then the fields in two columns like the manual's button boxes: a chunky white
    heading with a controller button badge sits on the top edge of a pale green rounded box holding one sentence.
    The boxes sit slightly askew and wiggle when pointed at; the page number sits in a light green semicircle. */
 .pf-side{display:flex;flex-direction:column;gap:24px;min-width:0}
-.pf-mine{position:relative;padding:14px 14px 50px;border-radius:4px;box-shadow:5px 5px 0 #112C3B;
-  background:radial-gradient(circle at 18% 22%,#6DB24A 0 8%,transparent 30%),radial-gradient(circle at 78% 64%,#4F9A34 0 10%,transparent 34%),
-    radial-gradient(circle at 40% 90%,#69AE45 0 6%,transparent 28%),radial-gradient(circle at 85% 12%,#5AA53D 0 7%,transparent 26%),#5EA83F}
+.pf-mine{position:relative;padding:14px 14px 50px;border-radius:4px;box-shadow:5px 5px 0 var(--ink);
+  background:radial-gradient(circle at 18% 22%,#1478A0 0 8%,transparent 30%),radial-gradient(circle at 78% 64%,#0B5470 0 10%,transparent 34%),
+    radial-gradient(circle at 40% 90%,#13729A 0 6%,transparent 28%),radial-gradient(circle at 85% 12%,#0F6585 0 7%,transparent 26%),#0E6482}
 .pf-mine::before{content:"";position:absolute;z-index:2;left:50%;top:-11px;width:72px;height:20px;margin-left:-36px;background:rgba(255,236,170,.75);transform:rotate(-3deg)}
-.pf-mine-h,.pf-mf-h{color:#fff;text-transform:uppercase;letter-spacing:.02em;
-  text-shadow:-1.5px -1.5px 0 #1E3A12,1.5px -1.5px 0 #1E3A12,-1.5px 1.5px 0 #1E3A12,1.5px 1.5px 0 #1E3A12,2px 3px 0 #1E3A12}
-.pf-mine-h{margin:2px 0 16px 4px;font:700 22px/1 var(--f-display);transform:rotate(-2deg);transform-origin:left}
+.pf-mine-h,.pf-mf-h{color:var(--paper);text-transform:uppercase;letter-spacing:.02em;
+  text-shadow:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink),2px 3px 0 var(--ink)}
+.pf-mine-h{margin:2px 0 16px 4px;font:700 22px/1 var(--f-display);color:var(--gold);transform:rotate(-2deg);transform-origin:left}
 .pf-mf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
 .pf-mf li{position:relative;display:grid;transform:rotate(-1deg)}
 .pf-mf li:nth-child(even){transform:rotate(1.2deg)}
 .pf-mf li:hover{animation:pf-wiggle .45s ease-in-out}
 @keyframes pf-wiggle{25%{transform:rotate(-3deg) scale(1.04)}55%{transform:rotate(2.5deg) scale(1.04)}80%{transform:rotate(-1deg)}}
 .pf-mf-h{position:relative;z-index:1;display:flex;align-items:center;gap:5px;margin:0 0 -9px 2px;font:700 14px/1 var(--f-display);overflow-wrap:anywhere}
-.pf-key{flex:none;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;border:2px solid #1E3A12;background:#E4000F;color:#fff;font:700 11px/1 var(--f-display);text-shadow:none}
-.pf-key.k-B{background:#F5C400;color:#1E3A12}.pf-key.k-X{background:#1E6FD9}.pf-key.k-Y{background:#1E9A4E}
-.pf-key.k-L,.pf-key.k-R{width:27px;border-radius:7px;background:#5D6573}
-.pf-mf-box{display:block;min-height:20px;padding:12px 9px 8px;background:#DCEBC6;border:2px solid #EEF6E2;border-radius:9px;color:#2A2A2A;font-size:13.5px;line-height:1.35}
-.pf-page{position:absolute;left:50%;bottom:-3px;width:60px;height:32px;margin-left:-30px;padding-top:6px;text-align:center;background:#8CC63F;border:3px solid #fff;border-bottom:0;
-  border-radius:32px 32px 0 0;font:700 15px/1 var(--f-display);color:#1B1B1B}
+.pf-key{flex:none;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);font:700 11px/1 var(--f-display);text-shadow:none}
+.pf-key.k-B{background:var(--blue-hi)}.pf-key.k-X{background:var(--gold-soft)}.pf-key.k-Y{background:var(--blue-soft)}
+.pf-key.k-L,.pf-key.k-R{width:27px;border-radius:7px;background:var(--surface-2);color:var(--paper)}
+.pf-mf-box{display:block;min-height:20px;padding:12px 9px 8px;background:#DDF2F9;border:2px solid var(--paper);border-radius:9px;color:var(--ink);font-size:13.5px;line-height:1.35}
+.pf-page{position:absolute;left:50%;bottom:-3px;width:60px;height:32px;margin-left:-30px;padding-top:6px;text-align:center;background:var(--gold);border:3px solid var(--paper);border-bottom:0;
+  border-radius:32px 32px 0 0;font:700 15px/1 var(--f-display);color:var(--ink)}
 
-/* the remote: power, info and mute on top, volume and channel rockers, the links as rubber keys */
-.pf-remote{position:relative;align-self:center;width:min(100%,226px);display:grid;gap:13px;padding:18px 16px 28px;background:#2B3036;border:2px solid var(--ink);border-radius:42px 42px 28px 28px;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+/* the remote, in the site's colours: power, info and mute on top, volume and channel rockers, the links as rubber keys */
+.pf-remote{position:relative;align-self:center;width:min(100%,226px);display:grid;gap:13px;padding:18px 16px 28px;background:var(--surface-2);border:2px solid var(--ink);border-radius:42px 42px 28px 28px;box-shadow:6px 6px 0 var(--ink)}
 .rc-top{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
-.rc-b{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid #15181B;background:#454C55;color:#E3E7EE;font:700 15px/1 Georgia,serif;cursor:pointer;box-shadow:0 3px 0 #15181B}
+.rc-b{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--ink);background:var(--line);color:var(--fg);font:700 15px/1 Georgia,serif;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
 .rc-b.px{font:8px/1 var(--f-pixel)}
-.rc-power{position:relative;width:34px;height:34px;background:#D62828}
-.rc-power::before{content:"";width:12px;height:12px;border:2px solid #fff;border-top-color:transparent;border-radius:50%}
-.rc-power::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:9px;margin-left:-1px;background:#fff;border-radius:1px}
+.rc-power{position:relative;width:34px;height:34px;background:var(--gold)}
+.rc-power::before{content:"";width:12px;height:12px;border:2px solid var(--ink);border-top-color:transparent;border-radius:50%}
+.rc-power::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:9px;margin-left:-1px;background:var(--ink);border-radius:1px}
 .rc-b:active,.rc-rock :is(button,a):active{transform:translateY(2px)}
-.rc-b:active{box-shadow:0 1px 0 #15181B}
+.rc-b:active{box-shadow:0 1px 0 var(--ink)}
 .rc-rockers{display:flex;justify-content:space-around}
-.rc-rock{display:grid;justify-items:center;width:46px;padding:3px 0;background:#3A4149;border:2px solid #15181B;border-radius:23px;box-shadow:0 3px 0 #15181B}
-.rc-rock button,.rc-rock a{display:grid;place-items:center;width:100%;height:28px;padding:0;color:#E3E7EE;background:none;border:0;font:700 17px/1 var(--f-display);text-decoration:none;cursor:pointer}
+.rc-rock{display:grid;justify-items:center;width:46px;padding:3px 0;background:var(--line);border:2px solid var(--ink);border-radius:23px;box-shadow:0 3px 0 var(--ink)}
+.rc-rock button,.rc-rock a{display:grid;place-items:center;width:100%;height:28px;padding:0;color:var(--fg);background:none;border:0;font:700 17px/1 var(--f-display);text-decoration:none;cursor:pointer}
 .rc-rock a{font-size:12px}
-.rc-rock .px{font-size:7px;color:#8A9199}
-.rc-rock :is(button,a):hover,.rc-b:hover{color:var(--gold)}
+.rc-rock .px{font-size:7px;color:var(--muted)}
+.rc-rock :is(button,a):hover,.rc-b:not(.rc-power):hover{color:var(--gold)}
 .rc-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;padding:0 6px}
-.rc-pad button{height:24px;padding:0;border:2px solid #15181B;border-radius:12px;background:#454C55;color:#E3E7EE;font:700 13px/1 var(--f-display);cursor:pointer;box-shadow:0 3px 0 #15181B}
+.rc-pad button{height:24px;padding:0;border:2px solid var(--ink);border-radius:12px;background:var(--line);color:var(--fg);font:700 13px/1 var(--f-display);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
 .rc-pad button:last-child{grid-column:2}
 .rc-pad button:hover{color:var(--gold)}
-.rc-pad button:active{transform:translateY(2px);box-shadow:0 1px 0 #15181B}
+.rc-pad button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .rc-colors{display:flex;justify-content:space-between;padding:0 10px}
-.rc-colors i{width:30px;height:9px;border-radius:5px;border:2px solid #15181B;background:#D62828}
-.rc-colors i:nth-child(2){background:#3DDC84}.rc-colors i:nth-child(3){background:var(--gold)}.rc-colors i:nth-child(4){background:var(--blue-hi)}
+.rc-colors i{width:30px;height:9px;border-radius:5px;border:2px solid var(--ink);background:var(--gold)}
+.rc-colors i:nth-child(2){background:var(--blue-hi)}.rc-colors i:nth-child(3){background:var(--gold-soft)}.rc-colors i:nth-child(4){background:var(--blue-soft)}
 .pf-remote .pf-cta{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.pf-remote .btn{justify-content:center;min-width:0;padding:7px 5px;font-size:11.5px;line-height:1.2;color:#E3E7EE;background:#454C55;border:2px solid #15181B;border-radius:10px;box-shadow:0 3px 0 #15181B;text-align:center}
+.pf-remote .btn{justify-content:center;min-width:0;padding:7px 5px;font-size:11.5px;line-height:1.2;color:var(--fg);background:var(--line);border:2px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink);text-align:center}
 .pf-remote .btn.primary{grid-column:span 2;background:var(--gold);color:var(--on-gold)}
-.pf-remote .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #15181B}
-.rc-logo{justify-self:center;font-size:7px;color:#8A9199;letter-spacing:.2em}
+.pf-remote .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 var(--ink)}
+.rc-logo{justify-self:center;font-size:7px;color:var(--muted);letter-spacing:.2em}
 
 /* desktop: the game room fills the first screen; the TV is as large as the screen height allows */
 @media (min-width:761px){
@@ -798,7 +801,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf-remote{gap:6px;padding:12px 14px 20px;margin-bottom:-62px;zoom:.88}
   .rc-b{width:26px;height:26px}.rc-power{width:30px;height:30px}
   .rc-rock button,.rc-rock a{height:23px}
-  .rc-pad{gap:4px 10px}.rc-pad button{height:19px;font-size:11px;box-shadow:0 2px 0 #15181B}
+  .rc-pad{gap:4px 10px}.rc-pad button{height:19px;font-size:11px;box-shadow:0 2px 0 var(--ink)}
   .rc-colors i{height:7px}
   .pf-remote .btn{padding:5px 4px;font-size:11px}
   .pf-mine{padding:12px 12px 38px}
