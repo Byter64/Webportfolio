@@ -732,6 +732,12 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-key{flex:none;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);font:700 11px/1 var(--f-display);text-shadow:none}
 .pf-key.k-B{background:var(--ink);color:var(--paper)}.pf-key.k-X{background:var(--gold-soft)}.pf-key.k-Y{background:var(--gold-deep);color:var(--paper)}
 .pf-key.k-L,.pf-key.k-R{width:27px;border-radius:7px;background:var(--line);color:var(--paper)}
+/* layouts by the number of fields: 4 = 2 × 2; 3 = two side by side and a wide one underneath; 2 = side by side;
+   1 = one wide box with slightly larger text */
+.pf-mf[data-n="3"] li:last-child{grid-column:1 / -1;transform:rotate(-.6deg)}
+.pf-mf[data-n="1"] li{grid-column:1 / -1;transform:rotate(-.8deg)}
+.pf-mf[data-n="1"] .pf-mf-h{font-size:16px}
+.pf-mf[data-n="1"] .pf-mf-box{padding:14px 12px 10px;font-size:15px}
 .pf-mf-box{display:block;min-height:20px;padding:12px 9px 8px;background:var(--paper);border:2px solid var(--paper);border-radius:9px;color:var(--ink);font-size:13.5px;line-height:1.35}
 .pf-page{position:absolute;left:50%;bottom:-3px;width:60px;height:32px;margin-left:-30px;padding-top:6px;text-align:center;background:var(--gold);border:3px solid var(--paper);border-bottom:0;
   border-radius:32px 32px 0 0;font:700 15px/1 var(--f-display);color:var(--ink)}

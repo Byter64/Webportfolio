@@ -282,7 +282,7 @@ ${footer(t, rel, lang)}`;
   </div>
   <div class="pf-side">
     ${mineFields.length ? `<div class="pf-mine"><h2 class="pf-mine-h">${myPart}</h2>
-      <ul class="pf-mf">${mineFields.map((f, i) => `<li><span class="pf-mf-h"><b class="pf-key k-${keys[i]}" aria-hidden="true">${keys[i]}</b>${esc(f.h)}</span>${f.t ? `<span class="pf-mf-box">${esc(f.t)}</span>` : ''}</li>`).join('')}</ul>
+      <ul class="pf-mf" data-n="${mineFields.length}">${mineFields.map((f, i) => `<li><span class="pf-mf-h"><b class="pf-key k-${keys[i]}" aria-hidden="true">${keys[i]}</b>${esc(f.h)}</span>${f.t ? `<span class="pf-mf-box">${esc(f.t)}</span>` : ''}</li>`).join('')}</ul>
       <span class="pf-page" aria-hidden="true">${manualPage}</span></div>` : ''}
     ${remote}
   </div>
