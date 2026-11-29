@@ -219,7 +219,11 @@ ${footer(t, rel, lang)}`;
         const prev = proj(order[(i + order.length - 1) % order.length]), next = proj(order[(i + 1) % order.length]);
         const sections = p.sections;
         const hero = renderMedia(p.heroAsset, 'hero-media', p.heroPosterAsset?.url);
-        const links = p.links.map(({ label, url: u, primary }) => { const n = L(label, lang); return `<a class="btn${primary ? ' primary' : ''}" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`; }).join('');
+        // the remote always has 4 link keys (so it has the same size on every project): the first 4 links, unused keys stay blank
+        const links = p.links.slice(0, 4).map(({ label, url: u, primary }) => { const n = esc(L(label, lang)); return `<a class="btn${primary ? ' primary' : ''}" href="${u}" target="_blank" rel="noopener" title="${n}"><span>${n}</span> ↗</a>`; }).join('')
+            + '<span class="btn rc-blank" aria-hidden="true"></span>'.repeat(Math.max(0, 4 - p.links.length));
+        // links that do not fit on the remote are listed further down, beside the project text
+        const moreLinks = p.links.slice(4).map(({ label, url: u }) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(L(label, lang))} ↗</a></li>`).join('');
         // ---- first screen: everything important without scrolling ----
         // A flat TV (the same .ftv as in the game room of the start page) shows the hero picture with a slim
         // streaming-style info on it: keywords, title, summary and one row of quick facts. Beside it the note
@@ -255,7 +259,7 @@ ${footer(t, rel, lang)}`;
       <div class="rc-rock"><button type="button" data-rc="chup" aria-label="${rcLabel.chup}">▲</button><span class="px" aria-hidden="true">CH</span><button type="button" data-rc="chdown" aria-label="${rcLabel.chdown}">▼</button></div>
     </div>
     <div class="rc-colors" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    ${links ? `<div class="pf-cta">${links}</div>` : ''}
+    <div class="pf-cta">${links}</div>
     <span class="rc-logo px" aria-hidden="true">YS</span>
   </div>`;
         // the note as a page of an old game manual, with the page number 1 at the bottom
@@ -300,6 +304,7 @@ ${hud(t, rel, homeLang, altHref)}
     <aside class="side">
       ${p.specs.length ? `<div class="box"><p class="px accent">${t.specs}</p><dl class="specs">${specs(p).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>` : ''}
       <div class="box"><p class="px accent">${t.credits}</p><p>${localHTML(p.credits)}</p></div>
+      ${moreLinks ? `<div class="box"><p class="px accent">${lang === 'de' ? 'Weitere Links' : 'More links'}</p><ul class="more-links">${moreLinks}</ul></div>` : ''}
     </aside>
   </div>
   ${p.gallery.length ? `<section class="gallery"><p class="px muted">${t.gallery}</p><div class="g-grid">${p.gallery.map(g => `<figure>${renderMedia(g.asset)}<figcaption>${esc(L(g.caption, lang))}</figcaption></figure>`).join('')}</div></section>` : ''}

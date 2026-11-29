@@ -46,7 +46,7 @@ export default config({
                 heroPoster: withHelp(mediaRelationship('Vorschaubild für das Startvideo'), 'Video-Vorschaubild', 'Optionales Bild, das angezeigt wird, bevor das Startvideo geladen ist. Es ist ein eigenes Bildmedium und gehört zur Darstellung dieses Projekts.'),
                 gallery: fields.array(fields.object({ media: relation('Bild oder Video'), caption: localized('Bildunterschrift') }), { label: 'Galerie' }),
                 specs: fields.array(fields.object({ label: localized('Bezeichnung'), value: localized('Wert') }), { label: 'Specs' }),
-                links,
+                links: fields.array(link, { label: 'Links (die ersten 4 sind die Tasten auf der Fernbedienung, weitere stehen unter „Weitere Links“ neben dem Projekttext)', itemLabel: p => p.fields.label.fields.en.value }),
                 badge: fields.conditional(fields.checkbox({label:'Projekt-Achievement aktivieren',defaultValue:false}),{
                     true: fields.object({id:withHelp(text('Erfolgskennung'),'Erfolgskennung','Dauerhafte Kennung für den gespeicherten Fortschritt. Nach der Veröffentlichung nicht mehr ändern.'),icon:withHelp(text('Zeichen oder Emoji'),'Zeichen oder Emoji','Ein einzelnes Zeichen wie ⚙ oder ★. Es erscheint neben dem Achievement-Namen.'),title:localized('Name des Erfolgs'),hint:localized('Hinweis zum Freischalten')}),
                     false: fields.empty(),
