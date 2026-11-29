@@ -851,6 +851,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 }
 /* very short screens: a more compact note so four fields still fit above the remote */
 @media (min-width:761px) and (max-height:780px){
+  /* a smaller remote leaves the note room for at least three lines per field */
+  .pf-remote{zoom:.78}
+  .pf-side{gap:10px}
   .pf-mine{padding:10px 10px 32px}
   .pf-mine-h{margin-bottom:10px;font-size:17px}
   .pf-mf{gap:11px 9px}
