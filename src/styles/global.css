@@ -811,9 +811,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
      on the top deck, a copy of the console's front without the deck (.rc-front) lies over it. */
   .pf-tv .room-con{container-type:inline-size}
   .pf-tv .room-con .rc-svg,.pf-tv .room-con>.rc-scr{z-index:1}
+  .pf-tv .pf-cart.cart{--cart-cast:transparent}
   .pf-cart{position:absolute;z-index:0;left:50%;margin:0;transform:translateX(-50%);cursor:pointer}
   .rc-n64 .pf-cart{--w:44.5cqw;top:-12.87cqw;z-index:2}
-  .rc-n64 .rc-front{z-index:3;filter:none;pointer-events:none}
+  .pf-tv .room-con .rc-front{z-index:3;filter:none;pointer-events:none}
   .rc-gba .pf-cart{--w:39.6cqw;top:-9.72cqw}
   .rc-ds .pf-cart{--w:24.3cqw;top:-11.6cqw}
   .pf-cart:hover .body{transform:translateY(-4%)}
