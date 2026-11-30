@@ -131,8 +131,11 @@ test('a new project page shows the console and title accent of its cartridge typ
         const pages = createPages({ ...c, projects: [...c.projects, project], active: [...c.active, project] }, 'de');
         const page = pages.projectPage(project);
         assert.ok(page.includes(`<main id="main" class="project" data-tier="${type}">`), type + ': Akzentfarbe');
-        const consoles = page.match(/class="room-con rc-(\w+)"/g) || [];
-        assert.deepEqual(consoles, [`class="room-con rc-${type}"`], type + ': Konsole neben dem Fernseher');
+        const consoles = page.match(/class="room-con in power rc-(\w+)"/g) || [];
+        assert.deepEqual(consoles, [`class="room-con in power rc-${type}"`], type + ': eingeschaltete Konsole neben dem Fernseher');
+        const carts = page.match(/<a class="cart t-(\w+) pf-cart" href="([^"]+)"[^>]*data-eject/g) || [];
+        assert.equal(carts.length, 1, type + ': Modul steckt in der Konsole');
+        assert.ok(carts[0].includes(`t-${type} `) && carts[0].includes('../index.html#shelf'), type + ': Modul passt zur Konsole und führt zur Übersicht');
         assert.ok(!page.includes('data-room-con'), type + ': keine Einschub-Animation auf der Projektseite');
         assert.ok(page.includes('<span class="pf-page" aria-hidden="true">1</span>') || !page.includes('pf-mine'), type + ': Seitenzahl 1');
     }

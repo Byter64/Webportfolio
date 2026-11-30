@@ -343,7 +343,7 @@ export function initAnimations() {
             clearFx();
         }
         document.body.classList.remove('fx-busy', 'fx-n64', 'fx-gba', 'fx-ds');
-        $$('.room-con').forEach(function (r) { r.classList.remove('in', 'thunk', 'power'); });
+        $$('.lay-3 .room-con').forEach(function (r) { r.classList.remove('in', 'thunk', 'power'); }); // the room on the start page
         $$('.tv').forEach(function (t) { t.classList.remove('boot'); });
     });
 }

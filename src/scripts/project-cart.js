@@ -1,0 +1,37 @@
+// Project page: the project's module stands in its console. Clicking it ejects the module (the console switches off,
+// the module comes up out of the slot and flies off), then the overview opens. Without animations the link just works.
+export function initProjectCart() {
+    const cart = document.querySelector('.pf-cart[data-eject]');
+    if (!cart || !cart.animate) return;
+    const con = cart.closest('.room-con');
+    let anim = null;
+    cart.addEventListener('click', e => {
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // new tab / window: plain link
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        e.preventDefault();
+        if (anim) return;
+        document.body.classList.add('fx-busy');
+        con.classList.remove('power');
+        const h = cart.getBoundingClientRect().height, x = 'translateX(-50%) ';
+        // pressed down a little, then pushed up out of the slot, then it lifts off and fades
+        anim = cart.animate([
+            { transform: x + 'translateY(0)' },
+            { transform: x + 'translateY(4%)', offset: 0.12, easing: 'cubic-bezier(.2,.7,.2,1)' },
+            { transform: x + `translateY(${-h * 1.1}px)`, offset: 0.7, easing: 'ease-in' },
+            { transform: x + `translateY(${-h * 1.1 - 24}px)`, opacity: 0 }
+        ], { duration: 950, fill: 'forwards' });
+        setTimeout(() => con.classList.remove('in'), 200);
+        let gone = false;
+        const go = () => { if (!gone) { gone = true; location.href = cart.href; } };
+        anim.onfinish = go;
+        setTimeout(go, 1600); // safety net
+    });
+    // back to this page from the browser's history: the module is in its console again
+    addEventListener('pageshow', e => {
+        if (!e.persisted || !anim) return;
+        anim.cancel();
+        anim = null;
+        con.classList.add('in', 'power');
+        document.body.classList.remove('fx-busy');
+    });
+}
