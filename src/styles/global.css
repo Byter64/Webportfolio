@@ -812,11 +812,13 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
      The fields share that space (rows of equal height), the sentences sit in the middle of their boxes. */
   /* --note-h: just enough for four fields of three to four lines (no large empty boxes) */
   .pf-side{--note-h:345px}
-  .pf-mine{flex:1 1 0;min-height:0;max-height:var(--note-h);margin-bottom:auto;display:flex;flex-direction:column}
+  .pf-mine{flex:none;height:var(--note-h);margin-bottom:auto;display:flex;flex-direction:column}
   .pf-mf{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
   .pf-mf li{grid-template-rows:auto minmax(0,1fr)}
   .pf-mf-box{display:flex;align-items:center}
-  .pf-remote{margin-bottom:-10px}
+  /* the remote's size: remote-fit.js makes it fill the space between the note and the desk (--rc-zoom). It always
+     stands at the front of the desk (62 px into it, whatever its size). */
+  .pf-remote{margin-bottom:calc(-62px / var(--rc-zoom,1));zoom:var(--rc-zoom,1)}
   /* on the screen: the info lies over the lower left of the picture */
   .pf-screen{aspect-ratio:16/9}
   .pf-shot{position:absolute;inset:0;aspect-ratio:auto}
@@ -832,13 +834,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf-facts dd{font-size:clamp(13px,1.25cqw,17px)}
   .pf-msg{top:2.6cqw;right:2.6cqw;font-size:clamp(13px,1.3cqw,18px)}
 }
-/* up to 1000 px height: the remote stands further forward on the desk (lower), leaving the note its room */
-@media (min-width:761px) and (max-height:1000px){
-  .pf-remote{margin-bottom:-62px}
-}
-/* short screens (up to 940 px height): a smaller remote */
+/* low windows (up to 940 px height): flatter keys, so the remote can stay large enough to read */
 @media (min-width:761px) and (max-height:940px){
-  .pf-remote{gap:6px;padding:12px 14px 20px;margin-bottom:-62px;zoom:.88}
+  .pf-remote{gap:6px;padding:12px 14px 20px}
   .rc-b{width:26px;height:26px}.rc-power{width:30px;height:30px}
   .rc-rock button,.rc-rock a{height:23px}
   .rc-pad{gap:4px 10px}.rc-pad button{height:19px;font-size:11px;box-shadow:0 2px 0 var(--ink)}
@@ -859,8 +857,6 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* very short screens: a more compact note so four fields still fit above the remote */
 @media (min-width:761px) and (max-height:780px){
   .pf-side{--note-h:235px}
-  /* a smaller remote leaves the note room for at least three lines per field */
-  .pf-remote{zoom:.78}
   .pf-side{gap:10px}
   .pf-mine{padding:10px 10px 32px}
   .pf-mine-h{margin-bottom:10px;font-size:17px}
