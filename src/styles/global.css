@@ -707,6 +707,12 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-nosig .px{padding:8px 12px;background:rgba(10,12,16,.75);color:#E3E7EE;font-size:11px}
 .pf-static{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transition:opacity .12s}
 .pf-screen.zap .pf-static{opacity:.9;animation:pf-snow .2s steps(2) infinite}
+/* the "zipp" of a channel change (tv-zip.js): a bright line snaps open over the whole picture and fades, with a few
+   bright streaks running through it */
+.pf-zip{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
+  background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(244,247,251,.35) 9px 11px),linear-gradient(0deg,transparent 30%,#F4F7FB 47% 53%,transparent 70%)}
+.pf-zip.go{animation:pf-zip .26s cubic-bezier(.2,.8,.3,1)}
+@keyframes pf-zip{0%{opacity:1;transform:scaleY(.02) scaleX(1.05)}30%{opacity:.95;transform:scaleY(1.2)}100%{opacity:0;transform:scaleY(1.6)}}
 @keyframes pf-snow{to{background-position:67px 43px}}
 .pf-tv.chan :is(.pf-shot,.pf-osd){opacity:0}
 .pf-tv.off :is(.pf-chan,.pf-nosig){visibility:hidden}
