@@ -20,12 +20,13 @@ export function initProjectCart() {
         if (anim) return;
         document.body.classList.add('fx-busy');
         con.classList.remove('power');
-        const h = cart.getBoundingClientRect().height, x = 'translateX(-50%) ';
+        // far enough up to clear the console's top edge (the DS card starts fully hidden behind the upper screen)
+        const cr = cart.getBoundingClientRect(), h = Math.max(cr.height, cr.bottom - con.getBoundingClientRect().top + 6) / 1.1, x = 'translateX(-50%) ';
         // pressed down a little, then pushed up out of the slot, then it lifts off and fades
         anim = cart.animate([
-            { transform: x + 'translateY(0)' },
-            { transform: x + 'translateY(4%)', offset: 0.12, easing: 'cubic-bezier(.2,.7,.2,1)' },
-            { transform: x + `translateY(${-h * 1.1}px)`, offset: 0.7, easing: 'ease-in' },
+            { transform: x + 'translateY(0)', opacity: 1 },
+            { transform: x + 'translateY(4%)', opacity: 1, offset: 0.12, easing: 'cubic-bezier(.2,.7,.2,1)' },
+            { transform: x + `translateY(${-h * 1.1}px)`, opacity: 1, offset: 0.7, easing: 'ease-in' },
             { transform: x + `translateY(${-h * 1.1 - 24}px)`, opacity: 0 }
         ], { duration: 950, fill: 'forwards' });
         setTimeout(() => con.classList.remove('in'), 200);

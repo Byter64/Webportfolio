@@ -806,7 +806,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf-tv .rc-gba{left:auto;right:calc(100% * -34 / 420);width:calc(100% * 58 / 420);aspect-ratio:116/66}
   .pf-tv .rc-ds{left:auto;right:calc(100% * -34 / 420);width:calc(100% * 53 / 420);aspect-ratio:106/111}
   /* the project's module stands in the console's slot, as after inserting it on the start page: as wide as the slot
-     (times the fit there) and as deep in it (N64 27 %, GBA 60 %, DS 55 % so the card still shows). Sizes in cqw =
+     (times the fit there) and as deep in it (N64 27 %, GBA 60 %; the DS card is fully in). Sizes in cqw =
      % of the console's width. GBA and DS: the console lies over the lower part of the module; N64: the module stands
      on the top deck, a copy of the console's front without the deck (.rc-front) lies over it. */
   .pf-tv .room-con{container-type:inline-size}
@@ -816,7 +816,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .rc-n64 .pf-cart{--w:44.5cqw;top:-12.87cqw;z-index:2}
   .pf-tv .room-con .rc-front{z-index:3;filter:none;pointer-events:none}
   .rc-gba .pf-cart{--w:39.6cqw;top:-9.72cqw}
-  .rc-ds .pf-cart{--w:24.3cqw;top:-11.6cqw}
+  /* DS: the card slot is at half height, behind the open lid; the card sits fully behind the upper screen and only
+     shows while it is pulled out (lid: 0 to 48.4cqw, card 25.8cqw high) */
+  .rc-ds .pf-cart{--w:24.3cqw;top:22.6cqw}
   /* the whole console takes you back too (project-cart.js); the module's own click area reaches a bit beyond it */
   .pf-tv .room-con{cursor:pointer;z-index:6} /* in front of everything on the screen (picture, info, channels, snow, messages) */
   .pf-cart::after{content:"";position:absolute;inset:-12px -10px 0}
