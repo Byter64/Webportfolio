@@ -1,13 +1,21 @@
 // Project page: the project's module stands in its console. Clicking it ejects the module (the console switches off,
-// the module comes up out of the slot and flies off), then the overview opens. Without animations the link just works.
+// the module comes up out of the slot and flies off), then the overview opens. The whole console counts as well, not
+// only the module. Without animations the link just works.
 export function initProjectCart() {
     const cart = document.querySelector('.pf-cart[data-eject]');
     if (!cart || !cart.animate) return;
     const con = cart.closest('.room-con');
     let anim = null;
-    cart.addEventListener('click', e => {
-        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // new tab / window: plain link
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    con.addEventListener('click', e => {
+        const onLink = !!e.target.closest('.pf-cart');
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) { // new tab / window
+            if (!onLink) open(cart.href, '_blank');
+            return;
+        }
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (!onLink) location.href = cart.href;
+            return;
+        }
         e.preventDefault();
         if (anim) return;
         document.body.classList.add('fx-busy');

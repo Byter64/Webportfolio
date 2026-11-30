@@ -817,7 +817,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf-tv .room-con .rc-front{z-index:3;filter:none;pointer-events:none}
   .rc-gba .pf-cart{--w:39.6cqw;top:-9.72cqw}
   .rc-ds .pf-cart{--w:24.3cqw;top:-11.6cqw}
-  .pf-cart:hover .body{transform:translateY(-4%)}
+  /* the whole console takes you back too (project-cart.js); the module's own click area reaches a bit beyond it */
+  .pf-tv .room-con{cursor:pointer;z-index:6} /* in front of everything on the screen (picture, info, channels, snow, messages) */
+  .pf-cart::after{content:"";position:absolute;inset:-12px -10px 0}
+  .pf-tv .room-con:hover .pf-cart .body{transform:translateY(-4%)}
   /* the remote always stands on the desk at the same place; the note hangs at the top (if both do not fit, the note
      moves up, never the remote) */
   .pf-side{grid-area:side;justify-content:flex-end;padding-top:22px}
