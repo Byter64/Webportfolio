@@ -98,8 +98,14 @@ export async function loadContent() {
                 throw new Error('Doppelte Achievement-ID: ' + p.badge.id);
             badgeIds.add(p.badge.id);
         }
-    // TV channels 2, 3, 4 … on the project pages (channel 1 is the project); no settings page = no extra channels
-    const tv = { channels: (tvSettings?.channels || []).map((ch, i) => ({ ...ch, asset: asset(ch.video, ['video'], 'Fernsehsender ' + (i + 2)) })) };
+    // Channel 1 is the project. The remaining channels may have gaps, so validate their explicit numbers.
+    const channelNumbers = new Set([1]);
+    const tv = { channels: (tvSettings?.channels || []).map(ch => {
+        if (!Number.isInteger(ch.number) || ch.number < 2 || ch.number > 10 || channelNumbers.has(ch.number))
+            throw new Error('Ungültige oder doppelte Fernsehsendernummer: ' + ch.number);
+        channelNumbers.add(ch.number);
+        return { ...ch, asset: asset(ch.video, ['video'], 'Fernsehsender ' + ch.number) };
+    }).sort((a, b) => a.number - b.number) };
     asset(site.portrait, ['image'], 'Porträt');
     asset(site.pdf, ['pdf'], 'Portfolio-PDF');
     asset(site.socialImage, ['image'], 'SEO-Bild');

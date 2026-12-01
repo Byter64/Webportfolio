@@ -1,8 +1,0 @@
-key: tv-apollo-11
-file:
-  discriminant: existing
-  value: public/assets/video/tv/apollo-11-moonwalk.webm
-alt:
-  en: "Apollo 11 television broadcast: Neil Armstrong descends the lunar module ladder, original and restored footage side by side (NASA, 1969)"
-  de: "Apollo-11-Fernsehübertragung: Neil Armstrong steigt die Leiter der Mondfähre hinab, Original und restaurierte Aufnahme nebeneinander (NASA, 1969)"
-pixel: false

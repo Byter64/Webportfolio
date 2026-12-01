@@ -1,6 +1,6 @@
 // The remote control on the project page. Its link keys are plain links; the other buttons play with the TV:
 // power switches it off and on, i hides / shows the on-screen info, M mutes, + / − changes the volume,
-// CH ▲ / ▼ and the number keys switch channels. Channel 1 is the project, the next ones are the TV clips set on
+// CH ▲ / ▼ and the number keys switch channels. Channel 1 is the project; numbered TV clips are set on
 // the Keystatic page "Fernsehsender" (.pf-chan, loaded only when chosen); every other number shows snow and "no signal".
 // Videos start muted (needed for autoplay); M and the volume buttons control the sound of the current one.
 export function initProjectTV() {
@@ -13,8 +13,11 @@ export function initProjectTV() {
     var nosig = tv.querySelector('.pf-nosig');
     var chans = {};
     tv.querySelectorAll('.pf-chan').forEach(function (c) { chans[c.getAttribute('data-ch')] = c; });
-    var total = 1 + Object.keys(chans).length;
-    var state = { off: false, noinfo: false, muted: true, vol: 6, ch: 1 };
+    var channelNumbers = [1].concat(Object.keys(chans).map(Number).sort(function (a, b) { return a - b; }));
+    var channelEpoch = performance.now() / 1000;
+    var channelOffsets = {};
+    Object.keys(chans).forEach(function (k) { channelOffsets[k] = Math.random(); });
+    var state = { off: false, noinfo: false, muted: true, vol: 8, ch: 1 };
     var timer, zapTimer;
     function show(html) {
         if (!msg) return;
@@ -40,6 +43,19 @@ export function initProjectTV() {
         v.volume = state.vol / 10;
     }
     function play(v) { if (v) v.play().catch(function () { }); }
+    function syncChannel(v, n) {
+        if (!Number.isFinite(v.duration) || v.duration <= 0) return;
+        // A channel keeps broadcasting while nobody watches it. Returning to it picks up at its current point.
+        var elapsed = performance.now() / 1000 - channelEpoch;
+        var position = (channelOffsets[n] * v.duration + elapsed) % v.duration;
+        try { v.currentTime = position; } catch (e) { /* The browser may not have a seekable range yet. */ }
+    }
+    function nextChannel(direction) {
+        var i = channelNumbers.indexOf(state.ch);
+        if (i !== -1) return channelNumbers[(i + direction + channelNumbers.length) % channelNumbers.length];
+        var available = channelNumbers.filter(function (n) { return direction > 0 ? n > state.ch : n < state.ch; });
+        return available.length ? available[direction > 0 ? 0 : available.length - 1] : channelNumbers[direction > 0 ? 0 : channelNumbers.length - 1];
+    }
     // Browsers put a "pop out" (picture-in-picture) button on a video when the pointer is over it. On the TV the
     // video element itself stays invisible: its frames are drawn onto a canvas in its place (the video keeps
     // playing and gives the sound), so no browser shows the button. The attribute is set as well.
@@ -83,13 +99,17 @@ export function initProjectTV() {
             var v = c.querySelector('video');
             if (!v) {
                 v = document.createElement('video');
+                v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.muted = true;
                 v.src = c.getAttribute('data-src');
-                v.loop = true; v.playsInline = true; v.preload = 'auto';
                 c.insertBefore(v, c.firstChild);
                 onScreen(v);
+                v.addEventListener('loadedmetadata', function () {
+                    if (state.ch !== n || state.off) return;
+                    syncChannel(v, n);
+                    play(v);
+                });
             }
-            v.currentTime = 0;
-            play(v);
+            if (v.readyState >= 1) { syncChannel(v, n); play(v); }
         }
         sound();
     }
@@ -110,7 +130,8 @@ export function initProjectTV() {
             state.off = !state.off;
             tv.classList.toggle('off', state.off);
             var v = current();
-            if (v) { if (state.off) v.pause(); else play(v); }
+            if (state.off) { if (v) v.pause(); }
+            else tune(state.ch);
         },
         info: function () {
             state.noinfo = !state.noinfo;
@@ -123,9 +144,9 @@ export function initProjectTV() {
         },
         up: function () { state.vol = Math.min(10, state.vol + 1); state.muted = false; sound(); show((de ? 'Lautstärke' : 'Volume') + bars()); },
         down: function () { state.vol = Math.max(0, state.vol - 1); sound(); show((de ? 'Lautstärke' : 'Volume') + bars()); },
-        // CH ▲ / ▼ go round the real channels: the project and the clips set in Keystatic
-        chup: function () { zap(state.ch >= total ? 1 : state.ch + 1); },
-        chdown: function () { zap(state.ch <= 1 || state.ch > total ? total : state.ch - 1); },
+        // CH ▲ / ▼ go round the assigned channels, including gaps between their numbers.
+        chup: function () { zap(nextChannel(1)); },
+        chdown: function () { zap(nextChannel(-1)); },
         ch: function (b) { zap(+b.getAttribute('data-ch') || 10); },
     };
     document.querySelectorAll('.pf-remote [data-rc]').forEach(function (b) {

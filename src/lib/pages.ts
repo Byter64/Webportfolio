@@ -266,8 +266,8 @@ ${footer(t, rel, lang)}`;
             ['team', t.team, `${pawns}<span>${esc(p.team === 1 ? t.solo : String(p.team))}</span>`],
             p.tech.length ? ['tech', t.tech, p.tech.map(esc).join(' · ')] : null,
         ].filter(Boolean);
-        // TV channels: 1 is the project itself, the next ones come from the Keystatic page "Fernsehsender"
-        // (old TV clips); every other number shows snow and "no signal". A clip loads only when its channel is chosen.
+        // TV channels: 1 is the project itself; numbered clips come from the Keystatic page "Fernsehsender".
+        // Every unassigned number shows snow and "no signal". A clip loads only when its channel is chosen.
         const channels = c.tv.channels;
         const rcLabel = de
             ? { power: 'Fernseher aus/an', mute: 'Stummschalten', up: 'Lauter', down: 'Leiser', chup: 'Nächster Sender', chdown: 'Vorheriger Sender', ch: 'Sender', color: 'Farbtaste' }
@@ -297,7 +297,7 @@ ${footer(t, rel, lang)}`;
         </header>
         <dl class="pf-facts">${facts.map(([key, label, v]) => `<div class="pf-f-${key}"><dt class="px">${label}</dt><dd>${v}</dd></div>`).join('')}</dl>
       </div>
-      ${channels.map((ch, n) => `<div class="pf-chan" data-ch="${n + 2}" data-src="${esc(ch.asset.url)}" hidden><p class="pf-chan-cap">${esc(L(ch.caption, lang))}${L(ch.source, lang) ? ` <span>(${esc(L(ch.source, lang))})</span>` : ''}</p></div>`).join('')}
+      ${channels.map(ch => `<div class="pf-chan" data-ch="${ch.number}" data-src="${esc(ch.asset.url)}" role="group" aria-label="${esc(L(ch.caption, lang))}" hidden></div>`).join('')}
       <div class="pf-nosig" hidden><span class="px">${de ? 'Kein Signal' : 'No signal'}</span></div>
       <div class="pf-static" aria-hidden="true"></div>
       <div class="pf-msg" aria-live="polite"></div>

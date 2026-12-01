@@ -44,7 +44,9 @@ Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Abschnitt-IDs s
 
 ## Weitere Inhalte
 
-Unter **Einstellungen → Fernsehsender** stehen die Videos, die der Fernseher auf den Projektseiten zeigt, wenn man auf der Fernbedienung den Sender wechselt. Sender 1 ist immer das jeweilige Projekt; die Einträge der Liste sind die Sender 2, 3, 4 … in dieser Reihenfolge. Jeder Sender hat ein Video aus der Medienübersicht sowie Titel und Quelle/Lizenz für die Einblendung. Nur Videos verwenden, die veröffentlicht werden dürfen (z. B. gemeinfrei).
+Unter **Einstellungen → Fernsehsender** stehen die Videos, die der Fernseher auf den Projektseiten zeigt, wenn man auf der Fernbedienung den Sender wechselt. Sender 1 ist immer das jeweilige Projekt; für jeden weiteren Eintrag wird eine eindeutige Sendernummer von 2 bis 10 vergeben. Freie Nummern zeigen „Kein Signal“. Jeder Sender hat ein Video aus der Medienübersicht, einen Sendernamen für die Vorlesefunktion und eine hinterlegte Quelle/Lizenz. Auf dem Fernsehbild wird kein Videoname eingeblendet. Nur Videos verwenden, die veröffentlicht werden dürfen (z. B. gemeinfrei).
+
+Die Tonspuren der Fernsehsender sind auf etwa −16 LUFS mit Spitzen unter −1,5 dBTP abgestimmt. Neue Sendervideos sollten auf dieselbe Lautheit gebracht werden.
 
 Unter **About & Contact** stehen die Keystatic-Seiten **Profil und Kontakt** für gemeinsame Angaben, Porträt, Social-Links und PDF sowie **Skills und Stärken** für Skillgruppen und Perks. **Seitentexte und Oberfläche** enthält die Überschriften und Beschreibungen der Startseite, der About-&-Contact-Seite und weiterer Ansichten. **Rechtliches** ist eine eigene Einstellungsseite. Musik wird wie jedes andere Projekt in der **Projektübersicht** bearbeitet.
 

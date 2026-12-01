@@ -1,0 +1,8 @@
+key: tv-toto-und-harry
+file:
+  discriminant: existing
+  value: public/assets/video/tv/channel-4-toto-und-harry.webm
+alt:
+  en: "Toto and Harry in the time-loop sketch from Switch Reloaded"
+  de: "Toto und Harry im Zeitschleifen-Sketch von Switch Reloaded"
+pixel: false

@@ -1,22 +1,73 @@
 channels:
-  - video: tv-apollo-11
+  - number: 2
+    video: tv-heute-wetter
     caption:
-      en: Apollo 11 · first steps on the Moon · NASA, 1969
-      de: Apollo 11 · erste Schritte auf dem Mond · NASA, 1969
+      en: heute weather · Özden Terli · 5 October 2024
+      de: heute Wetter · Özden Terli · 5. Oktober 2024
     source:
-      en: public domain · Wikimedia Commons
-      de: gemeinfrei · Wikimedia Commons
-  - video: tv-gillette-1956
+      en: YouTube · Wetter-Kanal
+      de: YouTube · Wetter-Kanal
+  - number: 3
+    video: tv-bares-fuer-rares
     caption:
-      en: TV commercial · Gillette Super-Speed · c. 1956
-      de: Fernsehwerbung · Gillette Super-Speed · um 1956
+      en: Bares für Rares · Anton Mauve painting
+      de: Bares für Rares · Gemälde von Anton Mauve
     source:
-      en: public domain · Wikimedia Commons
-      de: gemeinfrei · Wikimedia Commons
-  - video: tv-feline-follies-1919
+      en: YouTube · Bares für Rares
+      de: YouTube · Bares für Rares
+  - number: 4
+    video: tv-toto-und-harry
     caption:
-      en: Cartoon · Felix the Cat in “Feline Follies” · 1919
-      de: Zeichentrick · Felix the Cat in „Feline Follies“ · 1919
+      en: Toto und Harry · The Time Loop · Switch Reloaded
+      de: Toto und Harry · Die Zeitschleife · Switch Reloaded
     source:
-      en: public domain · Wikimedia Commons
-      de: gemeinfrei · Wikimedia Commons
+      en: YouTube · Switch reloaded
+      de: YouTube · Switch reloaded
+  - number: 5
+    video: tv-howl-japanese
+    caption:
+      en: Howl's Moving Castle · Breakfast scene · Japanese audio
+      de: Das wandelnde Schloss · Frühstücksszene · japanischer Ton
+    source:
+      en: YouTube · Netflix Anime
+      de: YouTube · Netflix Anime
+  - number: 6
+    video: tv-spongebob-aushilfe
+    caption:
+      en: SpongeBob · Aushilfe Gesucht (Part 2)
+      de: SpongeBob · Aushilfe Gesucht (Teil 2)
+    source:
+      en: YouTube · series loader
+      de: YouTube · series loader
+  - number: 7
+    video: tv-ww2-rap-battle
+    caption:
+      en: Did WW2 End with a Rap Battle?
+      de: Endete der Zweite Weltkrieg mit einem Rap-Battle?
+    source:
+      en: YouTube · DocuDubery
+      de: YouTube · DocuDubery
+  - number: 8
+    video: tv-remi-gaillard-ufo
+    caption:
+      en: UFO / OVNI · Rémi Gaillard
+      de: UFO / OVNI · Rémi Gaillard
+    source:
+      en: YouTube · Rémi GAILLARD
+      de: YouTube · Rémi GAILLARD
+  - number: 9
+    video: tv-onion-news
+    caption:
+      en: The Onion · Political Talk Show Host and Manslaughter Law
+      de: The Onion · Talkshow über Schlupflöcher im Totschlagsrecht
+    source:
+      en: YouTube · The Onion
+      de: YouTube · The Onion
+  - number: 10
+    video: tv-lluki
+    caption:
+      en: Lluki · Episodi 1 · Nova Partida
+      de: Lluki · Episodi 1 · Nova Partida
+    source:
+      en: YouTube · Lluc Gaux
+      de: YouTube · Lluc Gaux

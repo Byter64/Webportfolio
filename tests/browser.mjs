@@ -45,6 +45,44 @@ try {
   await page.goto(base + '/de/projects/music.html');
   assert.equal(await page.locator('body').getAttribute('data-project'), 'music');
   assert.equal(await page.locator('h1').first().innerText(), 'Musik');
+  const tvPage = await browser.newPage({ reducedMotion: 'reduce' });
+  await tvPage.addInitScript(() => { Math.random = () => 0.5; });
+  await tvPage.goto(base + '/de/projects/tony-blob.html');
+  assert.deepEqual(await tvPage.locator('.pf-chan').evaluateAll(channels => channels.map(channel => Number(channel.dataset.ch))), [2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(await tvPage.locator('.pf-chan-cap').count(), 0);
+  await tvPage.locator('.pf-remote [data-rc="ch"][data-ch="7"]').click();
+  try {
+    await tvPage.waitForFunction(() => {
+      const video = document.querySelector('.pf-chan[data-ch="7"] video');
+      return video && Number.isFinite(video.duration) && video.duration > 0 &&
+        video.currentTime > video.duration * 0.4 && video.currentTime < video.duration * 0.6 && !video.paused;
+    }, null, { timeout: 20000 });
+  } catch (error) {
+    console.log('TV video state:', await tvPage.locator('.pf-chan[data-ch="7"] video').evaluate(video => ({
+      readyState: video.readyState, duration: video.duration, currentTime: video.currentTime,
+      paused: video.paused, error: video.error?.message, src: video.currentSrc,
+      seekable: Array.from({ length: video.seekable.length }, (_, i) => [video.seekable.start(i), video.seekable.end(i)]),
+      buffered: Array.from({ length: video.buffered.length }, (_, i) => [video.buffered.start(i), video.buffered.end(i)]),
+    })));
+    throw error;
+  }
+  await tvPage.locator('.pf-remote [data-rc="ch"][data-ch="5"]').click();
+  await tvPage.waitForFunction(() => {
+    const video = document.querySelector('.pf-chan[data-ch="5"] video');
+    return video && Number.isFinite(video.duration) && video.duration > 0 &&
+      video.currentTime > video.duration * 0.4 && video.currentTime < video.duration * 0.6 && !video.paused;
+  }, null, { timeout: 20000 });
+  await tvPage.locator('.pf-remote [data-rc="ch"][data-ch="4"]').click();
+  assert.equal(await tvPage.locator('.pf-chan[data-ch="4"]').isVisible(), true);
+  await tvPage.locator('.pf-remote [data-rc="ch"][data-ch="0"]').click();
+  assert.equal(await tvPage.locator('.pf-chan[data-ch="10"]').isVisible(), true);
+  await tvPage.locator('.pf-remote [data-rc="chup"]').click();
+  assert.equal(await tvPage.locator('.pf-tv').evaluate(tv => tv.classList.contains('chan')), false);
+  await tvPage.locator('.pf-remote [data-rc="chdown"]').click();
+  assert.equal(await tvPage.locator('.pf-chan[data-ch="10"]').isVisible(), true);
+  await tvPage.locator('.pf-remote [data-rc="ch"][data-ch="1"]').click();
+  assert.equal(await tvPage.locator('.pf-tv').evaluate(tv => tv.classList.contains('chan')), false);
+  await tvPage.close();
   assert.equal((await page.goto(base + '/keystatic')).status(), 404);
   const noJS = await browser.newPage({ javaScriptEnabled: false });
   await noJS.goto(base + '/');
@@ -53,7 +91,7 @@ try {
   await blocked.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw Error('disabled'); } }));
   await blocked.goto(base + '/');
   assert.equal(await blocked.locator('[data-xp-count]').innerText(), `0/${manifest.projects.length}`);
-  console.log('Browserprüfung: sechs Layouts, Navigation, Fortschritt, Zurück, ohne JavaScript, gesperrter Speicher, Editor-Ausschluss.');
+  console.log('Browserprüfung: sechs Layouts, Navigation, Fortschritt, TV-Sender, Zurück, ohne JavaScript, gesperrter Speicher, Editor-Ausschluss.');
 } finally {
   await browser.close();
 }

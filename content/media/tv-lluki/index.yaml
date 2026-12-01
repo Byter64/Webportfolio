@@ -1,0 +1,8 @@
+key: tv-lluki
+file:
+  discriminant: existing
+  value: public/assets/video/tv/channel-10-lluki.webm
+alt:
+  en: "First episode of Bit a Bit cap a Dinamarca by Lluc Gaux"
+  de: "Erste Folge von Bit a Bit cap a Dinamarca von Lluc Gaux"
+pixel: false

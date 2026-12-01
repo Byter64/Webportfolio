@@ -1,0 +1,8 @@
+key: tv-spongebob-aushilfe
+file:
+  discriminant: existing
+  value: public/assets/video/tv/channel-6-spongebob-aushilfe.webm
+alt:
+  en: "SpongeBob video Aushilfe Gesucht, part two"
+  de: "SpongeBob-Video Aushilfe Gesucht, Teil zwei"
+pixel: false

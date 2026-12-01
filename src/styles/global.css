@@ -692,7 +692,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-msg .vol{display:inline-flex;gap:3px;margin-left:10px;vertical-align:-2px}
 .pf-msg .vol i{width:6px;height:14px;background:#46D369}
 .pf-msg .vol i.off{background:#3A414A}
-/* channels 2–4 (old TV clips, 4:3 with black bars) and "no signal" for every other number */
+/* numbered TV clips and "no signal" for every unassigned number */
 .pf-chan,.pf-nosig{position:absolute;inset:0;z-index:2;background:#000}
 .pf-chan[hidden],.pf-nosig[hidden]{display:none}
 .pf-chan :is(video,canvas){width:100%;height:100%;object-fit:contain}
