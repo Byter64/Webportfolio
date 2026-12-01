@@ -761,10 +761,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-remote{--u:1px;position:relative;align-self:center;width:min(100%,calc(172*var(--u)));display:grid;gap:calc(13*var(--u));padding:calc(18*var(--u)) calc(16*var(--u)) calc(28*var(--u));background:var(--ink);border:calc(2*var(--u)) solid var(--line);border-radius:calc(42*var(--u)) calc(42*var(--u)) calc(28*var(--u)) calc(28*var(--u));box-shadow:calc(6*var(--u)) calc(6*var(--u)) 0 var(--ink)}
 .rc-top{display:flex;justify-content:space-between;align-items:center;padding:0 calc(4*var(--u))}
 .rc-b{display:grid;place-items:center;width:calc(30*var(--u));height:calc(30*var(--u));padding:0;border-radius:50%;border:calc(2*var(--u)) solid var(--ink);background:var(--line);color:var(--fg);font:700 calc(15*var(--u))/1 Georgia,serif;cursor:pointer;box-shadow:0 calc(3*var(--u)) 0 var(--ink)}
-/* mute: a speaker, crossed out while the sound is off (tv-zip.js keeps .is-muted in step with the TV) */
+/* mute: the usual printed symbol, a crossed-out speaker (it does not change, like on a real remote) */
 .rc-mute svg{width:calc(17*var(--u));height:calc(17*var(--u));fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .rc-mute .spk{fill:currentColor}
-.rc-mute.is-muted .on,.rc-mute:not(.is-muted) .off{display:none}
 .rc-power{position:relative;width:calc(34*var(--u));height:calc(34*var(--u));background:var(--blue-hi)}
 .rc-power::before{content:"";width:calc(12*var(--u));height:calc(12*var(--u));border:calc(2*var(--u)) solid var(--ink);border-top-color:transparent;border-radius:50%}
 .rc-power::after{content:"";position:absolute;left:50%;top:calc(7*var(--u));width:calc(2*var(--u));height:calc(9*var(--u));margin-left:-1px;background:var(--ink);border-radius:calc(1*var(--u))}

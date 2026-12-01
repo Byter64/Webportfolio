@@ -1,5 +1,5 @@
 // Project page: a short TV "zipp" when the remote changes the channel – the picture snaps open from a bright line,
-// with a short electric sound – and the speaker on the remote's mute key. project-tv.js does the switching and
+// with a short electric sound. project-tv.js does the switching and
 // shows a little snow (.pf-screen.zap) only when the channel really changes; this module joins in right after it.
 // The sound is made in the browser (Web Audio), stays quiet after the TV was muted with the mute key, and is
 // skipped together with the animation for reduced motion.
@@ -44,21 +44,13 @@ export function initTvZip() {
     zip.className = 'pf-zip';
     zip.setAttribute('aria-hidden', 'true');
     screen.appendChild(zip);
-    // the TV's sound, followed like project-tv.js does it (videos start muted, mute toggles, + switches the sound on,
-    // volume 0 is silent). The mute key shows it (.is-muted: crossed-out speaker). The zipp itself only stays quiet
-    // once the mute key was used: the videos start muted just so they may play by themselves.
-    let touched = false, muted = true, vol = 6;
-    const muteKey = document.querySelector('.pf-remote [data-rc="mute"]');
+    // the TV's sound, followed like project-tv.js does it (videos start muted, the mute key toggles, + switches the
+    // sound on). The zipp only stays quiet once the mute key was used: the videos start muted just so they may play
+    // by themselves.
+    let touched = false, muted = true;
     const tvOff = () => !!document.querySelector('.pf-tv.off'); // a switched-off TV ignores these keys
-    const show = () => {
-        if (!muteKey) return;
-        const silent = muted || vol === 0;
-        muteKey.classList.toggle('is-muted', silent);
-        muteKey.setAttribute('aria-pressed', String(silent));
-    };
-    muteKey?.addEventListener('click', () => { if (tvOff()) return; touched = true; muted = !muted; show(); });
-    document.querySelectorAll('.pf-remote [data-rc="up"]').forEach(b => b.addEventListener('click', () => { if (tvOff()) return; touched = true; muted = false; vol = Math.min(10, vol + 1); show(); }));
-    document.querySelectorAll('.pf-remote [data-rc="down"]').forEach(b => b.addEventListener('click', () => { if (tvOff()) return; vol = Math.max(0, vol - 1); show(); }));
+    document.querySelectorAll('.pf-remote [data-rc="mute"]').forEach(b => b.addEventListener('click', () => { if (tvOff()) return; touched = true; muted = !muted; }));
+    document.querySelectorAll('.pf-remote [data-rc="up"]').forEach(b => b.addEventListener('click', () => { if (tvOff()) return; touched = true; muted = false; }));
     document.querySelectorAll('.pf-remote [data-rc="chup"],.pf-remote [data-rc="chdown"],.pf-remote [data-rc="ch"]').forEach(b => {
         b.addEventListener('click', () => {
             if (!screen.classList.contains('zap')) return; // same channel, TV off or reduced motion: no switch to show
