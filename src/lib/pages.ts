@@ -270,10 +270,10 @@ ${footer(t, rel, lang)}`;
         // (old TV clips); every other number shows snow and "no signal". A clip loads only when its channel is chosen.
         const channels = c.tv.channels;
         const rcLabel = de
-            ? { power: 'Fernseher aus/an', info: 'Bildschirmtext aus/an', mute: 'Ton aus/an', up: 'Lauter', down: 'Leiser', chup: 'Nächster Sender', chdown: 'Vorheriger Sender', ch: 'Sender', color: 'Farbtaste' }
-            : { power: 'TV off/on', info: 'Hide/show the on-screen info', mute: 'Mute/unmute', up: 'Volume up', down: 'Volume down', chup: 'Next channel', chdown: 'Previous channel', ch: 'Channel', color: 'Colour key' };
+            ? { power: 'Fernseher aus/an', mute: 'Stummschalten', up: 'Lauter', down: 'Leiser', chup: 'Nächster Sender', chdown: 'Vorheriger Sender', ch: 'Sender', color: 'Farbtaste' }
+            : { power: 'TV off/on', mute: 'Mute', up: 'Volume up', down: 'Volume down', chup: 'Next channel', chdown: 'Previous channel', ch: 'Channel', color: 'Colour key' };
         const remote = `<div class="pf-remote">
-    <div class="rc-top"><button type="button" class="rc-b rc-power" data-rc="power" aria-label="${rcLabel.power}"></button><button type="button" class="rc-b rc-info" data-rc="info" aria-label="${rcLabel.info}">i</button><button type="button" class="rc-b rc-mute px" data-rc="mute" aria-label="${rcLabel.mute}">M</button></div>
+    <div class="rc-top"><button type="button" class="rc-b rc-power" data-rc="power" aria-label="${rcLabel.power}"></button><button type="button" class="rc-b rc-mute is-muted" data-rc="mute" aria-label="${rcLabel.mute}" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button></div>
     <div class="rc-pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(n => `<button type="button" data-rc="ch" data-ch="${n}" aria-label="${rcLabel.ch} ${n}">${n}</button>`).join('')}</div>
     <div class="rc-rockers">
       <div class="rc-rock"><button type="button" data-rc="up" aria-label="${rcLabel.up}">+</button><span class="px" aria-hidden="true">Vol</span><button type="button" data-rc="down" aria-label="${rcLabel.down}">−</button></div>

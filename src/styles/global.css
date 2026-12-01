@@ -699,8 +699,6 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* the video element only feeds the canvas drawn in its place (project-tv.js), so no "pop out" button appears on it */
 .pf-src{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
 .pf-shot canvas.hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pf-chan-cap{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 10px;background:rgba(10,12,16,.78);border-radius:4px;color:#E3E7EE;font:600 13px/1.3 var(--f-body)}
-.pf-chan-cap span{font-weight:400;color:#AEB6C2}
 /* snow: grey noise, kept soft (low contrast, no flashes) */
 .pf-nosig,.pf-static{background:#4A4F55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 .pf-nosig{display:grid;place-items:center;animation:pf-snow .4s steps(2) infinite}
@@ -761,7 +759,10 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-remote{--u:1px;position:relative;align-self:center;width:min(100%,calc(172*var(--u)));display:grid;gap:calc(13*var(--u));padding:calc(18*var(--u)) calc(16*var(--u)) calc(28*var(--u));background:var(--ink);border:calc(2*var(--u)) solid var(--line);border-radius:calc(42*var(--u)) calc(42*var(--u)) calc(28*var(--u)) calc(28*var(--u));box-shadow:calc(6*var(--u)) calc(6*var(--u)) 0 var(--ink)}
 .rc-top{display:flex;justify-content:space-between;align-items:center;padding:0 calc(4*var(--u))}
 .rc-b{display:grid;place-items:center;width:calc(30*var(--u));height:calc(30*var(--u));padding:0;border-radius:50%;border:calc(2*var(--u)) solid var(--ink);background:var(--line);color:var(--fg);font:700 calc(15*var(--u))/1 Georgia,serif;cursor:pointer;box-shadow:0 calc(3*var(--u)) 0 var(--ink)}
-.rc-b.px{font:calc(8*var(--u))/1 var(--f-pixel)}
+/* mute: a speaker, crossed out while the sound is off (tv-zip.js keeps .is-muted in step with the TV) */
+.rc-mute svg{width:calc(17*var(--u));height:calc(17*var(--u));fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rc-mute .spk{fill:currentColor}
+.rc-mute.is-muted .on,.rc-mute:not(.is-muted) .off{display:none}
 .rc-power{position:relative;width:calc(34*var(--u));height:calc(34*var(--u));background:var(--blue-hi)}
 .rc-power::before{content:"";width:calc(12*var(--u));height:calc(12*var(--u));border:calc(2*var(--u)) solid var(--ink);border-top-color:transparent;border-radius:50%}
 .rc-power::after{content:"";position:absolute;left:50%;top:calc(7*var(--u));width:calc(2*var(--u));height:calc(9*var(--u));margin-left:-1px;background:var(--ink);border-radius:calc(1*var(--u))}
