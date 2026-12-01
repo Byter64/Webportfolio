@@ -62,7 +62,6 @@ p{margin:0}
 .btn.primary{background:var(--gold);color:var(--on-gold);border-color:var(--gold);box-shadow:4px 4px 0 var(--blue)}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue)}
 .btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--blue)}
-.btn kbd{font:8px var(--f-pixel);border:1px solid currentColor;padding:3px 5px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .linkbtn{background:none;border:0;color:var(--blue-hi);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
 

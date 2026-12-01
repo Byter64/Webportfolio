@@ -167,7 +167,7 @@ ${proof ? `<p class="proof">${t.proven}: ${proof}</p>` : ''}</div>`;
   <span class="px accent">${t.contactLabel}</span>
   <h2>${t.contactTitle}</h2>
   <p class="lead">${t.contactCopy}</p>
-  <div class="mail"><a class="btn primary" href="mailto:${EMAIL}"><kbd>A</kbd>${EMAIL}</a><button type="button" class="btn" data-copy="${EMAIL}" data-copied="${t.copied}">${t.copy}</button></div>
+  <div class="mail"><a class="btn primary" href="mailto:${EMAIL}">${EMAIL}</a><button type="button" class="btn" data-copy="${EMAIL}" data-copied="${t.copied}">${t.copy}</button></div>
   <ul class="socials">
 ${c.site.socials.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(L(l.label, lang))} ↗</a></li>`).join('')}
 <li><a href="${esc(c.media[c.site.pdf].url)}" target="_blank" rel="noopener">${t.ctaPdf} ↗</a></li>
@@ -212,7 +212,7 @@ ${hud(t, rel, home, altHref)}
   <h1>${heroName}</h1>
   <p class="tagline"><span class="l">${t.tagline[0]}</span> <span class="r">${t.tagline[1]}</span></p>
   <div class="cta-pair">
-    <div><a class="btn primary" href="#shelf"><kbd>A</kbd>${t.ctaStart}</a></div>
+    <div><a class="btn primary" href="#shelf">${t.ctaStart}</a></div>
   </div>
 </div></section>
 

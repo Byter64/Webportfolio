@@ -140,7 +140,7 @@ export function initProjectTV() {
         mute: function () {
             state.muted = !state.muted;
             sound();
-            show(state.muted ? (de ? 'Ton aus' : 'Muted') : (de ? 'Ton an' : 'Sound on'));
+            show(state.muted ? (de ? 'Ton aus' : 'Sound off') : (de ? 'Ton an' : 'Sound on'));
         },
         up: function () { state.vol = Math.min(10, state.vol + 1); state.muted = false; sound(); show((de ? 'Lautstärke' : 'Volume') + bars()); },
         down: function () { state.vol = Math.max(0, state.vol - 1); sound(); show((de ? 'Lautstärke' : 'Volume') + bars()); },
