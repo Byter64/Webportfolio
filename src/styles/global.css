@@ -494,7 +494,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
    module is centred on it, so it turns and grows around its own middle; the info card hangs right under
    the module. Both are built upside down (rotateX on each face, mirrored around the centre line), so the
    turn of .tw-flip brings them into place. */
-.tw-back{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;opacity:0;transition:opacity 0s linear .14s}
+/* the front side is switched with visibility, not opacity: a running opacity transition (even while it waits) makes
+   the browser flatten the 3D faces, so the big module vanished right when it started to turn back */
+.tw-back{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;visibility:hidden;transition:visibility 0s linear .14s}
 .tw-face{position:absolute;left:0;width:max-content;transform:rotateX(180deg);backface-visibility:hidden}
 /* centred over the TV: the stage is as wide as the widest module (N64, 360 px), smaller ones move in by half the difference */
 .tw-cartface{top:50%;left:calc((360px - var(--cw, 360px)) / 2);transform:translateY(-50%) rotateX(180deg)}
@@ -509,9 +511,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .tw-it.turned .tw-flip{transform:rotateX(180deg)}
 /* swap the faces exactly at the half turn; hiding with opacity keeps keyboard focus on the link */
 .tw-it.turned .spine{opacity:0}
-.tw-it.turned .tw-back{pointer-events:auto;opacity:1}
+.tw-it.turned .tw-back{pointer-events:auto;visibility:visible}
 /* sent back because another module was picked: drop the front side at once */
-.tw-it.gone .tw-back{opacity:0;transition:none}.tw-it.gone .spine{opacity:1;transition:none}
+.tw-it.gone .tw-back{visibility:hidden;transition:none}.tw-it.gone .spine{opacity:1;transition:none}
 .tw-it.turned .tw-back .cart{transform:none}
 .tw-feet{position:absolute;left:18%;right:18%;bottom:-14px;height:12px;background:linear-gradient(90deg,var(--ink) 0 22%,transparent 22% 78%,var(--ink) 78%)}
 
@@ -644,7 +646,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .tw-fly{position:relative;inset:auto;transform:none!important;perspective:none}
   .tw-flip{height:auto;transform:none!important}
   .spine{height:var(--sh)}
-  .tw-back{display:none;position:static;flex-direction:column;align-items:flex-start;gap:10px;margin:10px 0 6px;opacity:1}
+  .tw-back{display:none;position:static;flex-direction:column;align-items:flex-start;gap:10px;margin:10px 0 6px;opacity:1;visibility:visible}
   .tw-face{position:static;transform:none}
   .tw-back .cart{transform:none}
   .tw-it.turned .spine{opacity:1}
