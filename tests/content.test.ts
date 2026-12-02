@@ -102,12 +102,12 @@ test('progress migration and current eligibility', () => {
 });
 test('all pages, no featured section, one and zero projects', async () => {
     const c = await loadContent();
-    assert.equal(c.projects.length, 8);
+    assert.ok(c.projects.length >= 8); // new projects may be added in the editor
     const music = c.projects.find(p => p.id === 'music');
     assert.ok(music);
     assert.equal(music.links.length, 6);
     assert.equal(music.cartridgeType, 'ds');
-    assert.equal(c.active.at(-1)?.id, 'music');
+    assert.ok(c.active.some(p => p.id === 'music'));
     for (const lang of ['en', 'de']) {
         const html = createPages(c, lang).indexPage();
         assert.ok(html.includes('tony-blob'));
