@@ -5,6 +5,7 @@ import { mediaLibraryField, mediaRelationship, mediaFileField, MediaBlockView } 
 import {projectLibraryField} from './src/editor/project-fields';
 import {projectKeyField} from './src/editor/project-key';
 import {withHelp} from './src/editor/field-help';
+import {projectSectionField, projectTabsField} from './src/editor/project-tabs';
 const text = (label: string, required = false) => fields.text({ label, multiline: true, validation: { isRequired: required } });
 const localized = (label: string, required = false) => fields.object({ en: text('English', required), de: text('Deutsch') }, { label });
 const relation = (label: string, target = 'media') => target === 'media' ? mediaRelationship(label) : fields.relationship({ label, collection: target });
@@ -39,35 +40,49 @@ export default config({
     collections: {
         projects: collection({ label: 'Projektübersicht', path: 'content/projects/*/', slugField: 'key', columns: ['name', 'order', 'hidden'], schema: {
                 key: projectKeyField(),
-                name: text('Projektname', true), title: localized('Optionaler übersetzter Titel'),
-                hidden: withHelp(fields.checkbox({ label: 'Versteckt', defaultValue: true }), 'Versteckt', 'Versteckte Projekte bleiben über ihre direkte Adresse erreichbar, erscheinen aber nicht im Regal, Projekt-Pager, Skill-Belegen oder Fortschritt.'),
-                order: withHelp(fields.integer({ label: 'Reihenfolge', defaultValue: 100 }), 'Reihenfolge', 'Kleinere Zahlen erscheinen im Regal und im Projekt-Pager zuerst. Bei gleicher Zahl entscheidet die Kennung. Du kannst zwischen zwei Zahlen später eine weitere einfügen.'), cartridgeType: tier,
-                year: text('Jahr'), time: localized('Zeitraum'), team: fields.integer({ label: 'Teamgröße', defaultValue: 1, validation: { min: 1 } }),
-                kind: localized('Kurzinfos'),
+                projectTabs: projectTabsField(),
+                // Project card on the home page.
+                cardSection: projectSectionField('card'),
+                name: text('Projektname', true),
+                title: localized('Optionaler übersetzter Titel'),
+                year: text('Jahr'),
+                cartridgeType: tier,
+                cover: relation('Coverbild'),
                 keywords: fields.object({
                     en: fields.text({ label: 'English (ein Stichwort pro Zeile)', multiline: true }),
                     de: fields.text({ label: 'Deutsch (ein Stichwort pro Zeile)', multiline: true }),
                 }, { label: 'Stichwörter' }),
-                tech: list('Technologien'),
-                roles: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Rollen' }),
+                kind: localized('Kurzinfos'),
+                team: fields.integer({ label: 'Teamgröße', defaultValue: 1, validation: { min: 1 } }),
+                time: localized('Zeitraum'),
                 summary: localized('Zusammenfassung', true),
-                // shown as "My part" on the first screen of the project page; empty = the role list is shown instead
-                // "my contribution" on the project page: a few fields like the boxes of a game manual page
-                contributions: fields.array(fields.object({ title: localized('Überschrift (ein, zwei Wörter)'), text: localized('Ein Satz') }), {
-                    label: 'Mein Beitrag (bis zu 4 Felder, je eine kurze Überschrift und ein Satz; nur eingetragene Felder werden gezeigt)',
-                    validation: { length: { max: 4 } },
-                    itemLabel: p => p.fields.title.fields.de.value.trim() || p.fields.title.fields.en.value.trim() || 'Neues Feld' }),
-                credits: localized('Credits'),
-                sections: fields.array(fields.object({ key: text('Abschnitt-ID', true), heading: localized('Überschrift', true), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
-                cover: relation('Coverbild'), hero: relation('Hero (Bild oder Video)'), heroCaption: localized('Hero-Bildunterschrift'),
-                heroPoster: withHelp(mediaRelationship('Vorschaubild für das Startvideo'), 'Video-Vorschaubild', 'Optionales Bild, das angezeigt wird, bevor das Startvideo geladen ist. Es ist ein eigenes Bildmedium und gehört zur Darstellung dieses Projekts.'),
-                gallery: fields.array(fields.object({ media: relation('Bild oder Video'), caption: localized('Bildunterschrift') }), { label: 'Galerie' }),
-                specs: fields.array(fields.object({ label: localized('Bezeichnung'), value: localized('Wert') }), { label: 'Specs' }),
-                links: fields.array(link, { label: 'Links (die ersten 4 sind die Tasten auf der Fernbedienung, weitere stehen unter „Weitere Links“ neben dem Projekttext)', itemLabel: p => p.fields.label.fields.en.value }),
+                hidden: withHelp(fields.checkbox({ label: 'Versteckt', defaultValue: true }), 'Versteckt', 'Versteckte Projekte bleiben über ihre direkte Adresse erreichbar, erscheinen aber nicht im Regal, Projekt-Pager, Skill-Belegen oder Fortschritt.'),
+                order: withHelp(fields.integer({ label: 'Reihenfolge', defaultValue: 100 }), 'Reihenfolge', 'Kleinere Zahlen erscheinen im Regal und im Projekt-Pager zuerst. Bei gleicher Zahl entscheidet die Kennung. Du kannst zwischen zwei Zahlen später eine weitere einfügen.'),
                 badge: fields.conditional(fields.checkbox({label:'Projekt-Achievement aktivieren',defaultValue:false}),{
                     true: fields.object({id:withHelp(text('Erfolgskennung'),'Erfolgskennung','Dauerhafte Kennung für den gespeicherten Fortschritt. Nach der Veröffentlichung nicht mehr ändern.'),icon:withHelp(text('Zeichen oder Emoji'),'Zeichen oder Emoji','Ein einzelnes Zeichen wie ⚙ oder ★. Es erscheint neben dem Achievement-Namen.'),title:localized('Name des Erfolgs'),hint:localized('Hinweis zum Freischalten')}),
                     false: fields.empty(),
                 }),
+                // The first screen of the project page, from TV picture to remote.
+                screenSection: projectSectionField('screen'),
+                hero: relation('Hero (Bild oder Video)'),
+                heroPoster: withHelp(mediaRelationship('Vorschaubild für das Startvideo'), 'Video-Vorschaubild', 'Optionales Bild, das angezeigt wird, bevor das Startvideo geladen ist. Es ist ein eigenes Bildmedium und gehört zur Darstellung dieses Projekts.'),
+                heroCaption: localized('Hero-Bildunterschrift'),
+                tvChannel1: withHelp(mediaRelationship('Kanal 1: eigenes Bild oder Video', ['image', 'video']), 'Kanal 1', 'Optional. Ersetzt auf dieser Projektseite das Hero-Medium im Fernseher. Ohne Auswahl bleibt das Hero-Medium sichtbar.'),
+                tvChannel2: withHelp(mediaRelationship('Kanal 2: eigenes Bild oder Video', ['image', 'video']), 'Kanal 2', 'Optional. Ersetzt nur auf dieser Projektseite den Standardsender 2. Ohne Auswahl läuft dort das Standardvideo.'),
+                tvChannel3: withHelp(mediaRelationship('Kanal 3: eigenes Bild oder Video', ['image', 'video']), 'Kanal 3', 'Optional. Ersetzt nur auf dieser Projektseite den Standardsender 3. Ohne Auswahl läuft dort das Standardvideo.'),
+                tech: list('Technologien'),
+                contributions: fields.array(fields.object({ title: localized('Überschrift (ein, zwei Wörter)'), text: localized('Ein Satz') }), {
+                    label: 'Mein Beitrag (bis zu 4 Felder, je eine kurze Überschrift und ein Satz; nur eingetragene Felder werden gezeigt)',
+                    validation: { length: { max: 4 } },
+                    itemLabel: p => p.fields.title.fields.de.value.trim() || p.fields.title.fields.en.value.trim() || 'Neues Feld' }),
+                links: fields.array(link, { label: 'Links (die ersten 4 sind die Tasten auf der Fernbedienung, weitere stehen unter „Weitere Links“ neben dem Projekttext)', itemLabel: p => p.fields.label.fields.en.value }),
+                // The body text, side boxes, and gallery follow below the TV.
+                storySection: projectSectionField('story'),
+                sections: fields.array(fields.object({ key: text('Abschnitt-ID', true), heading: localized('Überschrift', true), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
+                specs: fields.array(fields.object({ label: localized('Bezeichnung'), value: localized('Wert') }), { label: 'Specs' }),
+                credits: localized('Credits'),
+                gallery: fields.array(fields.object({ media: relation('Bild oder Video'), caption: localized('Bildunterschrift') }), { label: 'Galerie' }),
+                roles: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Rollen' }),
             } }),
         media: collection({ label: 'Medienübersicht', path: 'content/media/*/', slugField: 'key', schema: {
                 key: withHelp(fields.slug({ name: { label: 'Name des Mediums' }, slug:{label:'Kennung',description:'Technischer Name für Verweise, z. B. foto-konsole. Bestehende Kennungen bitte beibehalten.'} }), 'Kennung', 'Der Name hilft dir beim Wiederfinden. Die Kennung ist der eindeutige technische Name, auf den Projekte verweisen. Bei neuen Medien wird sie aus dem Namen erzeugt. „Regenerate“ berechnet sie neu; bei bestehenden Medien bitte nicht verwenden. Eine andere Datei kannst du trotzdem auswählen.'),

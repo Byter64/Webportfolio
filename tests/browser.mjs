@@ -82,6 +82,20 @@ try {
   assert.equal(await tvPage.locator('.pf-chan[data-ch="10"]').isVisible(), true);
   await tvPage.locator('.pf-remote [data-rc="ch"][data-ch="1"]').click();
   assert.equal(await tvPage.locator('.pf-tv').evaluate(tv => tv.classList.contains('chan')), false);
+  const imageSrc = await tvPage.locator('.gallery img').first().getAttribute('src');
+  assert.ok(imageSrc);
+  await tvPage.locator('.pf-chan[data-ch="2"]').evaluate((channel, src) => {
+    channel.dataset.kind = 'image';
+    channel.dataset.src = src;
+    channel.dataset.alt = 'Projektbild';
+  }, imageSrc);
+  await tvPage.locator('.pf-remote [data-rc="ch"][data-ch="2"]').click();
+  assert.equal(await tvPage.locator('.pf-chan[data-ch="2"] img').count(), 1);
+  assert.equal(await tvPage.locator('.pf-chan[data-ch="2"] video').count(), 0);
+  assert.equal(await tvPage.locator('.pf-chan[data-ch="2"] img').getAttribute('src'), imageSrc);
+  await tvPage.locator('.pf-remote [data-rc="ch"][data-ch="1"]').click();
+  await tvPage.locator('.pf-remote [data-rc="ch"][data-ch="2"]').click();
+  assert.equal(await tvPage.locator('.pf-chan[data-ch="2"] img').count(), 1);
   await tvPage.close();
   assert.equal((await page.goto(base + '/keystatic')).status(), 404);
   const noJS = await browser.newPage({ javaScriptEnabled: false });

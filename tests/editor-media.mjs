@@ -2,6 +2,7 @@
 import {chromium} from '@playwright/test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {parse,stringify} from 'yaml';
 
 const base=process.env.BROWSER_BASE_URL || 'http://127.0.0.1:8080';
 const executablePath=process.env.CHROME_PATH || (process.platform==='win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined);
@@ -9,9 +10,11 @@ const browser=await chromium.launch({executablePath});
 const page=await browser.newPage({viewport:{width:1280,height:900}});
 const errors=[];
 page.on('pageerror',error=>errors.push(error.message));
-const root='content/projects/wuehans';
-function files(dir) {return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(`${dir}/${e.name}`):[`${dir}/${e.name}`]);}
-const before=new Map(files(root).map(file=>[file,fs.readFileSync(file)]));
+const slug='editor-media-check-'+Math.random().toString(36).slice(2,8);
+const root='content/projects/'+slug;
+const source=parse(fs.readFileSync('content/projects/wuehans/index.yaml','utf8'));
+fs.mkdirSync(root);
+fs.writeFileSync(root+'/index.yaml',stringify({...source,key:slug,name:'Editor media check',hidden:true,sections:[],gallery:[],badge:{discriminant:false}}));
 try {
   await page.goto(base+'/keystatic/singleton/mediaLibrary');
   const cards=page.locator('a[href^="/keystatic/collection/media/item/"]');
@@ -47,23 +50,52 @@ try {
   await page.goto(base+'/keystatic/collection/media/item/portfolio-pdf');
   await page.getByRole('link',{name:'PDF öffnen'}).waitFor();
   assert.equal(await page.getByRole('link',{name:'PDF öffnen'}).getAttribute('href'),'/assets/Yannik-Stamm-Portfolio.pdf');
-  await page.goto(base+'/keystatic/collection/projects/item/wuehans');
+  await page.goto(base+'/keystatic/collection/projects/item/'+slug);
+  const tabs=page.getByRole('navigation',{name:'Projektformular-Reiter'});
+  await tabs.waitFor();
+  assert.deepEqual(await tabs.getByRole('button').allTextContents(),['Projektkarte','Fernseher & Fernbedienung','Projekttext & Galerie']);
+  assert.equal(await page.getByText('Coverbild',{exact:true}).isVisible(),true);
+  assert.equal(await page.getByText('Hero (Bild oder Video)',{exact:true}).isVisible(),false);
+  await tabs.getByRole('button',{name:'Fernseher & Fernbedienung'}).click();
+  assert.equal(await page.getByText('Coverbild',{exact:true}).isVisible(),false);
+  assert.equal(await page.getByText('Hero (Bild oder Video)',{exact:true}).isVisible(),true);
+  await tabs.getByRole('button',{name:'Projekttext & Galerie'}).click();
+  assert.equal(await page.getByText('Textabschnitte',{exact:true}).isVisible(),true);
+  assert.equal(await page.getByText('Galerie',{exact:true}).isVisible(),true);
+  await tabs.getByRole('button',{name:'Projektkarte'}).click();
   await page.locator('[data-media-preview="wuehans-desk"]').first().waitFor();
-  await page.getByRole('button',{name:'Visuell auswählen: Coverbild',exact:true}).click();
+  const coverLabel=page.getByText('Coverbild',{exact:true});
+  assert.equal(await coverLabel.evaluate(label=>label.parentElement.querySelectorAll('[role="combobox"]').length),0,'Medienfelder dürfen keine zweite Namensliste zeigen');
+  assert.equal(await coverLabel.evaluate(label=>label.parentElement.querySelectorAll('button').length),1,'Geschlossene Medienfelder haben nur einen Auswahlknopf');
+  const pickerId=await coverLabel.getAttribute('for');
+  await page.locator(`button[id="${pickerId}"]`).click();
   await page.getByRole('button',{name:'tony-title auswählen',exact:true}).click();
   await page.locator('[data-media-preview="tony-title"]').waitFor();
+  assert.equal(await coverLabel.evaluate(label=>label.parentElement.querySelectorAll('button').length),1,'Auch mit Auswahl bleibt nur ein Auswahlknopf sichtbar');
+  await page.locator(`button[id="${pickerId}"]`).click();
+  await page.getByRole('button',{name:'Auswahl entfernen',exact:true}).click();
+  assert.equal(await page.locator('[data-media-preview="tony-title"]').count(),0);
+  await page.locator(`button[id="${pickerId}"]`).click();
+  await page.getByRole('button',{name:'tony-title auswählen',exact:true}).click();
+  await tabs.getByRole('button',{name:'Projekttext & Galerie'}).click();
+  await tabs.getByRole('button',{name:'Projektkarte'}).click();
+  assert.equal(await page.locator('[data-media-preview="tony-title"]').count(),1,'Die Auswahl bleibt beim Reiterwechsel erhalten');
   const [saved] = await Promise.all([
     page.waitForResponse(response => response.url().includes('/api/keystatic/') && response.request().method() === 'POST'),
     page.getByRole('button',{name:'Save',exact:true}).click(),
   ]);
   assert.ok(saved.ok());
-  assert.match(fs.readFileSync(root+'/index.yaml','utf8'),/cover: tony-title/);
+  const savedProject=parse(fs.readFileSync(root+'/index.yaml','utf8'));
+  assert.equal(savedProject.cover,'tony-title');
+  assert.equal(savedProject.hero,source.hero);
+  for(const field of ['projectTabs','cardSection','screenSection','storySection'])assert.equal(savedProject[field],undefined);
   assert.deepEqual(errors,[]);
   await page.goto(base+'/keystatic/singleton/mediaLibrary');
   await cards.first().waitFor();
   await page.screenshot({path:'test-results/media-library.png',fullPage:true});
-  console.log('Editor geprüft: Medienübersicht, Videovorschau, Suche, Videoplayer, PDF, visuelle Auswahl und Speichern.');
+  console.log('Editor geprüft: Projektreiter, Medienübersicht, Suche, Vorschau, Auswahl und Speichern.');
 } finally {
   await browser.close();
-  for(const [file,content] of before) fs.writeFileSync(file,content);
+  fs.unlinkSync(root+'/index.yaml');
+  fs.rmdirSync(root);
 }

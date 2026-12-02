@@ -33,8 +33,7 @@ export function Help({label, text}: {label:string; text:string}) {
   </span>;
 }
 
-/** Keep Keystatic's native controls and label associations intact. Anchor the
- * separate help button to the label text, without nesting a button in a label. */
+/** Anchor the separate help button to the field label without nesting a button in a label. */
 export function withHelp<T extends {Input:(props:any)=>React.ReactElement|null}>(field:T,label:string,text:string):T {
   const Input=field.Input;
   return {...field,Input:function HelpField(props:any) {

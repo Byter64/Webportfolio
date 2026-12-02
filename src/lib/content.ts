@@ -105,7 +105,11 @@ export async function loadContent() {
                 warnings.push(where + '/' + s.key + ': Deutsch verwendet Englisch');
             return { ...s, html: { en, de: ownDe || rich(s.bodyEn, undefined, mdDe) }, fallbackDe: !ownDe };
         });
-        return { ...p, id: slug, visible: !p.hidden, badge:p.badge?.discriminant?p.badge.value:null, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null,
+        const tvOverrides = Object.fromEntries([1, 2, 3].map(number => {
+            const id = p[`tvChannel${number}`];
+            return [number, id ? asset(id, ['image', 'video'], where + ': Kanal ' + number) : null];
+        }));
+        return { ...p, id: slug, visible: !p.hidden, badge:p.badge?.discriminant?p.badge.value:null, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null, tvOverrides,
             gallery: p.gallery.map(g => ({ ...g, asset: asset(g.media, ['image', 'video'], where) })) };
     }));
     const active = visibleProjects(projects);

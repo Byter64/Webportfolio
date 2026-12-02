@@ -10,6 +10,40 @@ test('translations, order and language URLs', () => {
     assert.deepEqual(visibleProjects([{ id: 'b', order: 10, hidden: false }, { id: 'a', order: 10, hidden: false }, { id: 'c', order: 1, hidden: true }]).map(p => p.id), ['a', 'b']);
     assert.equal(projectUrl('tony-blob', 'de'), '/de/projects/tony-blob.html');
 });
+
+test('project TV media selected in Keystatic replaces only channels 1 to 3', async () => {
+    const file = 'content/projects/tony-blob/index.yaml';
+    const original = fs.readFileSync(file, 'utf8');
+    const entry = parse(original);
+    try {
+        const defaults = await loadContent();
+        const base = defaults.projects.find(p => p.id === 'tony-blob');
+        assert.ok(base);
+        assert.equal(base.tvOverrides[1], null);
+        const defaultPage = createPages(defaults, 'de').projectPage(base);
+        assert.ok(defaultPage.includes(`<div class="pf-shot"><video class="hero-media"`));
+        assert.ok(defaultPage.includes(`data-ch="2" data-kind="video" data-src="${defaults.tv.channels.find(ch => ch.number === 2)?.asset.url}"`));
+
+        fs.writeFileSync(file, stringify({ ...entry, tvChannel1: 'tony-orbit', tvChannel2: 'tv-heute-wetter', tvChannel3: 'tony-orbit' }));
+        const updated = await loadContent();
+        const project = updated.projects.find(p => p.id === 'tony-blob');
+        assert.ok(project);
+        const page = createPages(updated, 'de').projectPage(project);
+        assert.ok(page.includes(`<div class="pf-shot"><img src="${updated.media['tony-orbit'].url}"`));
+        assert.ok(page.includes(`data-ch="2" data-kind="video" data-src="${updated.media['tv-heute-wetter'].url}"`));
+        assert.ok(page.includes(`data-ch="3" data-kind="image" data-src="${updated.media['tony-orbit'].url}"`));
+        assert.ok(page.includes(`data-ch="4" data-kind="video" data-src="${updated.tv.channels.find(ch => ch.number === 4)?.asset.url}"`));
+        const otherProject = updated.projects.find(p => p.id === 'wuehans');
+        assert.ok(otherProject);
+        const otherPage = createPages(updated, 'de').projectPage(otherProject);
+        assert.ok(otherPage.includes(`data-ch="2" data-kind="video" data-src="${updated.tv.channels.find(ch => ch.number === 2)?.asset.url}"`));
+
+        fs.writeFileSync(file, stringify({ ...entry, tvChannel2: 'portfolio-pdf' }));
+        await assert.rejects(loadContent(), /Kanal 2: ungültige Medienreferenz portfolio-pdf/);
+    } finally {
+        fs.writeFileSync(file, original);
+    }
+});
 test('cartridge keywords are localized and independent from technologies', async () => {
     const c = await loadContent();
     const project = c.projects.find(p => p.id === 'wuehans');

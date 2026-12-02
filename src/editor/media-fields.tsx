@@ -88,19 +88,29 @@ export function mediaLibraryField() {
   }};
 }
 
-export function mediaRelationship(label:string) {
+export function mediaRelationship(label:string, allowedKinds?: MediaPreview['kind'][]) {
   const field = fields.relationship({label, collection:'media'});
   const Input = field.Input;
   return {...field, Input: function MediaRelationship(props: Parameters<typeof Input>[0]) {
     const {items, state, refresh} = useMedia();
     const [open, setOpen] = useState(false);
+    const pickerId = useId();
+    const panelId = useId();
     const selected = items.find(m => m.id === props.value);
     return <div style={textStyle}>
-      <Input {...props} />
-      {selected && <div style={{marginTop:8}} data-media-preview={selected.id}><Preview media={selected} /></div>}
+      <label htmlFor={pickerId} style={{display:'block',fontWeight:600,marginBottom:8}}>{label}</label>
+      {props.value && <div style={{maxWidth:420,marginBottom:8}}>
+        <div style={{overflowWrap:'anywhere',marginBottom:8}}>Ausgewählt: {selected?.name || props.value}</div>
+        {selected && <div data-media-preview={selected.id}><Preview media={selected} /></div>}
+      </div>}
+      {selected && allowedKinds && !allowedKinds.includes(selected.kind) && <p role="alert">Für dieses Feld sind nur Bilder und Videos erlaubt.</p>}
       {props.value && state === 'ready' && !selected && <p role="status">Das ausgewählte Medium wurde entfernt.</p>}
-      <button type="button" style={{...buttonStyle, marginTop:8}} aria-expanded={open} onClick={() => {if (!open) refresh(); setOpen(!open);}}>Visuell auswählen: {label}</button>
-      {open && <div style={{marginTop:16}}><Loading state={state} />{state === 'ready' && <Library items={items} selected={props.value} onSelect={id => {props.onChange(id); setOpen(false);}} />}</div>}
+      <button id={pickerId} type="button" style={buttonStyle} autoFocus={props.autoFocus} aria-expanded={open} aria-controls={panelId} onClick={() => {if (!open) refresh(); setOpen(!open);}}>{open ? 'Auswahl schließen' : props.value ? 'Anderes Medium auswählen' : 'Medium auswählen'}</button>
+      {open && <div id={panelId} style={{marginTop:16}}>
+        {props.value && <button type="button" style={{...buttonStyle,marginBottom:12}} onClick={() => {props.onChange(null); setOpen(false);}}>Auswahl entfernen</button>}
+        <Loading state={state} />
+        {state === 'ready' && <Library items={allowedKinds ? items.filter(item => allowedKinds.includes(item.kind)) : items} selected={props.value} onSelect={id => {props.onChange(id); setOpen(false);}} />}
+      </div>}
     </div>;
   }};
 }

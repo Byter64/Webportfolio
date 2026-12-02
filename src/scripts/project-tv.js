@@ -1,7 +1,7 @@
 // The remote control on the project page. Its link keys are plain links; the other buttons play with the TV:
 // power switches it off and on, i hides / shows the on-screen info, M mutes, + / − changes the volume,
-// CH ▲ / ▼ and the number keys switch channels. Channel 1 is the project; numbered TV clips are set on
-// the Keystatic page "Fernsehsender" (.pf-chan, loaded only when chosen); every other number shows snow and "no signal".
+// CH ▲ / ▼ and the number keys switch channels. Channels 1–3 can use project media; numbered
+// default clips are set on the Keystatic page "Fernsehsender" (.pf-chan, loaded only when chosen).
 // Videos start muted (needed for autoplay); M and the volume buttons control the sound of the current one.
 export function initProjectTV() {
     var tv = document.querySelector('.pf-tv');
@@ -96,6 +96,16 @@ export function initProjectTV() {
         if (hero) { if (n === 1) play(hero); else hero.pause(); }
         var c = chans[n];
         if (c) {
+            if (c.getAttribute('data-kind') === 'image') {
+                if (!c.querySelector('img')) {
+                    var img = document.createElement('img');
+                    img.alt = c.getAttribute('data-alt') || '';
+                    img.src = c.getAttribute('data-src');
+                    c.insertBefore(img, c.firstChild);
+                }
+                sound();
+                return;
+            }
             var v = c.querySelector('video');
             if (!v) {
                 v = document.createElement('video');
