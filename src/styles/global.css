@@ -192,6 +192,21 @@ p{margin:0}
 .story{display:grid;gap:14px;max-width:68ch}
 .story h2{font-size:26px;margin-top:22px}
 .story p:not(.px){color:var(--fg)}
+/* pictures and videos in the body text (Keystatic block "Bild oder Video", content.ts): framed like the rest of the
+   page, with a hard shadow in the project's accent colour. "breit" spans the text, "rechts"/"links" stand beside it
+   with the text flowing around, slightly askew like a pinned photo (straight when pointed at). Phones: always wide. */
+.story section{display:flow-root}
+.fig{display:grid;gap:9px;margin:0}
+.fig img,.fig video{display:block;width:100%;height:auto;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--accent,var(--blue-hi));background:var(--surface-2)}
+.fig figcaption{padding-left:10px;border-left:3px solid var(--accent,var(--blue-hi));font:12px/1.45 var(--f-mono);color:var(--muted)}
+.fig-breit{margin:16px 6px 20px 0}
+.fig-rechts,.fig-links{width:min(44%,300px);margin-top:6px;margin-bottom:14px;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.fig-rechts{float:right;margin-left:28px;margin-right:6px;transform:rotate(1.2deg)}
+.fig-links{float:left;margin-right:28px;transform:rotate(-1.2deg)}
+.fig-rechts:hover,.fig-links:hover{transform:none}
+@media (max-width:760px){
+  .fig-rechts,.fig-links{float:none;width:auto;margin:16px 6px 20px 0;transform:none}
+}
 .side{display:grid;gap:16px;align-content:start}
 .box{border:2px solid var(--line);background:var(--surface);padding:18px;display:grid;gap:10px;font-size:15px}
 .box .specs{margin:0}

@@ -56,6 +56,8 @@ Englisch ist die Ausgangssprache; leeres Deutsch verwendet Englisch. Längere Te
 
 ## Technik und Prüfung
 
+**Bilder und Videos im Projekttext:** Im Textfeld eines Textabschnitts fügst du über das **+**-Menü der Werkzeugleiste den Baustein **„Bild oder Video“** ein. Darin wählst du ein Medium aus der Medienübersicht, schreibst optional eine Bildunterschrift und wählst die **Anordnung**: *breit über den Text*, *rechts* oder *links neben dem Text* (der Text fließt dann daran vorbei, das Bild steht leicht schräg wie ein angepinntes Foto). Bilder bekommen Rahmen und Schatten in der Akzentfarbe des Projekts, Videos laufen stumm in Schleife. Auf dem Handy stehen alle Bilder breit. Der Alternativtext kommt aus dem Medium, englischer und deutscher Text können unterschiedliche Bilder haben.
+
 - `npm run check`: Astro-Typprüfung und Inhaltsvalidierung.
 - `npm test`: Sprachfallback, Sortierung, Seitenzustände und Fortschrittsmigration.
 - `npm run build`: Prüfung, statischer Build und lokale Linkkontrolle.

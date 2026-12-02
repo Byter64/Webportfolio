@@ -20,15 +20,37 @@ export const sortProjects = <T extends {
 }>(projects: T[]) => [...projects].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id, 'en'));
 export const visibleProjects = (projects: any[]) => sortProjects(projects.filter(p => !p.hidden));
 export const safeJson = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
-function rich(value: any, fallback?: any) {
-    if (!value?.node || !Markdoc.renderers.html(Markdoc.transform(value.node)).replace(/<[^>]*>/g, '').trim())
+// pictures and videos in the body text: the Keystatic block "Bild oder Video" is stored as {% bild media=… /%}
+// and becomes a <figure> (class fig-breit / fig-rechts / fig-links, styled in global.css)
+export function markdocConfig(media: Record<string, any>, lang: string) {
+    return { tags: { bild: {
+        selfClosing: true,
+        attributes: { media: { type: String, required: true }, caption: { type: String, default: '' }, layout: { type: String, default: 'breit', matches: ['breit', 'rechts', 'links'] } },
+        transform(node: any, config: any) {
+            const a = node.transformAttributes(config);
+            const m = media[a.media];
+            if (!m || !['image', 'video'].includes(m.kind))
+                throw new Error('Bild im Text: ungültige Medienreferenz ' + a.media);
+            const alt = localized(m.alt, lang) || '';
+            const inner = m.kind === 'image'
+                ? new Markdoc.Tag('img', { src: m.url, alt, loading: 'lazy', decoding: 'async', ...(m.pixel ? { class: 'pixel' } : {}) })
+                : new Markdoc.Tag('video', { autoplay: true, muted: true, loop: true, playsinline: true, preload: 'metadata', 'aria-label': alt }, [new Markdoc.Tag('source', { src: m.url, type: m.mime })]);
+            const caption = String(a.caption || '').trim();
+            return new Markdoc.Tag('figure', { class: 'fig fig-' + a.layout }, caption ? [inner, new Markdoc.Tag('figcaption', {}, [caption])] : [inner]);
+        },
+    } } };
+}
+function rich(value: any, fallback?: any, config: any = {}) {
+    const html = (v: any) => Markdoc.renderers.html(Markdoc.transform(v.node, config));
+    // a section may also hold just a picture
+    if (!value?.node || !/<(img|video)/.test(html(value)) && !html(value).replace(/<[^>]*>/g, '').trim())
         value = fallback;
     if (!value?.node)
         return '';
-    const errors = Markdoc.validate(value.node);
+    const errors = Markdoc.validate(value.node, config);
     if (errors.length)
         throw new Error('Ungültiger Markdoc-Text: ' + JSON.stringify(errors));
-    return Markdoc.renderers.html(Markdoc.transform(value.node));
+    return html(value);
 }
 export async function loadContent() {
     const [projectEntries, mediaEntries, site, skills, legal, ui, tvSettings] = await Promise.all([
@@ -58,6 +80,7 @@ export async function loadContent() {
         if(!format)throw new Error('content/media/'+slug+': '+unsupportedMedia);
         return [slug,{...m,id:slug,url,kind:format.kind,mime:format.mime}];
     }));
+    const mdEn = markdocConfig(media, 'en'), mdDe = markdocConfig(media, 'de');
     const asset = (id: string, types: string[], where: string) => { const m = media[id]; if (!m || !types.includes(m.kind))
         throw new Error(where + ': ungültige Medienreferenz ' + id); return m; };
     const projects = sortProjects(projectEntries.map(({ slug, entry: p }) => {
@@ -75,11 +98,12 @@ export async function loadContent() {
             if (keys.has(s.key))
                 throw new Error(where + ': doppelte Abschnitt-ID ' + s.key);
             keys.add(s.key);
-            if (!rich(s.bodyEn))
+            const en = rich(s.bodyEn, undefined, mdEn), ownDe = rich(s.bodyDe, undefined, mdDe);
+            if (!en)
                 throw new Error(where + '/' + s.key + ': englischer Text fehlt');
-            if (!rich(s.bodyDe))
+            if (!ownDe)
                 warnings.push(where + '/' + s.key + ': Deutsch verwendet Englisch');
-            return { ...s, html: { en: rich(s.bodyEn), de: rich(s.bodyDe, s.bodyEn) }, fallbackDe: !rich(s.bodyDe) };
+            return { ...s, html: { en, de: ownDe || rich(s.bodyEn, undefined, mdDe) }, fallbackDe: !ownDe };
         });
         return { ...p, id: slug, visible: !p.hidden, badge:p.badge?.discriminant?p.badge.value:null, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null,
             gallery: p.gallery.map(g => ({ ...g, asset: asset(g.media, ['image', 'video'], where) })) };
@@ -109,5 +133,5 @@ export async function loadContent() {
     asset(site.portrait, ['image'], 'Porträt');
     asset(site.pdf, ['pdf'], 'Portfolio-PDF');
     asset(site.socialImage, ['image'], 'SEO-Bild');
-    return { projects, active, media, site, skills: cleanSkills, legal: { ...legal, html: { en: rich(legal.bodyEn), de: rich(legal.bodyDe, legal.bodyEn) } }, ui, tv, warnings };
+    return { projects, active, media, site, skills: cleanSkills, legal: { ...legal, html: { en: rich(legal.bodyEn, undefined, mdEn), de: rich(legal.bodyDe, legal.bodyEn, mdDe) } }, ui, tv, warnings };
 }

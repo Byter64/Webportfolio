@@ -156,3 +156,21 @@ export function mediaFileField() {
     </div>;
   }};
 }
+
+// A picture or video inside the body text: how the "Bild oder Video" block looks in the text editor (a small preview,
+// the caption and where it stands). The real figure is drawn by the site (content.ts, .fig in global.css).
+const placeLabel: Record<string, string> = {breit: 'breit über den Text', rechts: 'rechts neben dem Text', links: 'links neben dem Text'};
+export function MediaBlockView({value}: {value: {media: string | null; caption: string; layout: string}}) {
+  const {items, state} = useMedia();
+  const selected = items.find(m => m.id === value.media);
+  return <div style={{...textStyle, display:'flex', gap:12, alignItems:'center', padding:8, border:'1px dashed #7b8797', borderRadius:6}}>
+    <div style={{width:160, flex:'none'}}>
+      {selected ? <Preview media={selected} thumbnail /> : <span role="status">{!value.media ? 'Noch kein Medium ausgewählt' : state === 'ready' ? 'Medium nicht gefunden' : 'Lädt …'}</span>}
+    </div>
+    <div style={{minWidth:0}}>
+      <div style={{fontWeight:600, overflowWrap:'anywhere'}}>{selected?.name || value.media || 'Bild oder Video'}</div>
+      <div style={{opacity:.75}}>{placeLabel[value.layout] || value.layout}</div>
+      {value.caption && <div style={{fontStyle:'italic', overflowWrap:'anywhere'}}>{value.caption}</div>}
+    </div>
+  </div>;
+}

@@ -1,6 +1,7 @@
 import { config, collection, singleton, fields } from '@keystatic/core';
 import { interfaceSchema } from './src/lib/interface-schema';
-import { mediaLibraryField, mediaRelationship, mediaFileField } from './src/editor/media-fields';
+import { block } from '@keystatic/core/content-components';
+import { mediaLibraryField, mediaRelationship, mediaFileField, MediaBlockView } from './src/editor/media-fields';
 import {projectLibraryField} from './src/editor/project-fields';
 import {projectKeyField} from './src/editor/project-key';
 import {withHelp} from './src/editor/field-help';
@@ -11,7 +12,23 @@ const list = (label: string) => fields.array(text(label), { label, itemLabel: p 
 const tier = fields.select({ label: 'Cartridge', options: ['n64', 'gba', 'ds'].map(value => ({ label: value, value })), defaultValue: 'gba' });
 const link = fields.object({ label: localized('Beschriftung', true), url: fields.url({ label: 'URL', validation: { isRequired: true } }), primary: fields.checkbox({ label: 'Primäre Schaltfläche' }) });
 const links = fields.array(link, { label: 'Links', itemLabel: p => p.fields.label.fields.en.value });
-const document = () => fields.markdoc({ label: 'Formatierter Text', options: { image: false } });
+// body text: formatted text plus pictures and videos from the media library ("Bild oder Video" in the + menu),
+// wide across the text or beside it on the right or left with the text flowing around
+const figure = block({
+    label: 'Bild oder Video',
+    description: 'Ein Medium aus der Medienübersicht im Text, breit oder neben dem Text',
+    schema: {
+        media: mediaRelationship('Bild oder Video (kein PDF)'),
+        caption: fields.text({ label: 'Bildunterschrift (optional)' }),
+        layout: fields.select({ label: 'Anordnung', defaultValue: 'breit', options: [
+            { label: 'Breit über den Text', value: 'breit' },
+            { label: 'Rechts neben dem Text (Text fließt links daran vorbei)', value: 'rechts' },
+            { label: 'Links neben dem Text (Text fließt rechts daran vorbei)', value: 'links' },
+        ] }),
+    },
+    ContentView: MediaBlockView,
+});
+const document = () => fields.markdoc({ label: 'Formatierter Text', options: { image: false }, components: { bild: figure } });
 export default config({
     storage: { kind: 'local' },
     ui: { navigation: {
