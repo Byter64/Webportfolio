@@ -88,8 +88,10 @@ export function mediaLibraryField() {
   }};
 }
 
-export function mediaRelationship(label:string, allowedKinds?: MediaPreview['kind'][]) {
-  const field = fields.relationship({label, collection:'media'});
+const kindNames: Record<string, string> = {image: 'Bilder', video: 'Videos', pdf: 'PDFs'};
+// required: Keystatic refuses to save without a choice, and the field says so (the project page needs cover and hero)
+export function mediaRelationship(label:string, allowedKinds?: MediaPreview['kind'][], required = false) {
+  const field = fields.relationship({label, collection:'media', validation: {isRequired: required}});
   const Input = field.Input;
   return {...field, Input: function MediaRelationship(props: Parameters<typeof Input>[0]) {
     const {items, state, refresh} = useMedia();
@@ -97,15 +99,19 @@ export function mediaRelationship(label:string, allowedKinds?: MediaPreview['kin
     const pickerId = useId();
     const panelId = useId();
     const selected = items.find(m => m.id === props.value);
+    const missing = required && !props.value && props.forceValidation;
     return <div style={textStyle}>
-      <label htmlFor={pickerId} style={{display:'block',fontWeight:600,marginBottom:8}}>{label}</label>
+      <label htmlFor={pickerId} style={{display:'block',fontWeight:600,marginBottom:8}}>{label}{required && ' *'}</label>
       {props.value && <div style={{maxWidth:420,marginBottom:8}}>
         <div style={{overflowWrap:'anywhere',marginBottom:8}}>Ausgewählt: {selected?.name || props.value}</div>
         {selected && <div data-media-preview={selected.id}><Preview media={selected} /></div>}
       </div>}
-      {selected && allowedKinds && !allowedKinds.includes(selected.kind) && <p role="alert">Für dieses Feld sind nur Bilder und Videos erlaubt.</p>}
+      {selected && allowedKinds && !allowedKinds.includes(selected.kind) && <p role="alert">Für dieses Feld sind nur {allowedKinds.map(k => kindNames[k] || k).join(' und ')} erlaubt.</p>}
       {props.value && state === 'ready' && !selected && <p role="status">Das ausgewählte Medium wurde entfernt.</p>}
-      <button id={pickerId} type="button" style={buttonStyle} autoFocus={props.autoFocus} aria-expanded={open} aria-controls={panelId} onClick={() => {if (!open) refresh(); setOpen(!open);}}>{open ? 'Auswahl schließen' : props.value ? 'Anderes Medium auswählen' : 'Medium auswählen'}</button>
+      <button id={pickerId} type="button" style={missing ? {...buttonStyle, borderColor:'#e5484d'} : buttonStyle} autoFocus={props.autoFocus} aria-expanded={open} aria-controls={panelId}
+        aria-invalid={missing || undefined} aria-describedby={missing ? pickerId + '-error' : undefined}
+        onClick={() => {if (!open) refresh(); setOpen(!open);}}>{open ? 'Auswahl schließen' : props.value ? 'Anderes Medium auswählen' : 'Medium auswählen'}</button>
+      {missing && <p id={pickerId + '-error'} role="alert" style={{margin:'6px 0 0',color:'#ff6369'}}>Bitte ein Medium auswählen.</p>}
       {open && <div id={panelId} style={{marginTop:16}}>
         {props.value && <button type="button" style={{...buttonStyle,marginBottom:12}} onClick={() => {props.onChange(null); setOpen(false);}}>Auswahl entfernen</button>}
         <Loading state={state} />

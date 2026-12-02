@@ -47,7 +47,7 @@ export default config({
                 title: localized('Optionaler übersetzter Titel'),
                 year: text('Jahr'),
                 cartridgeType: tier,
-                cover: relation('Coverbild'),
+                cover: mediaRelationship('Coverbild', ['image'], true),
                 keywords: fields.object({
                     en: fields.text({ label: 'English (ein Stichwort pro Zeile)', multiline: true }),
                     de: fields.text({ label: 'Deutsch (ein Stichwort pro Zeile)', multiline: true }),
@@ -64,7 +64,7 @@ export default config({
                 }),
                 // The first screen of the project page, from TV picture to remote.
                 screenSection: projectSectionField('screen'),
-                hero: relation('Hero (Bild oder Video)'),
+                hero: mediaRelationship('Hero (Bild oder Video)', ['image', 'video'], true),
                 heroPoster: withHelp(mediaRelationship('Vorschaubild für das Startvideo'), 'Video-Vorschaubild', 'Optionales Bild, das angezeigt wird, bevor das Startvideo geladen ist. Es ist ein eigenes Bildmedium und gehört zur Darstellung dieses Projekts.'),
                 heroCaption: localized('Hero-Bildunterschrift'),
                 tvChannel1: withHelp(mediaRelationship('Kanal 1: eigenes Bild oder Video', ['image', 'video']), 'Kanal 1', 'Optional. Ersetzt auf dieser Projektseite das Hero-Medium im Fernseher. Ohne Auswahl bleibt das Hero-Medium sichtbar.'),
