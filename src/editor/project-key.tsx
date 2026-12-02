@@ -10,6 +10,13 @@ export const suggestProjectKey=(value:string)=>value
   .toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
   .normalize('NFKD').replace(/[̀-ͯ]/g,'')
   .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+// while typing or pasting: only allowed characters get into the field ("DontCandyCrash" -> "dont-candy-crash",
+// spaces and other characters -> "-", umlauts -> ae/oe/ue). A hyphen at the end may stay while typing; saving refuses it.
+export const typedProjectKey=(value:string)=>value
+  .replace(/([a-z0-9äöüß])([A-ZÄÖÜ])/g,'$1-$2')
+  .toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+  .normalize('NFKD').replace(/[̀-ͯ]/g,'')
+  .replace(/[^a-z0-9-]+/g,'-').replace(/-{2,}/g,'-').replace(/^-+/,'');
 export function projectKeyProblem(value:string,taken?:Set<string>):string|null {
   if(!value.trim())return 'Bitte eine Kennung eingeben.';
   if(!projectKeyPattern.test(value))return 'Nur Kleinbuchstaben, Ziffern und einzelne Bindestriche, ohne Leerzeichen, z. B. dont-candy-crash.';
@@ -54,12 +61,12 @@ export function projectKeyField() {
     return <div style={{fontFamily:'system-ui, sans-serif'}}>
       <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:6}}>
         <label htmlFor={id} style={{fontWeight:600}}>Kennung *</label>
-        <Help label="Kennung" text="Die Kennung bestimmt die Projektadresse und verbindet das Projekt mit anderen Inhalten. Erlaubt sind Kleinbuchstaben, Ziffern und Bindestriche, z. B. dont-candy-crash. Nur beim Anlegen festlegen; eine spätere Änderung verändert die Adresse."/>
+        <Help label="Kennung" text="Die Kennung bestimmt die Projektadresse und verbindet das Projekt mit anderen Inhalten. Erlaubt sind Kleinbuchstaben, Ziffern und Bindestriche, z. B. dont-candy-crash. Andere Zeichen werden beim Tippen umgewandelt. Nur beim Anlegen festlegen; eine spätere Änderung verändert die Adresse."/>
       </div>
       {/* no native "required": the browser's own bubble would stop Keystatic from checking the other fields */}
       <input ref={input} id={id} type="text" aria-required="true" aria-label="Kennung" aria-invalid={show||undefined} aria-describedby={show?id+'-error':undefined}
         autoFocus={props.autoFocus} value={value} onBlur={()=>setTouched(true)}
-        onChange={event=>set(event.target.value)}
+        onChange={event=>set(typedProjectKey(event.target.value))}
         style={{boxSizing:'border-box',width:'100%',padding:'8px 12px',border:'1px solid '+(show?'#e5484d':'#7b8797'),borderRadius:6,background:'transparent',color:'inherit',font:'inherit'}}/>
       {show&&<p id={id+'-error'} role="alert" style={{margin:'6px 0 0',color:'#ff6369'}}>
         {problem}
