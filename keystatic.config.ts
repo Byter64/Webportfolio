@@ -19,7 +19,7 @@ const figure = block({
     label: 'Bild oder Video',
     description: 'Ein Medium aus der Medienübersicht im Text, breit oder neben dem Text',
     schema: {
-        media: mediaRelationship('Bild oder Video (kein PDF)'),
+        media: mediaRelationship('Bild oder Video', ['image', 'video']),
         caption: fields.text({ label: 'Bildunterschrift (optional)' }),
         layout: fields.select({ label: 'Anordnung', defaultValue: 'breit', options: [
             { label: 'Breit über den Text', value: 'breit' },
