@@ -1,6 +1,6 @@
 // The remote control on the project page. Its link keys are plain links; the other buttons play with the TV:
 // power switches it off and on, i hides / shows the on-screen info, M mutes, + / − changes the volume,
-// −30 / −5 / +5 / +30 skip in the current video. CH ▲ / ▼ and the number keys switch channels. Channel 1 is the hero, channels 2 and 3 can use project media; numbered
+// The colour keys (−30 / −5 / +5 / +30) skip in the current video. CH ▲ / ▼ and the number keys switch channels. Channel 1 is the hero, channels 2 and 3 can use project media; numbered
 // default clips are set on the Keystatic page "Fernsehsender" (.pf-chan, loaded only when chosen).
 // Videos start muted (needed for autoplay); M and the volume buttons control the sound of the current one.
 export function initProjectTV() {
@@ -163,7 +163,7 @@ export function initProjectTV() {
         chup: function () { zap(nextChannel(1)); },
         chdown: function () { zap(nextChannel(-1)); },
         ch: function (b) { zap(+b.getAttribute('data-ch') || 10); },
-        // −30 / −5 / +5 / +30: jump in the video on the screen (the hero or a channel's video)
+        // the colour keys −30 / −5 / +5 / +30: jump in the video on the screen (the hero or a channel's video)
         seek: function (b) {
             var s = +b.getAttribute('data-seek'), v = current();
             if (!v || !Number.isFinite(v.duration)) { show(de ? 'Kein Video' : 'No video'); return; }
