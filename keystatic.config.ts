@@ -47,7 +47,7 @@ export default config({
                 title: localized('Optionaler übersetzter Titel'),
                 year: text('Jahr'),
                 cartridgeType: tier,
-                cover: mediaRelationship('Coverbild', ['image'], true),
+                cover: mediaRelationship('Coverbild', ['image'], true, { shareAs: 'cover' }),
                 keywords: fields.object({
                     en: fields.text({ label: 'English (ein Stichwort pro Zeile)', multiline: true }),
                     de: fields.text({ label: 'Deutsch (ein Stichwort pro Zeile)', multiline: true }),
@@ -64,7 +64,8 @@ export default config({
                 }),
                 // The first screen of the project page, from TV picture to remote.
                 screenSection: projectSectionField('screen'),
-                hero: mediaRelationship('Hero (Bild oder Video)', ['image', 'video'], true, 'hero'),
+                // a new project takes its first cover as hero too, until a hero of its own is chosen
+                hero: mediaRelationship('Hero (Bild oder Video)', ['image', 'video'], true, { shareAs: 'hero', takeFirstOf: 'cover' }),
                 heroPoster: withHelp(mediaRelationship('Vorschaubild für das Startvideo'), 'Video-Vorschaubild', 'Optionales Bild, das angezeigt wird, bevor das Startvideo geladen ist. Es ist ein eigenes Bildmedium und gehört zur Darstellung dieses Projekts.'),
                 heroCaption: localized('Hero-Bildunterschrift'),
                 // channel 1 is always the hero: shown here, changed in the hero field above (nothing is stored)

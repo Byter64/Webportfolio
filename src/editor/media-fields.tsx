@@ -107,8 +107,15 @@ function useShared(name: string) {
   }, [name]);
   return value;
 }
+// the very first choice in a field of a new entry, for another field to take over (cover -> hero)
+const firstChoice = new EventTarget();
+type RelationshipOptions = {
+  shareAs?: string;     // share the current choice under this name (see useShared)
+  takeFirstOf?: string; // new entry: take over the first choice made in that shared field, if this one is still empty
+};
 // required: Keystatic refuses to save without a choice, and the field says so (the project page needs cover and hero)
-export function mediaRelationship(label:string, allowedKinds?: MediaPreview['kind'][], required = false, shareAs?: string) {
+export function mediaRelationship(label:string, allowedKinds?: MediaPreview['kind'][], required = false, options: string | RelationshipOptions = {}) {
+  const {shareAs, takeFirstOf} = typeof options === 'string' ? {shareAs: options, takeFirstOf: undefined} : options;
   const field = fields.relationship({label, collection:'media', validation: {isRequired: required}});
   const Input = field.Input;
   return {...field, Input: function MediaRelationship(props: Parameters<typeof Input>[0]) {
@@ -119,6 +126,30 @@ export function mediaRelationship(label:string, allowedKinds?: MediaPreview['kin
     const selected = items.find(m => m.id === props.value);
     const missing = required && !props.value && props.forceValidation;
     useEffect(() => { if (shareAs) share(shareAs, props.value ?? null); }, [props.value]);
+    // announce the first choice made in a new entry (once; a choice restored from a draft does not count)
+    const previous = useRef(props.value ?? null), announced = useRef(false);
+    useEffect(() => {
+      const before = previous.current;
+      previous.current = props.value ?? null;
+      if (!shareAs || announced.current || before || !props.value || !location.pathname.endsWith('/create')) return;
+      announced.current = true;
+      firstChoice.dispatchEvent(new CustomEvent(shareAs, {detail: props.value}));
+    }, [props.value]);
+    // take over that first choice while this field is still empty; say so until it is changed
+    const latest = useRef(props);
+    latest.current = props;
+    const [takenOver, setTakenOver] = useState<string | null>(null);
+    useEffect(() => {
+      if (!takeFirstOf) return;
+      const take = (event: Event) => {
+        const id = (event as CustomEvent<string>).detail;
+        if (latest.current.value) return;
+        latest.current.onChange(id);
+        setTakenOver(id);
+      };
+      firstChoice.addEventListener(takeFirstOf, take);
+      return () => firstChoice.removeEventListener(takeFirstOf, take);
+    }, []);
     return <div style={textStyle}>
       <label htmlFor={pickerId} data-media-field={shareAs} style={{display:'block',fontWeight:600,marginBottom:8}}>{label}{required && ' *'}</label>
       {props.value && <div style={{maxWidth:420,marginBottom:8}}>
@@ -127,6 +158,7 @@ export function mediaRelationship(label:string, allowedKinds?: MediaPreview['kin
       </div>}
       {selected && allowedKinds && !allowedKinds.includes(selected.kind) && <p role="alert">Für dieses Feld sind nur {allowedKinds.map(k => kindNames[k] || k).join(' und ')} erlaubt.</p>}
       {props.value && state === 'ready' && !selected && <p role="status">Das ausgewählte Medium wurde entfernt.</p>}
+      {takenOver && takenOver === props.value && <p role="status" style={{margin:'0 0 8px',opacity:.85}}>Vom Coverbild übernommen. Du kannst es jederzeit ändern.</p>}
       <button id={pickerId} type="button" style={missing ? {...buttonStyle, borderColor:'#e5484d'} : buttonStyle} autoFocus={props.autoFocus} aria-expanded={open} aria-controls={panelId}
         aria-invalid={missing || undefined} aria-describedby={missing ? pickerId + '-error' : undefined}
         onClick={() => {if (!open) refresh(); setOpen(!open);}}>{open ? 'Auswahl schließen' : props.value ? 'Anderes Medium auswählen' : 'Medium auswählen'}</button>
