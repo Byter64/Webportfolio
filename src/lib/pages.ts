@@ -239,7 +239,7 @@ ${footer(t, rel, lang)}`;
         const i = order.indexOf(p.id);
         const prev = proj(order[(i + order.length - 1) % order.length]), next = proj(order[(i + 1) % order.length]);
         const sections = p.sections;
-        const hero = renderMedia(p.tvOverrides[1] || p.heroAsset, 'hero-media', p.tvOverrides[1] ? '' : p.heroPosterAsset?.url);
+        const hero = renderMedia(p.heroAsset, 'hero-media', p.heroPosterAsset?.url);
         // the remote always has 4 link keys (so it has the same size on every project): the first 4 links, unused keys stay blank
         const links = p.links.slice(0, 4).map(({ label, url: u, primary }) => { const n = esc(L(label, lang)); return `<a class="btn${primary ? ' primary' : ''}" href="${u}" target="_blank" rel="noopener" title="${n}"><span>${n}</span> ↗</a>`; }).join('')
             + '<span class="btn rc-blank" aria-hidden="true"></span>'.repeat(Math.max(0, 4 - p.links.length));
@@ -271,7 +271,7 @@ ${footer(t, rel, lang)}`;
         const channels = [2, 3, 4, 5, 6, 7, 8, 9, 10].map(number => {
             const standard = c.tv.channels.find(ch => ch.number === number);
             const override = p.tvOverrides[number];
-            return override ? { number, asset: override, caption: override.alt } : standard;
+            return override ? { number, asset: override, caption: override.alt, own: true } : standard;
         }).filter(Boolean);
         const rcLabel = de
             ? { power: 'Fernseher aus/an', mute: 'Stummschalten', up: 'Lauter', down: 'Leiser', chup: 'Nächster Sender', chdown: 'Vorheriger Sender', ch: 'Sender', color: 'Farbtaste' }
@@ -301,7 +301,7 @@ ${footer(t, rel, lang)}`;
         </header>
         <dl class="pf-facts">${facts.map(([key, label, v]) => `<div class="pf-f-${key}"><dt class="px">${label}</dt><dd>${v}</dd></div>`).join('')}</dl>
       </div>
-      ${channels.map(ch => `<div class="pf-chan" data-ch="${ch.number}" data-kind="${ch.asset.kind}" data-src="${esc(ch.asset.url)}" data-alt="${esc(L(ch.asset.alt, lang))}" role="group" aria-label="${esc(L(ch.caption, lang) || (de ? 'Kanal ' : 'Channel ') + ch.number)}" hidden></div>`).join('')}
+      ${channels.map(ch => `<div class="pf-chan" data-ch="${ch.number}"${ch.own ? ' data-own' : ''} data-kind="${ch.asset.kind}" data-src="${esc(ch.asset.url)}" data-alt="${esc(L(ch.asset.alt, lang))}" role="group" aria-label="${esc(L(ch.caption, lang) || (de ? 'Kanal ' : 'Channel ') + ch.number)}" hidden></div>`).join('')}
       <div class="pf-nosig" hidden><span class="px">${de ? 'Kein Signal' : 'No signal'}</span></div>
       <div class="pf-static" aria-hidden="true"></div>
       <div class="pf-msg" aria-live="polite"></div>

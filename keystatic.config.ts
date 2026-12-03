@@ -1,7 +1,7 @@
 import { config, collection, singleton, fields } from '@keystatic/core';
 import { interfaceSchema } from './src/lib/interface-schema';
 import { block } from '@keystatic/core/content-components';
-import { mediaLibraryField, mediaRelationship, mediaFileField, MediaBlockView } from './src/editor/media-fields';
+import { mediaLibraryField, mediaRelationship, mediaFileField, MediaBlockView, heroChannelField } from './src/editor/media-fields';
 import {projectLibraryField} from './src/editor/project-fields';
 import {projectKeyField} from './src/editor/project-key';
 import {withHelp} from './src/editor/field-help';
@@ -64,10 +64,11 @@ export default config({
                 }),
                 // The first screen of the project page, from TV picture to remote.
                 screenSection: projectSectionField('screen'),
-                hero: mediaRelationship('Hero (Bild oder Video)', ['image', 'video'], true),
+                hero: mediaRelationship('Hero (Bild oder Video)', ['image', 'video'], true, 'hero'),
                 heroPoster: withHelp(mediaRelationship('Vorschaubild für das Startvideo'), 'Video-Vorschaubild', 'Optionales Bild, das angezeigt wird, bevor das Startvideo geladen ist. Es ist ein eigenes Bildmedium und gehört zur Darstellung dieses Projekts.'),
                 heroCaption: localized('Hero-Bildunterschrift'),
-                tvChannel1: withHelp(mediaRelationship('Kanal 1: eigenes Bild oder Video', ['image', 'video']), 'Kanal 1', 'Optional. Ersetzt auf dieser Projektseite das Hero-Medium im Fernseher. Ohne Auswahl bleibt das Hero-Medium sichtbar.'),
+                // channel 1 is always the hero: shown here, changed in the hero field above (nothing is stored)
+                channel1Hero: heroChannelField(),
                 tvChannel2: withHelp(mediaRelationship('Kanal 2: eigenes Bild oder Video', ['image', 'video']), 'Kanal 2', 'Optional. Ersetzt nur auf dieser Projektseite den Standardsender 2. Ohne Auswahl läuft dort das Standardvideo.'),
                 tvChannel3: withHelp(mediaRelationship('Kanal 3: eigenes Bild oder Video', ['image', 'video']), 'Kanal 3', 'Optional. Ersetzt nur auf dieser Projektseite den Standardsender 3. Ohne Auswahl läuft dort das Standardvideo.'),
                 tech: list('Technologien'),

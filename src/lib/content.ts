@@ -105,7 +105,8 @@ export async function loadContent() {
                 warnings.push(where + '/' + s.key + ': Deutsch verwendet Englisch');
             return { ...s, html: { en, de: ownDe || rich(s.bodyEn, undefined, mdDe) }, fallbackDe: !ownDe };
         });
-        const tvOverrides = Object.fromEntries([1, 2, 3].map(number => {
+        // channels 2 and 3 can show the project's own media (channel 1 is always the hero)
+        const tvOverrides = Object.fromEntries([2, 3].map(number => {
             const id = p[`tvChannel${number}`];
             return [number, id ? asset(id, ['image', 'video'], where + ': Kanal ' + number) : null];
         }));

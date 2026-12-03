@@ -1,6 +1,6 @@
 // The remote control on the project page. Its link keys are plain links; the other buttons play with the TV:
 // power switches it off and on, i hides / shows the on-screen info, M mutes, + / − changes the volume,
-// CH ▲ / ▼ and the number keys switch channels. Channels 1–3 can use project media; numbered
+// CH ▲ / ▼ and the number keys switch channels. Channel 1 is the hero, channels 2 and 3 can use project media; numbered
 // default clips are set on the Keystatic page "Fernsehsender" (.pf-chan, loaded only when chosen).
 // Videos start muted (needed for autoplay); M and the volume buttons control the sound of the current one.
 export function initProjectTV() {
@@ -44,6 +44,11 @@ export function initProjectTV() {
     }
     function play(v) { if (v) v.play().catch(function () { }); }
     function syncChannel(v, n) {
+        // the project's own video on a channel (data-own) always plays from the start
+        if (chans[n] && chans[n].hasAttribute('data-own')) {
+            try { v.currentTime = 0; } catch (e) { /* not seekable yet: it starts at 0 anyway */ }
+            return;
+        }
         if (!Number.isFinite(v.duration) || v.duration <= 0) return;
         // A channel keeps broadcasting while nobody watches it. Returning to it picks up at its current point.
         var elapsed = performance.now() / 1000 - channelEpoch;
