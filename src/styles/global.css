@@ -794,6 +794,11 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .rc-pad button:last-child{grid-column:2}
 .rc-pad button:hover{color:var(--gold)}
 .rc-pad button:active{transform:translateY(calc(2*var(--u)));box-shadow:0 calc(1*var(--u)) 0 var(--ink)}
+/* skip keys: jump back or forward in the video on the screen (project-tv.js) */
+.rc-seek{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(5*var(--u));padding:0 calc(2*var(--u))}
+.rc-seek button{height:calc(22*var(--u));padding:0;border:calc(2*var(--u)) solid var(--ink);border-radius:calc(11*var(--u));background:var(--line);color:var(--fg);font:700 calc(11*var(--u))/1 var(--f-display);cursor:pointer;box-shadow:0 calc(3*var(--u)) 0 var(--ink)}
+.rc-seek button:hover{color:var(--gold)}
+.rc-seek button:active{transform:translateY(calc(2*var(--u)));box-shadow:0 calc(1*var(--u)) 0 var(--ink)}
 .rc-colors{display:flex;justify-content:space-between;padding:0 calc(10*var(--u))}
 .rc-colors i{width:calc(30*var(--u));height:calc(9*var(--u));border-radius:calc(5*var(--u));border:calc(2*var(--u)) solid var(--ink);background:var(--gold)}
 .rc-colors i:nth-child(2){background:var(--blue-hi)}.rc-colors i:nth-child(3){background:var(--gold-soft)}.rc-colors i:nth-child(4){background:var(--blue-soft)}
@@ -864,7 +869,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
      height in units of --u (the scale), it is never smaller than .6 or larger than 1.85 of the drawn size. */
   .pf-side{container-type:size}
   .pf-side:not(:has(.pf-mine)){--note-h:-22px}
-  .pf-remote{--rc-n:488;--rc-k:38px;margin-bottom:-62px;
+  .pf-remote{--rc-n:522.5;--rc-k:38px;margin-bottom:-62px;
     --u:clamp(.6px,calc((100cqh + var(--rc-k) - var(--note-h)) / var(--rc-n)),1.85px)}
   /* on the screen: the info lies over the lower left of the picture */
   .pf-screen{aspect-ratio:16/9}
@@ -883,12 +888,13 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 }
 /* low windows (up to 940 px height): flatter keys, so the remote can stay large enough to read */
 @media (min-width:761px) and (max-height:940px){
-  .pf-remote{--rc-n:373.5}
+  .pf-remote{--rc-n:400}
   .pf-remote{gap:calc(6*var(--u));padding:calc(12*var(--u)) calc(14*var(--u)) calc(20*var(--u))}
   .rc-b{width:calc(26*var(--u));height:calc(26*var(--u))}.rc-power{width:calc(30*var(--u));height:calc(30*var(--u))}
   .rc-rock button,.rc-rock a{height:calc(23*var(--u))}
   .rc-pad{gap:calc(4*var(--u)) calc(10*var(--u))}.rc-pad button{height:calc(19*var(--u));font-size:calc(11*var(--u));box-shadow:0 calc(2*var(--u)) 0 var(--ink)}
   .rc-colors i{height:calc(7*var(--u))}
+  .rc-seek button{height:calc(19*var(--u));font-size:calc(10*var(--u));box-shadow:0 calc(2*var(--u)) 0 var(--ink)}
   .pf-remote .btn{padding:calc(4*var(--u));font-size:calc(11*var(--u))}
   .pf-remote .pf-cta{grid-template-rows:repeat(4,calc(23*var(--u)));gap:calc(5*var(--u))}
 }
