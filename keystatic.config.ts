@@ -67,7 +67,6 @@ export default config({
                 // a new project takes its first cover as hero too, until a hero of its own is chosen
                 hero: mediaRelationship('Hero (Bild oder Video)', ['image', 'video'], true, { shareAs: 'hero', takeFirstOf: 'cover' }),
                 heroPoster: withHelp(mediaRelationship('Vorschaubild für das Startvideo'), 'Video-Vorschaubild', 'Optionales Bild, das angezeigt wird, bevor das Startvideo geladen ist. Es ist ein eigenes Bildmedium und gehört zur Darstellung dieses Projekts.'),
-                heroCaption: localized('Hero-Bildunterschrift'),
                 // channel 1 is always the hero: shown here, changed in the hero field above (nothing is stored)
                 channel1Hero: heroChannelField(),
                 tvChannel2: withHelp(mediaRelationship('Kanal 2: eigenes Bild oder Video', ['image', 'video']), 'Kanal 2', 'Optional. Ersetzt nur auf dieser Projektseite den Standardsender 2. Ohne Auswahl läuft dort das Standardvideo.'),

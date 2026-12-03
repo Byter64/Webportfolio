@@ -63,13 +63,6 @@ sections:
       de: Gamejam-Humor mit ernster Miene.
 cover: tony-title
 hero: tonyblob-showreel
-heroCaption:
-  en: >-
-    Showcase capture: camera and route in most shots are scripted with a custom
-    mod; the cannon shot uses the game’s real physics.
-  de: >-
-    Showcase-Aufnahmen: Kamera und Route sind in den meisten Szenen per eigenem
-    Mod gescriptet, die Kanonen-Szene nutzt die echte Spielphysik.
 heroPoster: tony-orbit
 gallery:
   - media: tony-orbit
