@@ -19,6 +19,10 @@ Für normale Inhaltsänderungen die Einrichtung überspringen:
 
 **Veröffentlicht wird anschließend der Inhalt des Ordners `site/`.** Das Speichern im Editor allein veröffentlicht noch nichts. Git-Commits und Veröffentlichung erfolgen separat.
 
+### Live-Vorschau beim Speichern
+
+Hast du die Website (z. B. eine Projektseite) in einem zweiten Fenster oder auf einem zweiten Bildschirm offen, lädt sie sich nach jedem Speichern in Keystatic (**Save** bzw. Strg+S) nach etwa einer Viertelsekunde von selbst neu und bleibt an derselben Scrollposition. Das gilt nur für den Bearbeitungsserver (`02_Bearbeiten.cmd`), nicht für die fertige Website.
+
 ### Rückgängig und Wiederholen
 
 Jede gespeicherte Änderung im Editor wird festgehalten: Texte, Einstellungen, neue und gelöschte Projekte, Medien und hochgeladene Dateien (alles in `content/` und `public/assets`). Mit **Strg+Z** machst du die letzte gespeicherte Änderung rückgängig, mit **Strg+Y** (oder Strg+Umschalt+Z) stellst du sie wieder her. Dasselbe geht über die Leiste unten links, die auch zeigt, was zuletzt geändert wurde. Nach dem Schritt lädt der Editor die Seite neu.

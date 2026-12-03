@@ -3,9 +3,11 @@ import { sanitize, evaluate, readProgress } from './progress.mjs';
 import { initProjectTV } from './project-tv.js';
 import { initProjectCart } from './project-cart.js';
 import { initTvZip } from './tv-zip.js';
+import { initLiveReload } from './live-reload.js';
 initProjectTV();
 initProjectCart();
 initTvZip(); // after initProjectTV: it reacts to the channel switch done there
+initLiveReload();
 // Light gamification: explored cartridges, XP, achievements, konami easter egg.
 // State lives only in localStorage (never sent anywhere). Page works fully without it.
 (function () {

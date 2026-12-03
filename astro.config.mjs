@@ -54,13 +54,17 @@ export default defineConfig({
                         });
                         // every saved change in content/ and public/assets becomes an undo step
                         const history = createHistory({ root: process.cwd(), dirs: ['content', 'public/assets'], store: '.astro/editor-history' });
-                        let timer = null;
+                        let timer = null, liveTimer = null;
                         server.watcher.add(['content', 'public/assets']);
                         server.watcher.on('all', (_event, file) => {
                             const rel = path.relative(process.cwd(), file).replaceAll('\\', '/');
                             if (!/^(content|public\/assets)\//.test(rel)) return;
                             clearTimeout(timer);
                             timer = setTimeout(() => { try { history.capture(); } catch (error) { console.error('[editor-history]', error); } }, 700);
+                            // live preview: once a save has finished writing its files, open pages of the site reload
+                            // themselves (src/scripts/live-reload.js); Astro does not follow content files on its own
+                            clearTimeout(liveTimer);
+                            liveTimer = setTimeout(() => server.ws.send({ type: 'custom', event: 'portfolio:content-saved', data: { file: rel } }), 250);
                         });
                         server.middlewares.use('/api/editor-history', (request, response) => {
                             const send = (status, body) => {
