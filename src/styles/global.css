@@ -794,13 +794,13 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .rc-pad button:last-child{grid-column:2}
 .rc-pad button:hover{color:var(--gold)}
 .rc-pad button:active{transform:translateY(calc(2*var(--u)));box-shadow:0 calc(1*var(--u)) 0 var(--ink)}
-/* the four colour keys skip in the video on the screen (project-tv.js): yellow −30, blue −5, light yellow +5, light blue +30.
+/* the four colour keys skip in the video on the screen (project-tv.js): yellow for the big jumps (−30, +30), blue for the small ones (−5, +5).
    Arrows on top show the direction (two arrows: the big jump), the seconds below. */
 .rc-colors{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(5*var(--u));padding:0 calc(2*var(--u))}
 .rc-colors button{display:grid;place-items:center;align-content:center;gap:calc(2*var(--u));height:calc(26*var(--u));padding:0;border-radius:calc(9*var(--u));border:calc(2*var(--u)) solid var(--ink);background:var(--gold);color:var(--ink);
   font:700 calc(9*var(--u))/1 var(--f-display);cursor:pointer;box-shadow:0 calc(4*var(--u)) 0 var(--ink)}
 .rc-colors .ar{font-size:calc(7*var(--u));letter-spacing:calc(-1*var(--u))}
-.rc-colors button:nth-child(2){background:var(--blue-hi)}.rc-colors button:nth-child(3){background:var(--gold-soft)}.rc-colors button:nth-child(4){background:var(--blue-soft)}
+.rc-colors button:nth-child(2),.rc-colors button:nth-child(3){background:var(--blue-hi)}
 .rc-colors button:hover{filter:brightness(1.12)}
 .rc-colors button:active{transform:translateY(calc(3*var(--u)));box-shadow:0 calc(1*var(--u)) 0 var(--ink)}
 /* always 4 link keys, one per row; long labels end in … (the full label shows on hover); unused keys stay blank */
