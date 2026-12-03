@@ -283,7 +283,7 @@ ${footer(t, rel, lang)}`;
       <div class="rc-rock"><button type="button" data-rc="up" aria-label="${rcLabel.up}">+</button><span class="px" aria-hidden="true">Vol</span><button type="button" data-rc="down" aria-label="${rcLabel.down}">−</button></div>
       <div class="rc-rock"><button type="button" data-rc="chup" aria-label="${rcLabel.chup}">▲</button><span class="px" aria-hidden="true">CH</span><button type="button" data-rc="chdown" aria-label="${rcLabel.chdown}">▼</button></div>
     </div>
-    <div class="rc-colors" role="group" aria-label="${rcLabel.seek}">${[-30, -5, 5, 30].map(s => `<button type="button" data-rc="seek" data-seek="${s}" aria-label="${Math.abs(s)} ${s < 0 ? rcLabel.back : rcLabel.fwd}">${s < 0 ? '−' : '+'}${Math.abs(s)}</button>`).join('')}</div>
+    <div class="rc-colors" role="group" aria-label="${rcLabel.seek}">${[-30, -5, 5, 30].map(s => `<button type="button" data-rc="seek" data-seek="${s}" aria-label="${Math.abs(s)} ${s < 0 ? rcLabel.back : rcLabel.fwd}"><span class="ar" aria-hidden="true">${(s < 0 ? '◀︎' : '▶︎').repeat(Math.abs(s) > 5 ? 2 : 1)}</span><span>${s < 0 ? '−' : '+'}${Math.abs(s)}</span></button>`).join('')}</div>
     <div class="pf-cta">${links}</div>
     <span class="rc-logo px" aria-hidden="true">YS</span>
   </div>`;
