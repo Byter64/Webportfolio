@@ -1,8 +1,11 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const command = process.argv[2];
+// the editor: small fixes in Keystatic's UI (scripts/patch-keystatic.mjs), before Vite bundles it
+if (command === 'dev')
+    spawnSync(process.execPath, ['scripts/patch-keystatic.mjs', '--clear-cache'], { stdio: 'inherit' });
 const child = spawn(process.execPath, ['node_modules/astro/bin/astro.mjs', ...process.argv.slice(2)], {
     stdio: 'inherit',
     env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', PORTFOLIO_EDITOR: command === 'dev' ? '1' : '0' },

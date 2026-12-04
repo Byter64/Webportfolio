@@ -19,6 +19,10 @@ Für normale Inhaltsänderungen die Einrichtung überspringen:
 
 **Veröffentlicht wird anschließend der Inhalt des Ordners `site/`.** Das Speichern im Editor allein veröffentlicht noch nichts. Git-Commits und Veröffentlichung erfolgen separat.
 
+### Abbrechen in Bearbeitungsfenstern
+
+Jedes Bearbeitungsfenster hat **Cancel** und **Done**, auch „Edit item“ bei Listen (Galerie, Textabschnitte, Links, Beitragsfelder …). **Cancel** stellt den Eintrag so wieder her, wie er beim Öffnen war; **Done**, Escape und ein Klick daneben übernehmen die Änderungen. Keystatic bringt das bei „Edit item“ nicht mit: `scripts/patch-keystatic.mjs` ergänzt es nach `npm install` und bei jedem Start des Editors automatisch.
+
 ### Live-Vorschau beim Speichern
 
 Hast du die Website (z. B. eine Projektseite) in einem zweiten Fenster oder auf einem zweiten Bildschirm offen, lädt sie sich nach jedem Speichern in Keystatic (**Save** bzw. Strg+S) nach etwa einer Viertelsekunde von selbst neu und bleibt an derselben Scrollposition. Das gilt nur für den Bearbeitungsserver (`02_Bearbeiten.cmd`), nicht für die fertige Website.
