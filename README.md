@@ -64,6 +64,16 @@ Im Projektformular stehen **Kurzinfos** für die kurze Einordnung des Projekts. 
 
 **Pflichtangaben:** Ein Projekt braucht eine **Kennung** (nur Kleinbuchstaben, Ziffern und Bindestriche, z. B. `dont-candy-crash`; sie wird zur Adresse), einen **Projektnamen**, eine **englische Zusammenfassung**, ein **Coverbild** und ein **Hero**-Bild oder -Video. Fehlt etwas, speichert der Editor nicht und zeigt über den Reitern eine Liste der fehlenden Felder mit ihrem Reiter; ein Klick darauf springt zum Feld, die Reiter zeigen die Zahl ihrer Fehler. Für eine ungültige Kennung schlägt das Feld eine passende vor.
 
+**Credits** schreibst du als Markdown ins Textfeld, für kleine Teams nach Personen, für große nach Rollen:
+
+```
+Yannik Stamm:              Programmierung:
+- Programmierung           - Yannik Stamm
+- Musik                    - Miklas Neely
+```
+
+Die Zeile mit Doppelpunkt wird zur kleinen Überschrift, die Liste darunter zu Schildchen. Eingerückte Listen funktionieren auch; Zeilen ohne Liste bleiben einzelne Zeilen. **Fett**, *kursiv* und Links sind möglich.
+
 **Bilder und Videos im Projekttext:** Im Textfeld eines Textabschnitts fügst du über das **+**-Menü der Werkzeugleiste den Baustein **„Bild oder Video“** ein. Darin wählst du ein Medium aus der Medienübersicht, schreibst optional eine Bildunterschrift und wählst die **Anordnung**: *breit über den Text*, *rechts* oder *links neben dem Text* (der Text fließt dann daran vorbei, das Bild steht leicht schräg wie ein angepinntes Foto). Bilder bekommen Rahmen und Schatten in der Akzentfarbe des Projekts, Videos laufen stumm in Schleife. Auf dem Handy stehen alle Bilder breit. Der Alternativtext kommt aus dem Medium, englischer und deutscher Text können unterschiedliche Bilder haben.
 
 Englisch ist die Ausgangssprache; leeres Deutsch verwendet Englisch. Längere Texte liegen als Markdoc, Metadaten als YAML vor. Forschung unter `content/research/` ist keine veröffentlichte Datenquelle. Rechtliche Platzhalter und das gekennzeichnete KI-Porträt müssen vor einer Veröffentlichung geprüft beziehungsweise ersetzt werden.

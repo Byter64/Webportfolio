@@ -328,7 +328,7 @@ ${hud(t, rel, homeLang, altHref)}
     </article>
     <aside class="side">
       ${p.specs.length ? `<div class="box"><p class="px accent">${t.specs}</p><dl class="specs">${specs(p).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>` : ''}
-      <div class="box"><p class="px accent">${t.credits}</p><p>${localHTML(p.credits)}</p></div>
+      ${p.creditsHtml?.[lang] ? `<div class="box"><p class="px accent">${t.credits}</p><div class="credits"${lang === 'de' && p.creditsHtml.fallbackDe ? ' lang="en"' : ''}>${p.creditsHtml[lang]}</div></div>` : ''}
       ${moreLinks ? `<div class="box"><p class="px accent">${lang === 'de' ? 'Weitere Links' : 'More links'}</p><ul class="more-links">${moreLinks}</ul></div>` : ''}
     </aside>
   </div>

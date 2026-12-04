@@ -210,6 +210,14 @@ p{margin:0}
 .side{display:grid;gap:16px;align-content:start}
 .box{border:2px solid var(--line);background:var(--surface);padding:18px;display:grid;gap:10px;font-size:15px}
 .box .specs{margin:0}
+/* credits (Markdown, content.ts creditsHtml): a name or role as a small heading, the list below it as tags */
+.credits article{display:grid;gap:12px}
+.credits p{margin:0}
+.credits p:has(+ ul){font-weight:600;color:var(--fg)}
+.credits p:has(+ ul) + ul{margin-top:-6px}
+.credits ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.credits li{padding:3px 8px;border:1px solid var(--blue-soft);color:var(--blue-soft);font:12px/1.3 var(--f-mono)}
+.credits a{color:var(--blue-hi)}
 .more-links{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .more-links a{color:var(--blue-hi)}
 .gallery{margin-top:64px}

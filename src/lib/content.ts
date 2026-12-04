@@ -52,6 +52,34 @@ function rich(value: any, fallback?: any, config: any = {}) {
         throw new Error('Ungültiger Markdoc-Text: ' + JSON.stringify(errors));
     return html(value);
 }
+// Credits: a plain text field read as Markdown. Typical forms are "Name:" or "Role:" followed by a list ("- …"),
+// for small or large teams. Made forgiving for typing in a text field: indented list items count as a list, a
+// "Label:" line before a list becomes the group's heading (without the colon), and other lines keep their line breaks.
+export function creditsHtml(text: string): string {
+    const lines = String(text || '').replace(/\r\n?/g, '\n').trim().split('\n');
+    if (!lines.join('').trim())
+        return '';
+    const item = /^\s*[-*+•]\s+/;
+    const out: string[] = [];
+    lines.forEach((line, i) => {
+        const next = lines[i + 1] ?? '';
+        if (item.test(line)) {
+            out.push(line.replace(item, '- '));
+            if (next.trim() && !item.test(next)) out.push(''); // the list ends here
+            return;
+        }
+        const trimmed = line.trim();
+        if (!trimmed) { out.push(''); return; }
+        if (item.test(next)) { // a label for the list below it
+            if (out.length && out[out.length - 1] !== '') out.push('');
+            out.push(trimmed.replace(/:\s*$/, ''), '');
+            return;
+        }
+        out.push(next.trim() && !item.test(next) ? trimmed + '  ' : trimmed); // keep the line break
+    });
+    const node = Markdoc.parse(out.join('\n'));
+    return Markdoc.renderers.html(Markdoc.transform(node));
+}
 export async function loadContent() {
     const [projectEntries, mediaEntries, site, skills, legal, ui, tvSettings] = await Promise.all([
         reader.collections.projects.all({ resolveLinkedFiles: true }), reader.collections.media.all(),
@@ -110,7 +138,9 @@ export async function loadContent() {
             const id = p[`tvChannel${number}`];
             return [number, id ? asset(id, ['image', 'video'], where + ': Kanal ' + number) : null];
         }));
-        return { ...p, id: slug, visible: !p.hidden, badge:p.badge?.discriminant?p.badge.value:null, title: p.title, sections, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null, tvOverrides,
+        const creditsEn = creditsHtml(p.credits?.en), ownCreditsDe = creditsHtml(p.credits?.de);
+        const credits = { en: creditsEn, de: ownCreditsDe || creditsEn, fallbackDe: !ownCreditsDe && !!creditsEn };
+        return { ...p, id: slug, visible: !p.hidden, badge:p.badge?.discriminant?p.badge.value:null, title: p.title, sections, creditsHtml: credits, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null, tvOverrides,
             gallery: p.gallery.map(g => ({ ...g, asset: asset(g.media, ['image', 'video'], where) })) };
     }));
     const active = visibleProjects(projects);

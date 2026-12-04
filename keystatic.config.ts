@@ -79,7 +79,7 @@ export default config({
                 storySection: projectSectionField('story'),
                 sections: fields.array(fields.object({ key: text('Abschnitt-ID', true), heading: localized('Überschrift', true), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
                 specs: fields.array(fields.object({ label: localized('Bezeichnung'), value: localized('Wert') }), { label: 'Specs' }),
-                credits: localized('Credits'),
+                credits: localized('Credits (Markdown: eine Zeile „Name:“ oder „Rolle:“, darunter eine Liste mit „- “)'),
                 gallery: fields.array(fields.object({ media: relation('Bild oder Video'), caption: localized('Bildunterschrift') }), { label: 'Galerie' }),
                 roles: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Rollen' }),
             } }),
