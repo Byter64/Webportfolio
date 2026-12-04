@@ -25,7 +25,7 @@ Hast du die Website (z. B. eine Projektseite) in einem zweiten Fenster oder auf 
 
 ### Rückgängig und Wiederholen
 
-Jede gespeicherte Änderung im Editor wird festgehalten: Texte, Einstellungen, neue und gelöschte Projekte, Medien und hochgeladene Dateien (alles in `content/` und `public/assets`). Mit **Strg+Z** machst du die letzte gespeicherte Änderung rückgängig, mit **Strg+Y** (oder Strg+Umschalt+Z) stellst du sie wieder her. Dasselbe geht über die Leiste unten links, die auch zeigt, was zuletzt geändert wurde. Nach dem Schritt lädt der Editor die Seite neu.
+Jede gespeicherte Änderung im Editor wird festgehalten: Texte, Einstellungen, neue und gelöschte Projekte, Medien und hochgeladene Dateien (alles in `content/` und `public/assets`). Mit **Strg+Z** machst du die letzte gespeicherte Änderung rückgängig, mit **Strg+Y** (oder Strg+Umschalt+Z) stellst du sie wieder her. Dasselbe geht über die Leiste unten rechts, die auch zeigt, was zuletzt geändert wurde. Nach dem Schritt lädt der Editor die Seite neu.
 
 - Steht der Cursor in einem Textfeld, machen Strg+Z/Strg+Y wie gewohnt nur das Tippen in diesem Feld rückgängig.
 - Hat das offene Formular ungespeicherte Änderungen („Unsaved“), wird der Verlauf nicht angefasst. Erst speichern oder verwerfen.

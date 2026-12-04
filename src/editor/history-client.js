@@ -2,7 +2,7 @@
 // Ctrl+Z steps back to the previous saved state, Ctrl+Y (or Ctrl+Shift+Z) forward again; the server keeps the
 // history of every saved change (src/editor/history.ts). Inside a text field the keys keep their usual meaning
 // (undo typing). While the open form has unsaved changes the history is not touched, so nothing gets mixed up.
-// A small bar at the bottom shows what would be undone / redone and offers the same as buttons.
+// A small bar at the bottom right shows what would be undone / redone and offers the same as buttons.
 if (location.pathname.startsWith('/keystatic')) {
     const API = '/api/editor-history';
     const NOTE = 'editor-history-note';
@@ -11,7 +11,7 @@ if (location.pathname.startsWith('/keystatic')) {
     const bar = document.createElement('div');
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', 'Änderungsverlauf');
-    bar.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:6px 8px;'
+    bar.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:6px 8px;'
         + 'background:#0B1120;color:#F4F7FB;border:1px solid #174857;border-radius:8px;font:13px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)';
     const button = (text, title) => {
         const b = document.createElement('button');
@@ -28,7 +28,7 @@ if (location.pathname.startsWith('/keystatic')) {
     bar.append(undoBtn, redoBtn, info);
     const toast = document.createElement('div');
     toast.setAttribute('role', 'status');
-    toast.style.cssText = 'position:fixed;left:12px;bottom:58px;z-index:2147483000;max-width:min(520px,calc(100vw - 24px));padding:8px 12px;background:#FFD500;color:#0B1120;'
+    toast.style.cssText = 'position:fixed;right:12px;bottom:58px;z-index:2147483000;max-width:min(520px,calc(100vw - 24px));padding:8px 12px;background:#FFD500;color:#0B1120;'
         + 'border-radius:8px;font:600 13px/1.35 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none';
     let toastTimer;
     function say(text) {
