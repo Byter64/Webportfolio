@@ -1,0 +1,65 @@
+key: dont-candy-crash
+name: Don't Candy Crush
+title: {}
+year: '2026'
+cartridgeType: ds
+cover: dontcandycrushtitle
+keywords:
+  en: Mechanics & System Design
+kind:
+  en: Unity, FMOD
+team: 4
+time:
+  en: Weekend
+summary:
+  en: |-
+    Fast paced local coop, where candies must escape the candy factory.
+
+    This game has been created during the Global Game Jam 2026 in Copenhagen.
+  de: >-
+    Aktionsreicher lokaler Koop, in dem Süßigkeiten aus einer Süsigkeitenfabrik
+    fliehen.
+
+
+    Dieses Spiel wurde im Zuge des Global Game Jam 2026 in Kopenhagen entwickelt
+hidden: false
+order: 75
+badge:
+  discriminant: false
+hero: dontcandycrushtitle
+tvChannel2: dont-candy-crush-gameplay
+tech:
+  - Unity
+  - FMOD
+  - Reaper
+contributions:
+  - title:
+      en: Level Design
+      de: Level Design
+    text:
+      en: >-
+        I designed a modular level system and the segments of that system,
+        syncing their flow up with music.
+      de: >-
+        Ich habe ein modulares Levelsystem und dessen Segmente entworfen, sodass
+        der Spielfluss mit der Musik synchron ist.
+  - title:
+      en: Music
+      de: Musik
+    text:
+      en: >-
+        I wrote the music for the different level parts with build ups to match
+        the gameplay
+      de: >-
+        I habe die Musik für die unterschiedlichen Levelteile geschrieben,
+        sodass ihre Höhepunkte zum Spiel passen
+links:
+  - label:
+      en: Itch.io
+      de: Itch.io
+    url: https://byter64.itch.io/dont-candy-crush
+    primary: true
+sections: []
+specs: []
+credits: {}
+gallery: []
