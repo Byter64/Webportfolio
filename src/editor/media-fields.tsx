@@ -89,28 +89,10 @@ export function mediaLibraryField() {
 }
 
 const kindNames: Record<string, string> = {image: 'Bilder', video: 'Videos', pdf: 'PDFs'};
-// a field can share its current choice (e.g. the hero) with a display elsewhere in the same form
-const shared = new Map<string, string | null>();
-const sharedListeners = new Set<() => void>();
-function share(name: string, value: string | null) {
-  if (shared.get(name) === value) return;
-  shared.set(name, value);
-  sharedListeners.forEach(listener => listener());
-}
-function useShared(name: string) {
-  const [value, setValue] = useState<string | null>(shared.get(name) ?? null);
-  useEffect(() => {
-    const update = () => setValue(shared.get(name) ?? null);
-    sharedListeners.add(update);
-    update();
-    return () => { sharedListeners.delete(update); };
-  }, [name]);
-  return value;
-}
 // the very first choice in a field of a new entry, for another field to take over (cover -> hero)
 const firstChoice = new EventTarget();
 type RelationshipOptions = {
-  shareAs?: string;     // share the current choice under this name (see useShared)
+  shareAs?: string;     // name of this field for takeFirstOf
   takeFirstOf?: string; // new entry: take over the first choice made in that shared field, if this one is still empty
 };
 // required: Keystatic refuses to save without a choice, and the field says so (the project page needs cover and hero)
@@ -125,7 +107,6 @@ export function mediaRelationship(label:string, allowedKinds?: MediaPreview['kin
     const panelId = useId();
     const selected = items.find(m => m.id === props.value);
     const missing = required && !props.value && props.forceValidation;
-    useEffect(() => { if (shareAs) share(shareAs, props.value ?? null); }, [props.value]);
     // announce the first choice made in a new entry (once; a choice restored from a draft does not count)
     const previous = useRef(props.value ?? null), announced = useRef(false);
     useEffect(() => {
@@ -151,7 +132,7 @@ export function mediaRelationship(label:string, allowedKinds?: MediaPreview['kin
       return () => firstChoice.removeEventListener(takeFirstOf, take);
     }, []);
     return <div style={textStyle}>
-      <label htmlFor={pickerId} data-media-field={shareAs} style={{display:'block',fontWeight:600,marginBottom:8}}>{label}{required && ' *'}</label>
+      <label htmlFor={pickerId} style={{display:'block',fontWeight:600,marginBottom:8}}>{label}{required && ' *'}</label>
       {props.value && <div style={{maxWidth:420,marginBottom:8}}>
         <div style={{overflowWrap:'anywhere',marginBottom:8}}>Ausgewählt: {selected?.name || props.value}</div>
         {selected && <div data-media-preview={selected.id}><Preview media={selected} /></div>}
@@ -240,31 +221,4 @@ export function MediaBlockView({value}: {value: {media: string | null; caption: 
       {value.caption && <div style={{fontStyle:'italic', overflowWrap:'anywhere'}}>{value.caption}</div>}
     </div>
   </div>;
-}
-
-// Channel 1 of the TV always shows the hero: no choice of its own, just what is on it and where to change it
-export function heroChannelField() {
-  const field = fields.empty();
-  return {...field, Input: function HeroChannel() {
-    const hero = useShared('hero');
-    const {items, state} = useMedia();
-    const selected = items.find(m => m.id === hero);
-    const toHero = () => {
-      const label = document.querySelector<HTMLElement>('[data-media-field="hero"]');
-      label?.scrollIntoView({block:'center', behavior:'smooth'});
-      document.getElementById(label?.getAttribute('for') || '')?.focus({preventScroll:true});
-    };
-    return <div style={textStyle}>
-      <div style={{fontWeight:600, marginBottom:8}}>Kanal 1: das Hero</div>
-      <div style={{display:'flex', gap:12, alignItems:'center', flexWrap:'wrap'}}>
-        <div style={{width:200, flex:'none'}}>
-          {selected ? <Preview media={selected} thumbnail /> : <span role="status">{!hero ? 'Noch kein Hero ausgewählt' : state === 'ready' ? 'Hero-Medium nicht gefunden' : 'Lädt …'}</span>}
-        </div>
-        <div style={{minWidth:0, flex:'1 1 220px'}}>
-          <p style={{margin:'0 0 8px'}}>Kanal 1 zeigt im Fernseher immer das Hero-Medium{selected ? <> (<span style={{overflowWrap:'anywhere'}}>{selected.name || selected.id}</span>)</> : ''}. Ändern kannst du es im Feld „Hero (Bild oder Video)“ weiter oben in diesem Reiter.</p>
-          <button type="button" style={buttonStyle} onClick={toHero}>Zum Hero-Feld</button>
-        </div>
-      </div>
-    </div>;
-  }};
 }
