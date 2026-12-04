@@ -81,7 +81,6 @@ export default config({
                 specs: fields.array(fields.object({ label: localized('Bezeichnung'), value: localized('Wert') }), { label: 'Specs' }),
                 credits: localized('Credits (Markdown: eine Zeile „Name:“ oder „Rolle:“, darunter eine Liste mit „- “)'),
                 gallery: fields.array(fields.object({ media: relation('Bild oder Video'), caption: localized('Bildunterschrift') }), { label: 'Galerie' }),
-                roles: fields.object({ en: list('English'), de: list('Deutsch') }, { label: 'Rollen' }),
             } }),
         media: collection({ label: 'Medienübersicht', path: 'content/media/*/', slugField: 'key', schema: {
                 key: withHelp(fields.slug({ name: { label: 'Name des Mediums' }, slug:{label:'Kennung',description:'Technischer Name für Verweise, z. B. foto-konsole. Bestehende Kennungen bitte beibehalten.'} }), 'Kennung', 'Der Name hilft dir beim Wiederfinden. Die Kennung ist der eindeutige technische Name, auf den Projekte verweisen. Bei neuen Medien wird sie aus dem Namen erzeugt. „Regenerate“ berechnet sie neu; bei bestehenden Medien bitte nicht verwenden. Eine andere Datei kannst du trotzdem auswählen.'),

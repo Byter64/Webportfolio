@@ -44,7 +44,6 @@ function languageFields(label: string) {
         shortInfo: text('Projektseite: Kurzinfos-Beschriftung'),
         year: text('Projektseite: Jahr'),
         time: text('Projektseite: Zeitraum'),
-        roles: text('Projektseite: Rolle'),
         tech: text('Projektseite: Technik'),
         credits: text('Projektseite: Credits'),
         next: text('Projektseite: Nächstes Projekt'),

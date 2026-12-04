@@ -24,17 +24,6 @@ keywords:
     Unity
     C#
     WebGL
-roles:
-  en:
-    - Core idea
-    - Gameplay loop
-    - Controls
-    - Visuals
-  de:
-    - Grundidee
-    - Gameplay-Loop
-    - Steuerung
-    - Grafiken
 summary:
   en: You work for the light-bulb cartel. Shoot out as many bulbs as you can so
     people buy new ones, but never in a room where someone is watching.

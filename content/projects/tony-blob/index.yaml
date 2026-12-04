@@ -1,35 +1,19 @@
 key: tony-blob
 name: Tony Blob's Pro Bouncer
 title: {}
-hidden: false
-order: 20
-cartridgeType: n64
 year: '2023'
-time:
-  en: 2 weeks
-  de: 2 Wochen
-team: 2
-kind:
-  en: Unity · IGU Summer Jam 2023 · Theme “Change”
-  de: Unity · IGU Summer Jam 2023 · Thema „Change“
+cartridgeType: n64
+cover: tony-title
 keywords:
   en: Gameplay Prototype with scripting Language
   de: Spielprototyp mit Skriptsprache
-tech:
-  - Unity
-  - C#
-  - Reaper
-roles:
-  en:
-    - Player movement
-    - Bounce mode
-    - Design
-    - Music
-  de:
-    - Spielerbewegung
-    - Bounce-Modus
-    - Design
-    - Musik
+kind:
+  en: Unity · IGU Summer Jam 2023 · Theme “Change”
+  de: Unity · IGU Summer Jam 2023 · Thema „Change“
+team: 2
+time:
+  en: 2 weeks
+  de: 2 Wochen
 summary:
   en: >-
     Bounce through a toy-box sandbox and finish more tasks than you have time
@@ -37,13 +21,66 @@ summary:
   de: >-
     Durch einen Sandkasten im Spielzeugformat hüpfen und mehr Aufgaben
     erledigen, als Zeit ist. Jede Minute wechseln die Aufgaben.
-credits:
-  en: >-
-    Programming & design: Yannik Stamm & Miklas Neely · Music: Yannik Stamm ·
-    Art: Miklas Neely
-  de: >-
-    Programmierung & Design: Yannik Stamm & Miklas Neely · Musik: Yannik Stamm ·
-    Art: Miklas Neely
+hidden: false
+order: 20
+badge:
+  discriminant: true
+  value:
+    id: bounce
+    icon: ●
+    title:
+      en: Bounce Master
+      de: Bounce-Meister
+    hint:
+      en: Open Tony Blob’s Pro Bouncer
+      de: Tony Blob’s Pro Bouncer öffnen
+hero: tonyblob-showreel
+heroPoster: tony-orbit
+tech:
+  - Unity
+  - C#
+  - Reaper
+contributions:
+  - title:
+      en: Movement
+      de: Bewegung
+    text:
+      en: Programmed how Tony moves, jumps and bounces.
+      de: Programmiert, wie Tony läuft, springt und hüpft.
+  - title:
+      en: Bounce
+      de: Hüpfen
+    text:
+      en: Let go of Shift right after a bounce to fly higher.
+      de: Shift direkt nach dem Aufprall loslassen, um höher zu fliegen.
+  - title:
+      en: Design
+      de: Design
+    text:
+      en: Sixty seconds, three tasks, never enough time.
+      de: Sechzig Sekunden, drei Aufgaben, nie genug Zeit.
+  - title:
+      en: Music
+      de: Musik
+    text:
+      en: Made the music.
+      de: Die Musik gemacht.
+links:
+  - label:
+      en: Play on itch.io
+      de: Play on itch.io
+    url: https://miggli.itch.io/tony-blobs-pro-bouncer
+    primary: true
+  - label:
+      en: Gameplay
+      de: Gameplay
+    url: https://www.youtube.com/watch?v=PJgUzdxnO3s
+    primary: false
+  - label:
+      en: OST
+      de: OST
+    url: https://www.youtube.com/watch?v=2d14ZWxVkBs
+    primary: false
 sections:
   - key: section-1
     heading:
@@ -61,9 +98,26 @@ sections:
     heading:
       en: Jam humour, done with a straight face.
       de: Gamejam-Humor mit ernster Miene.
-cover: tony-title
-hero: tonyblob-showreel
-heroPoster: tony-orbit
+specs: []
+credits:
+  en: |-
+    Yannik Stamm:
+        - Programming
+        - Design
+        - Music
+    Miklas Neely:
+        - Programming
+        - Design
+        - Art
+  de: |-
+    Yannik Stamm:
+        - Programmierung
+        - Design
+        - Musik
+    Miklas Neely:
+        - Programmierung
+        - Design
+        - Grafik
 gallery:
   - media: tony-orbit
     caption:
@@ -81,56 +135,3 @@ gallery:
     caption:
       en: Level layout from above.
       de: Das Level von oben.
-specs: []
-links:
-  - label:
-      en: Play on itch.io
-      de: Play on itch.io
-    url: https://miggli.itch.io/tony-blobs-pro-bouncer
-    primary: true
-  - label:
-      en: Gameplay
-      de: Gameplay
-    url: https://www.youtube.com/watch?v=PJgUzdxnO3s
-    primary: false
-  - label:
-      en: OST
-      de: OST
-    url: https://www.youtube.com/watch?v=2d14ZWxVkBs
-    primary: false
-badge:
-  discriminant: true
-  value:
-    id: bounce
-    icon: ●
-    title:
-      en: Bounce Master
-      de: Bounce-Meister
-    hint:
-      en: Open Tony Blob’s Pro Bouncer
-      de: Tony Blob’s Pro Bouncer öffnen
-contributions:
-  - title:
-      en: "Movement"
-      de: "Bewegung"
-    text:
-      en: "Programmed how Tony moves, jumps and bounces."
-      de: "Programmiert, wie Tony läuft, springt und hüpft."
-  - title:
-      en: "Bounce"
-      de: "Hüpfen"
-    text:
-      en: "Let go of Shift right after a bounce to fly higher."
-      de: "Shift direkt nach dem Aufprall loslassen, um höher zu fliegen."
-  - title:
-      en: "Design"
-      de: "Design"
-    text:
-      en: "Sixty seconds, three tasks, never enough time."
-      de: "Sechzig Sekunden, drei Aufgaben, nie genug Zeit."
-  - title:
-      en: "Music"
-      de: "Musik"
-    text:
-      en: "Made the music."
-      de: "Die Musik gemacht."

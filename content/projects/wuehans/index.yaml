@@ -36,19 +36,6 @@ keywords:
     CMake
     raylib
     ULX3S / ECP5
-roles:
-  en:
-    - Project lead
-    - GPU
-    - APU
-    - Bootloader
-    - SDK
-  de:
-    - Projektleitung
-    - GPU
-    - APU
-    - Bootloader
-    - SDK
 summary:
   en: "A video game console built from scratch on an FPGA: RISC-V CPU, custom GPU
     and audio unit, games written in C++ and loaded from an SD card."

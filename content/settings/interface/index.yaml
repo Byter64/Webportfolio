@@ -46,7 +46,6 @@ en:
   shortInfo: Quick facts
   year: Year
   time: Time
-  roles: Role
   tech: Tech
   credits: Credits
   next: Next cartridge
@@ -112,7 +111,6 @@ de:
   shortInfo: Kurzinfos
   year: Jahr
   time: Dauer
-  roles: Rolle
   tech: Technik
   credits: Credits
   next: Nächste Cartridge

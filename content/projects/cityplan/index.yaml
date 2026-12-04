@@ -24,13 +24,6 @@ keywords:
     Unity
     C#
     WebGL
-roles:
-  en:
-    - Co-design
-    - Programming
-  de:
-    - Co-Design
-    - Programmierung
 summary:
   en: "Small traffic puzzles: build roads and get everyone from home to work as
     fast as possible."

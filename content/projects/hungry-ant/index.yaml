@@ -24,17 +24,6 @@ keywords:
     Unity
     C#
     WebGL
-roles:
-  en:
-    - Puzzle design
-    - Level design
-    - Paper prototype
-    - Programming
-  de:
-    - Rätseldesign
-    - Level Design
-    - Papierprototyp
-    - Programmierung
 summary:
   en: You never control the ant. Place arrows and stones, press start, and hope
     she collects every leaf and makes it back to the colony.

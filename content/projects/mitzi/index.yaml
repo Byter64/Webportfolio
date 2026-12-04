@@ -24,17 +24,6 @@ keywords:
     Unity
     C#
     WebGL
-roles:
-  en:
-    - Character controller
-    - Inventory
-    - Music
-    - Dialogue supervision
-  de:
-    - Character Controller
-    - Inventar
-    - Musik
-    - Betreuung Dialogsystem
 summary:
   en: A bat new to the barn turns detective to find out who stole the eldest's
     scarf. Walk, climb, glide and borrow other animals' bodies.
