@@ -60,6 +60,26 @@ links:
     url: https://byter64.itch.io/dont-candy-crush
     primary: true
 sections: []
-specs: []
-credits: {}
+specs:
+  - label:
+      en: Testus doctus
+    value:
+      en: Hallloooo
+credits:
+  en: |
+    Yannik Stamm:
+    - Design
+    - Programming
+    - Music
+    Lluc Gauxachs:
+    - Design
+    - 3D Art
+    - Animator
+    Oliver Panak:
+    - Programming
+    - Design
+    Yilin An:
+    - 2D Art
+    - 3D Art
+    - Animator
 gallery: []
