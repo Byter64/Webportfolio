@@ -89,6 +89,20 @@ export function initProjectTV() {
         draw();
     }
     tv.querySelectorAll('.pf-shot video').forEach(onScreen);
+    // Do not rely on the autoplay attribute alone: start the hero explicitly, and again once it can play, when the
+    // tab becomes visible again or the page comes back from the back/forward cache (browsers pause it then).
+    function resumeHero() {
+        var hero = tv.querySelector('.pf-shot video');
+        if (hero && state.ch === 1 && !state.off && document.visibilityState !== 'hidden' && hero.paused) play(hero);
+    }
+    var heroVideo = tv.querySelector('.pf-shot video');
+    if (heroVideo) {
+        heroVideo.muted = true;
+        ['loadedmetadata', 'canplay'].forEach(function (e) { heroVideo.addEventListener(e, resumeHero); });
+        document.addEventListener('visibilitychange', resumeHero);
+        addEventListener('pageshow', resumeHero);
+        resumeHero();
+    }
     function tune(n) {
         var hero = tv.querySelector('.pf-shot video');
         Object.keys(chans).forEach(function (k) {
