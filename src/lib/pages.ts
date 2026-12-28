@@ -101,7 +101,8 @@ export function createPages(c: any, lang: string) {
         const p = proj(id), m = MEDIA[id];
         return { id, tr, href: projUrl(id, rel), title: esc(p.title), year: esc(p.year),
             art: m.pixel ? img(m.tile, rel, '', 'pixel') : img(m.tile, rel, ''),
-            kw: keywordList(p).map(esc), meta: `${esc(L(p.kind, lang).split(' · ')[0])} · ${esc(teamTxt(p, t))} · ${localHTML(p.time)}`,
+            kw: keywordList(p).map(esc), // empty values are left out, so no separator is left over
+            meta: [esc(L(p.kind, lang).split(' · ')[0]), esc(teamTxt(p, t)), L(p.time, lang) ? localHTML(p.time) : ''].filter(Boolean).join(' · '),
             sum: localHTML(p.summary) };
     }
     // just the drawn module as a link; same markup the insert animation clones
