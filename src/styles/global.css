@@ -444,7 +444,8 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pinfo .tt{font:700 16px/1.15 var(--f-display)}
 .pinfo .kw{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px}
 .pinfo .kw span{font:10px/1 var(--f-mono);padding:3px 6px;background:color-mix(in srgb,var(--shell) 45%,#fff);border:1px solid var(--ink)}
-.pinfo .meta{font:10px/1.4 var(--f-mono);color:#515662}
+/* one line of running text, not the spaced-out columns of the general .meta */
+.pinfo .meta{display:block;font:10px/1.4 var(--f-mono);color:#515662}
 .pinfo .sum{font-size:13px;line-height:1.45;color:#2B303B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 /* tower: modules lie on their side, top edge with the end label (keywords) facing out.
