@@ -265,7 +265,7 @@ ${footer(t, rel, lang)}`;
             L(p.kind, lang) ? ['kind', de ? 'Art' : 'Type', localHTML(p.kind)] : null,
             L(p.time, lang) ? ['time', t.time, localHTML(p.time)] : null,
             ['team', t.team, `${pawns}<span>${esc(p.team === 1 ? t.solo : String(p.team))}</span>`],
-            p.tech.length ? ['tech', t.tech, p.tech.map(esc).join(' · ')] : null,
+            p.tech.length ? ['tech', t.tech, p.tech.map(x => `<span>${esc(x)}</span>`).join('')] : null,
         ].filter(Boolean);
         // Channels 2 and 3 can use this project's media; all others use the shared TV settings.
         // An unassigned number shows snow. Channel media loads only when selected.

@@ -704,13 +704,17 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-head h1{font-size:clamp(34px,5.6cqw,92px);text-shadow:4px 4px 0 var(--ink),6px 6px 0 var(--accent)}
 .pf-sum{font-size:16px;line-height:1.5;color:#E3E7EE;max-width:62ch}
 /* quick facts: values only (the labels stay for screen readers), the year in green, the team as a badge;
-   the kind and the tools are not repeated here, the keyword line already names the tools */
+   the kind is not repeated here */
 .pf-facts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0}
 .pf-facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .pf-facts dd{margin:0;font-size:14px;color:#C8CED8}
 .pf-f-year dd{color:#46D369;font-weight:600}
 .pf-f-team dd{padding:1px 7px;border:1px solid #6B7380;border-radius:3px}
-.pf-f-kind,.pf-f-tech{display:none}
+.pf-f-kind{display:none}
+/* the technologies as tags in the style of the team badge, a bit smaller; many of them wrap onto further lines */
+.pf-f-tech{min-width:0}
+.pf-f-tech dd{display:flex;flex-wrap:wrap;gap:6px}
+.pf-f-tech span{padding:1px 7px;border:1px solid var(--accent);border-radius:3px;color:#E3E7EE;font-size:.88em;line-height:1.5}
 .pf-pawns{display:inline-flex;gap:3px;margin-right:7px;vertical-align:-1px}
 .pf-pawns i{width:7px;height:10px;background:#C8CED8;border-radius:4px 4px 1px 1px}
 /* messages of the remote on the screen (volume, mute, info) */
