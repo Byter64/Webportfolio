@@ -7,10 +7,7 @@ cover: Cartastrophe_MainPic
 keywords:
   en: |-
     Balancing
-    Acting Game Director
-  de: |-
-    Balancing
-    Stellv. Game Director
+    Player Controller
 kind:
   en: Unity, Analog prototyping
   de: Unity, Analog prototyping
@@ -41,12 +38,6 @@ contributions:
         Designed and balanced the shopping cart physics and their adaptation to
         items in the cart
   - title:
-      en: Game Direction
-    text:
-      en: >-
-        Stepped in while the game director was absent, carried the vision and
-        took the lead.
-  - title:
       en: Music
     text:
       en: Performed and recorded the soundtrack of the game with a piano
@@ -71,6 +62,9 @@ sections:
   - key: key-learnings
     heading:
       en: Key Learnings
+  - key: experimenting-with-controls
+    heading:
+      en: Experimenting with Controls
 specs: []
 credits: {}
 gallery:
