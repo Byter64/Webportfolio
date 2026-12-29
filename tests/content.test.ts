@@ -35,6 +35,8 @@ test('project TV media selected in Keystatic replaces only channels 2 and 3, cha
         assert.ok(page.includes(`data-ch="2" data-own data-kind="video" data-src="${updated.media['tv-heute-wetter'].url}"`)); // own video: plays from the start
         assert.ok(page.includes(`data-ch="3" data-own data-kind="image" data-src="${updated.media['tony-orbit'].url}"`));
         assert.ok(page.includes(`data-ch="4" data-kind="video" data-src="${updated.tv.channels.find(ch => ch.number === 4)?.asset.url}"`));
+        assert.deepEqual([...page.matchAll(/class="rc-own" data-rc="ch" data-ch="(\d)"/g)].map(m => m[1]), ['2', '3']); // highlighted keys
+        assert.ok(!defaultPage.includes('class="rc-own"'));
         const otherProject = updated.projects.find(p => p.id === 'wuehans');
         assert.ok(otherProject);
         const otherPage = createPages(updated, 'de').projectPage(otherProject);

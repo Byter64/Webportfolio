@@ -810,6 +810,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .rc-pad button{height:calc(24*var(--u));padding:0;border:calc(2*var(--u)) solid var(--ink);border-radius:calc(12*var(--u));background:var(--line);color:var(--fg);font:700 calc(13*var(--u))/1 var(--f-display);cursor:pointer;box-shadow:0 calc(3*var(--u)) 0 var(--ink)}
 .rc-pad button:last-child{grid-column:2}
 .rc-pad button:hover{color:var(--gold)}
+/* channels with this project's own video or picture stand out in the project's colour, the others are just for fun */
+.rc-pad .rc-own{background:var(--accent);color:var(--ink)}
+.rc-pad .rc-own:hover{color:var(--ink);filter:brightness(1.12)}
 .rc-pad button:active{transform:translateY(calc(2*var(--u)));box-shadow:0 calc(1*var(--u)) 0 var(--ink)}
 /* the four colour keys skip in the video on the screen (project-tv.js): blue outside for the big jumps (−30, +30), yellow in the middle for the small ones (−5, +5).
    Arrows on top show the direction (two arrows: the big jump), the seconds below. */

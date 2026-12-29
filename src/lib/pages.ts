@@ -275,11 +275,13 @@ ${footer(t, rel, lang)}`;
             return override ? { number, asset: override, caption: override.alt, own: true } : standard;
         }).filter(Boolean);
         const rcLabel = de
-            ? { power: 'Fernseher aus/an', mute: 'Stummschalten', up: 'Lauter', down: 'Leiser', chup: 'Nächster Sender', chdown: 'Vorheriger Sender', ch: 'Sender', color: 'Farbtaste', back: 'Sekunden zurück', fwd: 'Sekunden vor', seek: 'Im Video springen' }
-            : { power: 'TV off/on', mute: 'Mute', up: 'Volume up', down: 'Volume down', chup: 'Next channel', chdown: 'Previous channel', ch: 'Channel', color: 'Colour key', back: 'seconds back', fwd: 'seconds forward', seek: 'Skip in the video' };
+            ? { power: 'Fernseher aus/an', mute: 'Stummschalten', up: 'Lauter', down: 'Leiser', chup: 'Nächster Sender', chdown: 'Vorheriger Sender', ch: 'Sender', own: 'Aus diesem Projekt', color: 'Farbtaste', back: 'Sekunden zurück', fwd: 'Sekunden vor', seek: 'Im Video springen' }
+            : { power: 'TV off/on', mute: 'Mute', up: 'Volume up', down: 'Volume down', chup: 'Next channel', chdown: 'Previous channel', ch: 'Channel', own: 'From this project', color: 'Colour key', back: 'seconds back', fwd: 'seconds forward', seek: 'Skip in the video' };
         const remote = `<div class="pf-remote">
     <div class="rc-top"><button type="button" class="rc-b rc-power" data-rc="power" aria-label="${rcLabel.power}"></button><button type="button" class="rc-b rc-mute" data-rc="mute" aria-label="${rcLabel.mute}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button></div>
-    <div class="rc-pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(n => `<button type="button" data-rc="ch" data-ch="${n}" aria-label="${rcLabel.ch} ${n}">${n}</button>`).join('')}</div>
+    <div class="rc-pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(n => p.tvOverrides[n]
+        ? `<button type="button" class="rc-own" data-rc="ch" data-ch="${n}" aria-label="${rcLabel.ch} ${n}: ${rcLabel.own}" title="${rcLabel.own}">${n}</button>`
+        : `<button type="button" data-rc="ch" data-ch="${n}" aria-label="${rcLabel.ch} ${n}">${n}</button>`).join('')}</div>
     <div class="rc-rockers">
       <div class="rc-rock"><button type="button" data-rc="up" aria-label="${rcLabel.up}">+</button><span class="px" aria-hidden="true">Vol</span><button type="button" data-rc="down" aria-label="${rcLabel.down}">−</button></div>
       <div class="rc-rock"><button type="button" data-rc="chup" aria-label="${rcLabel.chup}">▲</button><span class="px" aria-hidden="true">CH</span><button type="button" data-rc="chdown" aria-label="${rcLabel.chdown}">▼</button></div>
