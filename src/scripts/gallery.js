@@ -4,6 +4,7 @@
 export function initGallery() {
     const openers = [...document.querySelectorAll('.g-open')];
     if (!openers.length || !window.HTMLDialogElement) return;
+    const showPhoto = initBook();
     const de = document.body.dataset.lang === 'de';
     const make = (tag, cls, parent) => { const el = document.createElement(tag); el.className = cls; parent?.append(el); return el; };
     const button = (cls, label, text) => { const b = make('button', 'lb-btn ' + cls, box); b.type = 'button'; b.setAttribute('aria-label', label); b.textContent = text; return b; };
@@ -81,6 +82,31 @@ export function initGallery() {
     addEventListener('resize', () => { if (box.open) go(at); });
     box.addEventListener('close', () => {
         slides.forEach(({ big }) => { if (big.tagName === 'VIDEO') big.pause(); });
+        showPhoto(openers[Math.max(0, at)]);
         openers[Math.max(0, at)].focus(); // back at the photo that was looked at last
     });
+}
+// The photo book: with more than one double page, buttons below turn the pages. Returns a function that opens the
+// double page a photo is on.
+function initBook() {
+    const book = document.querySelector('.book'), spreads = book ? [...book.querySelectorAll('.book-spread')] : [];
+    if (spreads.length < 2) return () => { };
+    const de = document.body.dataset.lang === 'de', nav = document.createElement('div');
+    nav.className = 'book-nav';
+    nav.innerHTML = `<button type="button" aria-label="${de ? 'Zurückblättern' : 'Turn back'}">←</button><span aria-live="polite"></span><button type="button" aria-label="${de ? 'Weiterblättern' : 'Turn the page'}">→</button>`;
+    const [back, on] = nav.querySelectorAll('button'), text = nav.querySelector('span');
+    let at = 0;
+    function turn(i) {
+        at = i;
+        spreads.forEach((s, n) => s.classList.toggle('open', n === i));
+        back.disabled = i === 0;
+        on.disabled = i === spreads.length - 1;
+        text.textContent = `${de ? 'Seiten' : 'Pages'} ${i * 2 + 1}–${i * 2 + 2} / ${spreads.length * 2}`;
+    }
+    back.addEventListener('click', () => turn(at - 1));
+    on.addEventListener('click', () => turn(at + 1));
+    book.classList.add('turns');
+    book.after(nav);
+    turn(0);
+    return photo => { const i = spreads.findIndex(s => s.contains(photo)); if (i >= 0 && i !== at) turn(i); };
 }

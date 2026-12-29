@@ -1,3 +1,4 @@
+import { photoBook } from './photo-book';
 import { esc, localized as L, projectUrl, homeUrl, safeJson } from './content';
 export function createPages(c: any, lang: string) {
     const data = { projects: c.projects.map(p => ({ ...p, title: L(p.title, lang) || p.name })) }, skills = c.skills, EMAIL = esc(c.site.email), ASSET_V = 'astro';
@@ -258,6 +259,10 @@ ${footer(t, rel, lang)}`;
         const mineFields = (p.contributions || []).map(f => ({ h: L(f.title, lang), t: L(f.text, lang) })).filter(f => f.h || f.t).slice(0, 4);
         const keys = ['A', 'B', 'X', 'Y'];
         const de = lang === 'de';
+        // the gallery as an open photo book; gallery.js turns its pages (more than 8 pictures) and opens the photos
+        const photo = g => { const caption = L(g.caption, lang); return `<figure><button type="button" class="g-open" aria-label="${de ? 'Vergrößern' : 'Enlarge'}: ${esc(caption || L(g.asset.alt, lang))}">${renderMedia(g.asset)}</button>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`; };
+        const galleryBook = p.gallery.length === 1 ? `<div class="g-single">${photo(p.gallery[0])}</div>`
+            : `<div class="book"><div class="book-spreads">${photoBook(p.gallery).map((pages, n) => `<div class="book-spread">${pages.map((photos, side) => `<div class="book-page" data-n="${photos.length}">${photos.map(photo).join('')}<span class="book-no" aria-hidden="true">${n * 2 + side + 1}</span></div>`).join('')}</div>`).join('')}</div></div>`;
         // the role as a sticker on the note, one line per role
         const roles = L(p.role, lang).split(/\r?\n/).map(r => r.trim()).filter(Boolean);
         const roleSticker = roles.length ? `<p class="pf-role"${de && !p.role?.de?.trim() ? ' lang="en"' : ''}><span class="pf-role-in"><small class="px">${de ? 'Rolle' : 'Role'}</small>${roles.map(r => `<b>${esc(r)}</b>`).join('')}</span></p>` : '';
@@ -338,7 +343,7 @@ ${hud(t, rel, homeLang, altHref)}
       ${moreLinks ? `<div class="box"><p class="px accent">${lang === 'de' ? 'Weitere Links' : 'More links'}</p><ul class="more-links">${moreLinks}</ul></div>` : ''}
     </aside>
   </div>
-  ${p.gallery.length ? `<section class="gallery"><p class="px muted">${t.gallery}</p><div class="g-grid${p.gallery.length > 6 ? ' g-many' : ''}">${p.gallery.map(g => { const caption = L(g.caption, lang); return `<figure><button type="button" class="g-open" aria-label="${lang === 'de' ? 'Vergrößern' : 'Enlarge'}: ${esc(caption || L(g.asset.alt, lang))}">${renderMedia(g.asset)}</button>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`; }).join('')}</div></section>` : ''}
+  ${p.gallery.length ? `<section class="gallery"><p class="px muted">${t.gallery}</p>${galleryBook}</section>` : ''}
   ${p.visible && order.length > 1 ? `<nav class="pager" aria-label="Projects">
     <a href="${prev.id}.html"><span class="px"><span class="ar">←</span> ${t.prev}</span><b>${esc(prev.title)}</b></a>
     <a href="${next.id}.html" class="r"><span class="px">${t.next} <span class="ar">→</span></span><b>${esc(next.title)}</b></a>
