@@ -5,7 +5,6 @@ export function initGallery() {
     const openers = [...document.querySelectorAll('.g-open')];
     if (!openers.length || !window.HTMLDialogElement) return;
     const de = document.body.dataset.lang === 'de';
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const make = (tag, cls, parent) => { const el = document.createElement(tag); el.className = cls; parent?.append(el); return el; };
     const button = (cls, label, text) => { const b = make('button', 'lb-btn ' + cls, box); b.type = 'button'; b.setAttribute('aria-label', label); b.textContent = text; return b; };
     const box = make('dialog', 'lb');
@@ -25,7 +24,7 @@ export function initGallery() {
     const close = button('lb-close', de ? 'Schließen' : 'Close', '✕');
     const prev = button('lb-prev', de ? 'Vorheriges Bild' : 'Previous picture', '←');
     const next = button('lb-next', de ? 'Nächstes Bild' : 'Next picture', '→');
-    const count = make('p', 'lb-count px', box);
+    const count = make('p', 'lb-count', box);
     count.setAttribute('aria-live', 'polite');
     document.body.append(box);
     let at = -1;
@@ -43,16 +42,16 @@ export function initGallery() {
         count.textContent = `${i + 1} / ${slides.length}`;
     }
     let target = 0;
-    function go(i, jump) {
+    function go(i) { // the next picture is simply there, without sliding (only a swipe follows the finger)
         target = Math.max(0, Math.min(slides.length - 1, i));
         load(target);
-        row.scrollTo({ left: target * row.clientWidth, behavior: jump || calm ? 'instant' : 'smooth' });
-        if (jump) show(target);
+        row.scrollTo({ left: target * row.clientWidth, behavior: 'instant' });
+        show(target);
     }
     // closing hides the row, which can still fire a scroll event with a width of 0
     row.addEventListener('scroll', () => { if (box.open && row.clientWidth) show(Math.max(0, Math.min(slides.length - 1, Math.round(row.scrollLeft / row.clientWidth)))); });
     row.addEventListener('scrollend', () => { if (box.open) target = at; });
-    openers.forEach((opener, i) => opener.addEventListener('click', () => { at = -1; box.showModal(); go(i, true); close.focus(); }));
+    openers.forEach((opener, i) => opener.addEventListener('click', () => { at = -1; box.showModal(); go(i); close.focus(); }));
     prev.addEventListener('click', () => go(target - 1));
     next.addEventListener('click', () => go(target + 1));
     close.addEventListener('click', () => box.close());
@@ -79,7 +78,7 @@ export function initGallery() {
         sum = 0;
         pause = now + 380;
     }, { passive: false });
-    addEventListener('resize', () => { if (box.open) go(at, true); });
+    addEventListener('resize', () => { if (box.open) go(at); });
     box.addEventListener('close', () => {
         slides.forEach(({ big }) => { if (big.tagName === 'VIDEO') big.pause(); });
         openers[Math.max(0, at)].focus(); // back at the photo that was looked at last
