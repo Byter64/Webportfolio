@@ -11,7 +11,7 @@ if (location.pathname.startsWith('/keystatic')) {
     const bar = document.createElement('div');
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', 'Änderungsverlauf');
-    bar.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:6px 8px;'
+    bar.style.cssText = 'display:flex;align-items:center;gap:6px;max-width:100%;box-sizing:border-box;padding:6px 8px;'
         + 'background:#0B1120;color:#F4F7FB;border:1px solid #174857;border-radius:8px;font:13px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)';
     const button = (text, title) => {
         const b = document.createElement('button');
@@ -28,8 +28,16 @@ if (location.pathname.startsWith('/keystatic')) {
     bar.append(undoBtn, redoBtn, info);
     const toast = document.createElement('div');
     toast.setAttribute('role', 'status');
-    toast.style.cssText = 'position:fixed;right:12px;bottom:58px;z-index:2147483000;max-width:min(520px,calc(100vw - 24px));padding:8px 12px;background:#FFD500;color:#0B1120;'
+    toast.style.cssText = 'max-width:min(520px,100%);box-sizing:border-box;padding:8px 12px;background:#FFD500;color:#0B1120;'
         + 'border-radius:8px;font:600 13px/1.35 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none';
+    // the note stands above the bar, both at the bottom right. Keystatic shows its own messages in the same corner:
+    // they move up by the height of this box, so nothing covers anything
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147483000;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:calc(100vw - 24px)';
+    box.append(toast, bar);
+    const lift = document.createElement('style');
+    lift.textContent = '[data-direction][data-placement][data-position="bottom"]{bottom:var(--pf-history,54px)!important;transition:bottom .15s}';
+    new ResizeObserver(() => document.documentElement.style.setProperty('--pf-history', box.offsetHeight + 12 + 'px')).observe(box);
     let toastTimer;
     function say(text) {
         toast.textContent = text;
@@ -86,7 +94,8 @@ if (location.pathname.startsWith('/keystatic')) {
     }, true);
 
     const start = () => {
-        document.body.append(bar, toast);
+        document.head.append(lift);
+        document.body.append(box);
         const note = sessionStorage.getItem(NOTE);
         if (note) { sessionStorage.removeItem(NOTE); say(note); }
         refresh();
