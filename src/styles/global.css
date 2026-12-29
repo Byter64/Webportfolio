@@ -216,16 +216,20 @@ p{margin:0}
    page, with a hard shadow in the project's accent colour. "breit" spans the text, "rechts"/"links" stand beside it
    with the text flowing around, slightly askew like a pinned photo (straight when pointed at). Phones: always wide. */
 .story section{display:flow-root}
-.fig{display:grid;gap:9px;margin:0}
-.fig img,.fig video{display:block;width:100%;height:auto;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--accent,var(--blue-hi));background:var(--surface-2)}
-.fig figcaption{padding-left:10px;border-left:3px solid var(--accent,var(--blue-hi));font:12px/1.45 var(--f-mono);color:var(--muted)}
-.fig-breit{margin:16px 6px 20px 0}
-.fig-rechts,.fig-links{width:min(44%,300px);margin-top:6px;margin-bottom:14px;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
-.fig-rechts{float:right;margin-left:28px;margin-right:6px;transform:rotate(1.2deg)}
-.fig-links{float:left;margin-right:28px;transform:rotate(-1.2deg)}
-.fig-rechts:hover,.fig-links:hover{transform:none}
+/* a photo print stuck into the text with a strip of tape in the project's colour, the caption on its white edge */
+.fig{position:relative;display:grid;gap:8px;margin:0;padding:9px 9px 10px;background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.5),0 4px 9px rgba(0,0,0,.4)}
+.fig img,.fig video{display:block;width:100%;height:auto;background:var(--surface-2)}
+.fig figcaption{padding:0 3px;color:#3A4250;font:italic 13px/1.35 var(--f-body);text-align:center}
+.fig::before{content:"";position:absolute;z-index:1;top:-12px;left:50%;width:92px;height:25px;margin-left:-46px;rotate:-3deg;background:color-mix(in srgb,var(--accent,var(--blue-hi)) 72%,transparent);
+  clip-path:polygon(0 0,3% 12%,0 25%,3% 37%,0 50%,3% 62%,0 75%,3% 87%,0 100%,100% 100%,97% 87%,100% 75%,97% 62%,100% 50%,97% 37%,100% 25%,97% 12%,100% 0)}
+.fig-breit{margin:24px 6px 24px 0}
+/* beside the text: a little crooked. Under the pointer they grow, only into free space (body-images.js measures --grow) */
+.fig-rechts,.fig-links{width:min(44%,300px);margin-top:16px;margin-bottom:38px;transition:scale .25s cubic-bezier(.2,.8,.3,1)}
+.fig-rechts{float:right;margin-left:28px;margin-right:6px;rotate:1.8deg;transform-origin:0 var(--grow-y,50%)}
+.fig-links{float:left;margin-right:28px;rotate:-1.8deg;transform-origin:100% var(--grow-y,50%)}
+@media (hover:hover){.fig-rechts:hover,.fig-links:hover{scale:var(--grow,1);z-index:3}}
 @media (max-width:760px){
-  .fig-rechts,.fig-links{float:none;width:auto;margin:16px 6px 20px 0;transform:none}
+  .fig-rechts,.fig-links{float:none;width:auto;margin:24px 6px 24px 0;rotate:none}
 }
 .side{display:grid;gap:16px;align-content:start}
 .box{border:2px solid var(--line);background:var(--surface);padding:18px;display:grid;gap:10px;font-size:15px}
