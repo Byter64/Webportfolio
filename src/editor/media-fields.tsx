@@ -10,10 +10,10 @@ import {Help} from './field-help';
 if (typeof window !== 'undefined') void import('./navigation');
 
 const frame: React.CSSProperties = { width: '100%', maxHeight: 300, objectFit: 'contain', background: '#17202b', borderRadius: 6 };
-const buttonStyle: React.CSSProperties = { padding: '8px 12px', color: 'inherit', background: 'transparent', border: '1px solid #7b8797', borderRadius: 6, cursor: 'pointer', font: 'inherit' };
-const textStyle: React.CSSProperties = {fontFamily:'system-ui, sans-serif', lineHeight:1.5, color:'inherit'};
+export const buttonStyle: React.CSSProperties = { padding: '8px 12px', color: 'inherit', background: 'transparent', border: '1px solid #7b8797', borderRadius: 6, cursor: 'pointer', font: 'inherit' };
+export const textStyle: React.CSSProperties = {fontFamily:'system-ui, sans-serif', lineHeight:1.5, color:'inherit'};
 
-function Preview({media, thumbnail = false}: {media: MediaPreview; thumbnail?: boolean}) {
+export function Preview({media, thumbnail = false}: {media: MediaPreview; thumbnail?: boolean}) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [media.url]);
   if (!media.url || failed) return <span role="status">Keine Vorschau verfügbar</span>;
@@ -35,7 +35,7 @@ function Preview({media, thumbnail = false}: {media: MediaPreview; thumbnail?: b
   </div>;
 }
 
-function useMedia() {
+export function useMedia() {
   const [items, setItems] = useState<MediaPreview[]>([]);
   const [state, setState] = useState('loading');
   const [version, setVersion] = useState(0);
@@ -70,7 +70,7 @@ function Library({items, onSelect, selected}: {items: MediaPreview[]; onSelect?:
   </div>;
 }
 
-function Loading({state}: {state:string}) {
+export function Loading({state}: {state:string}) {
   return state === 'loading' ? <p role="status">Medien werden geladen …</p> : state === 'error' ? <p role="alert">Medien konnten nicht geladen werden. Bitte erneut laden.</p> : null;
 }
 

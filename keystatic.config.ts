@@ -2,6 +2,7 @@ import { config, collection, singleton, fields } from '@keystatic/core';
 import { interfaceSchema } from './src/lib/interface-schema';
 import { block } from '@keystatic/core/content-components';
 import { mediaLibraryField, mediaRelationship, mediaFileField, MediaBlockView } from './src/editor/media-fields';
+import {galleryField} from './src/editor/gallery-field';
 import {projectLibraryField} from './src/editor/project-fields';
 import {hiddenKeyField,mediaKeyField,projectKeyField,titleFor} from './src/editor/auto-key';
 import {withHelp} from './src/editor/field-help';
@@ -82,7 +83,7 @@ export default config({
                 sections: fields.array(fields.object({ key: hiddenKeyField(['section-en', 'section-de'], 'abschnitt', (keys, project) => keys.sections[project] || []), heading: idTitle('section', 'Überschrift', true), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
                 specs: fields.array(fields.object({ label: localized('Bezeichnung'), value: localized('Wert') }), { label: 'Specs' }),
                 credits: localized('Credits (Markdown: eine Zeile „Name:“ oder „Rolle:“, darunter eine Liste mit „- “)'),
-                gallery: fields.array(fields.object({ media: relation('Bild oder Video'), caption: localized('Bildunterschrift') }), { label: 'Galerie' }),
+                gallery: galleryField('Galerie'),
             } }),
         media: collection({ label: 'Medienübersicht', path: 'content/media/*/', slugField: 'key', schema: {
                 key: mediaKeyField(),

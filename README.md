@@ -50,7 +50,7 @@ Bilder werden direkt angezeigt, Videos erhalten einen Player und PDFs einen Link
 
 Im Projekt zeigen Cover, Hero und Galerie nach der Auswahl ebenfalls eine Vorschau. Mit „Medium auswählen“ öffnest du direkt am Feld die Medienauswahl mit Suche und Vorschau; eine zusätzliche Namensliste gibt es nicht. Ein Medium kann mehrfach referenziert werden. Dateien nicht löschen, solange sie verwendet werden. Dateien in `public/` sind öffentlich; unbenutzte Dateien werden nicht automatisch gelöscht.
 
-Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Specs sind optional. Primäre Projektlinks werden ausdrücklich markiert.
+Abschnitte lassen sich im Editor sortieren. Die **Galerie** ist eine Mehrfachauswahl: Ein Klick nimmt ein Medium auf, ein zweiter nimmt es heraus; die Zahl in der Ecke zeigt den Platz, die Reihenfolge ist die Klickreihenfolge. Bildunterschriften stehen darunter zum Aufklappen. Specs sind optional. Primäre Projektlinks werden ausdrücklich markiert.
 
 ## Weitere Inhalte
 
