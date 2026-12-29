@@ -1,6 +1,6 @@
 // The remote control on the project page. Its link keys are plain links; the other buttons play with the TV:
 // power switches it off and on, i hides / shows the on-screen info, M mutes, + / − changes the volume,
-// The colour keys (−30 / −5 / +5 / +30) skip in the current video. CH ▲ / ▼ and the number keys switch channels. Channel 1 is the hero, channels 2 and 3 can use project media; numbered
+// The colour keys (−30 / −5 / +5 / +30) skip in the current video. CH ▲ / ▼ and the number keys switch channels. Channel 1 is the hero picture, channels 2 and 3 can use project media; numbered
 // default clips are set on the Keystatic page "Fernsehsender" (.pf-chan, loaded only when chosen).
 // Videos start muted (needed for autoplay); M and the volume buttons control the sound of the current one.
 export function initProjectTV() {
@@ -31,9 +31,9 @@ export function initProjectTV() {
         for (var i = 1; i <= 10; i++) b += '<i' + (i > state.vol ? ' class="off"' : '') + '></i>';
         return '<span class="vol" aria-hidden="true">' + b + '</span>';
     }
-    // the video that is on the screen right now (the project's hero video or a channel clip), if any
+    // the video that is on the screen right now (channel 1 is always a picture), if any
     function current() {
-        var holder = state.ch === 1 ? tv.querySelector('.pf-shot') : chans[state.ch];
+        var holder = chans[state.ch];
         return holder ? holder.querySelector('video') : null;
     }
     function sound() {
@@ -88,23 +88,7 @@ export function initProjectTV() {
         if (!v.paused) { running = true; requestAnimationFrame(loop); }
         draw();
     }
-    tv.querySelectorAll('.pf-shot video').forEach(onScreen);
-    // Do not rely on the autoplay attribute alone: start the hero explicitly, and again once it can play, when the
-    // tab becomes visible again or the page comes back from the back/forward cache (browsers pause it then).
-    function resumeHero() {
-        var hero = tv.querySelector('.pf-shot video');
-        if (hero && state.ch === 1 && !state.off && document.visibilityState !== 'hidden' && hero.paused) play(hero);
-    }
-    var heroVideo = tv.querySelector('.pf-shot video');
-    if (heroVideo) {
-        heroVideo.muted = true;
-        ['loadedmetadata', 'canplay'].forEach(function (e) { heroVideo.addEventListener(e, resumeHero); });
-        document.addEventListener('visibilitychange', resumeHero);
-        addEventListener('pageshow', resumeHero);
-        resumeHero();
-    }
     function tune(n) {
-        var hero = tv.querySelector('.pf-shot video');
         Object.keys(chans).forEach(function (k) {
             var c = chans[k], v = c.querySelector('video');
             c.hidden = String(n) !== k;
@@ -112,7 +96,6 @@ export function initProjectTV() {
         });
         nosig.hidden = n === 1 || !!chans[n];
         tv.classList.toggle('chan', n !== 1);
-        if (hero) { if (n === 1) play(hero); else hero.pause(); }
         var c = chans[n];
         if (c) {
             if (c.getAttribute('data-kind') === 'image') {
@@ -177,7 +160,7 @@ export function initProjectTV() {
         chup: function () { zap(nextChannel(1)); },
         chdown: function () { zap(nextChannel(-1)); },
         ch: function (b) { zap(+b.getAttribute('data-ch') || 10); },
-        // the colour keys −30 / −5 / +5 / +30: jump in the video on the screen (the hero or a channel's video)
+        // the colour keys −30 / −5 / +5 / +30: jump in the video on the screen (channel 1 has none)
         seek: function (b) {
             var s = +b.getAttribute('data-seek'), v = current();
             if (!v || !Number.isFinite(v.duration)) { show(de ? 'Kein Video' : 'No video'); return; }

@@ -35,7 +35,7 @@ test('file type is automatic, case insensitive, and unsupported formats are reje
   assert.throws(()=>mediaFileField().values.existing.validate('public/assets/font.woff2'),/Bitte ein Bild/);
 });
 
-test('all media store one file and derive type; video project poster remains intact',async()=>{
+test('all media store one file and derive type; the project showreel is on channel 2',async()=>{
   const c=await loadContent();
   for(const m of Object.values(c.media) as any[]){
     const raw=parse(fs.readFileSync(`content/media/${m.id}/index.yaml`,'utf8'));
@@ -44,8 +44,8 @@ test('all media store one file and derive type; video project poster remains int
     assert.equal(m.kind,mediaFormat(raw.file.value).kind);
   }
   const video=c.projects.find(p=>p.id==='tony-blob');
-  assert.equal(video.heroAsset.mime,'video/mp4');
-  assert.ok(video.heroPosterAsset.url.endsWith('/tony-orbit.webp'));
+  assert.equal(video.heroAsset.kind,'image');
+  assert.equal(video.tvOverrides[2].mime,'video/mp4');
   assert.equal(c.media['tonyblob-showreel-webm'].mime,'video/webm');
 });
 

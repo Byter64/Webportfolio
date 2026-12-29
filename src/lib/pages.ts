@@ -17,7 +17,7 @@ export function createPages(c: any, lang: string) {
     const TIER = Object.fromEntries(c.projects.map(p => [p.id, p.cartridgeType]));
     const MEDIA = Object.fromEntries(c.projects.map(p => [p.id, { tile: p.cover, hero: p.hero, pixel: p.coverAsset.pixel }]));
     const image = (m, cls = '', alt: string | undefined = undefined) => `<img src="${esc(m.url)}" alt="${esc(alt === undefined ? L(m.alt, lang) : alt)}" loading="lazy" decoding="async" class="${cls}${m.pixel ? ' pixel' : ''}">`;
-    const renderMedia = (m, cls = '', poster = '') => m.kind === 'image' ? image(m, cls) : `<video class="${cls}" autoplay muted loop playsinline preload="metadata"${poster?` poster="${esc(poster)}"`:''} aria-label="${esc(L(m.alt, lang))}"><source src="${esc(m.url)}" type="${esc(m.mime)}"></video>`;
+    const renderMedia = (m, cls = '') => m.kind === 'image' ? image(m, cls) : `<video class="${cls}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(L(m.alt, lang))}"><source src="${esc(m.url)}" type="${esc(m.mime)}"></video>`;
     const localHTML = v => `<span${lang === 'de' && v && typeof v === 'object' && !v.de?.trim() ? ' lang="en"' : ''}>${esc(L(v, lang))}</span>`;
     const keywordList = p => L(p.keywords, lang).split(/\r?\n/).map(k => k.trim()).filter(Boolean);
     const specs = p => p.specs.map(s => [L(s.label, lang), L(s.value, lang)]);
@@ -240,7 +240,7 @@ ${footer(t, rel, lang)}`;
         const i = order.indexOf(p.id);
         const prev = proj(order[(i + order.length - 1) % order.length]), next = proj(order[(i + 1) % order.length]);
         const sections = p.sections;
-        const hero = renderMedia(p.heroAsset, 'hero-media', p.heroPosterAsset?.url);
+        const hero = image(p.heroAsset, 'hero-media').replace('loading="lazy"', 'fetchpriority="high"') /* on the first screen: load it at once */;
         // the remote always has 4 link keys (so it has the same size on every project): the first 4 links, unused keys stay blank
         const links = p.links.slice(0, 4).map(({ label, url: u, primary }) => { const n = esc(L(label, lang)); return `<a class="btn${primary ? ' primary' : ''}" href="${u}" target="_blank" rel="noopener" title="${n}"><span>${n}</span> ↗</a>`; }).join('')
             + '<span class="btn rc-blank" aria-hidden="true"></span>'.repeat(Math.max(0, 4 - p.links.length));

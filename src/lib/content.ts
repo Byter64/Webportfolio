@@ -133,14 +133,14 @@ export async function loadContent() {
                 warnings.push(where + '/' + s.key + ': Deutsch verwendet Englisch');
             return { ...s, html: { en, de: ownDe || rich(s.bodyEn, undefined, mdDe) }, fallbackDe: !ownDe };
         });
-        // channels 2 and 3 can show the project's own media (channel 1 is always the hero)
+        // channels 2 and 3 can show the project's own media (channel 1 is always the hero, a picture)
         const tvOverrides = Object.fromEntries([2, 3].map(number => {
             const id = p[`tvChannel${number}`];
             return [number, id ? asset(id, ['image', 'video'], where + ': Kanal ' + number) : null];
         }));
         const creditsEn = creditsHtml(p.credits?.en), ownCreditsDe = creditsHtml(p.credits?.de);
         const credits = { en: creditsEn, de: ownCreditsDe || creditsEn, fallbackDe: !ownCreditsDe && !!creditsEn };
-        return { ...p, id: slug, visible: !p.hidden, badge:p.badge?.discriminant?p.badge.value:null, title: p.title, sections, creditsHtml: credits, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image', 'video'], where), heroPosterAsset:p.heroPoster?asset(p.heroPoster,['image'],where):null, tvOverrides,
+        return { ...p, id: slug, visible: !p.hidden, badge:p.badge?.discriminant?p.badge.value:null, title: p.title, sections, creditsHtml: credits, coverAsset: asset(p.cover, ['image'], where), heroAsset: asset(p.hero, ['image'], where + ': Kanal 1 (nur Bilder, Videos auf Kanal 2 oder 3)'), tvOverrides,
             gallery: p.gallery.map(g => ({ ...g, asset: asset(g.media, ['image', 'video'], where) })) };
     }));
     const active = visibleProjects(projects);

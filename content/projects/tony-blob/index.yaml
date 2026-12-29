@@ -34,8 +34,8 @@ badge:
     hint:
       en: Open Tony Blob’s Pro Bouncer
       de: Tony Blob’s Pro Bouncer öffnen
-hero: tonyblob-showreel
-heroPoster: tony-orbit
+hero: tony-orbit
+tvChannel2: tonyblob-showreel
 tech:
   - Unity
   - C#

@@ -11,17 +11,18 @@ test('translations, order and language URLs', () => {
     assert.equal(projectUrl('tony-blob', 'de'), '/de/projects/tony-blob.html');
 });
 
-test('project TV media selected in Keystatic replaces only channels 2 and 3, channel 1 stays the hero', async () => {
+test('project TV media selected in Keystatic replaces only channels 2 and 3, channel 1 stays the hero picture', async () => {
     const file = 'content/projects/tony-blob/index.yaml';
     const original = fs.readFileSync(file, 'utf8');
-    const entry = parse(original);
+    const { tvChannel2, tvChannel3, ...entry } = parse(original);
     try {
+        fs.writeFileSync(file, stringify(entry)); // no media of its own on channels 2 and 3
         const defaults = await loadContent();
         const base = defaults.projects.find(p => p.id === 'tony-blob');
         assert.ok(base);
         assert.equal(base.tvOverrides[2], null);
         const defaultPage = createPages(defaults, 'de').projectPage(base);
-        assert.ok(defaultPage.includes(`<div class="pf-shot"><video class="hero-media"`));
+        assert.ok(defaultPage.includes(`<div class="pf-shot"><img src="${base.heroAsset.url}"`));
         assert.ok(defaultPage.includes(`data-ch="2" data-kind="video" data-src="${defaults.tv.channels.find(ch => ch.number === 2)?.asset.url}"`));
 
         fs.writeFileSync(file, stringify({ ...entry, tvChannel2: 'tv-heute-wetter', tvChannel3: 'tony-orbit' })); // channel 1 is always the hero
@@ -29,7 +30,7 @@ test('project TV media selected in Keystatic replaces only channels 2 and 3, cha
         const project = updated.projects.find(p => p.id === 'tony-blob');
         assert.ok(project);
         const page = createPages(updated, 'de').projectPage(project);
-        assert.ok(page.includes(`<div class="pf-shot"><video class="hero-media"`));
+        assert.ok(page.includes(`<div class="pf-shot"><img src="${project.heroAsset.url}"`));
         assert.equal(project.tvOverrides[1], undefined);
         assert.ok(page.includes(`data-ch="2" data-own data-kind="video" data-src="${updated.media['tv-heute-wetter'].url}"`)); // own video: plays from the start
         assert.ok(page.includes(`data-ch="3" data-own data-kind="image" data-src="${updated.media['tony-orbit'].url}"`));
@@ -41,6 +42,9 @@ test('project TV media selected in Keystatic replaces only channels 2 and 3, cha
 
         fs.writeFileSync(file, stringify({ ...entry, tvChannel2: 'portfolio-pdf' }));
         await assert.rejects(loadContent(), /Kanal 2: ungültige Medienreferenz portfolio-pdf/);
+
+        fs.writeFileSync(file, stringify({ ...entry, hero: 'tonyblob-showreel' })); // no videos on channel 1
+        await assert.rejects(loadContent(), /Kanal 1 .*ungültige Medienreferenz tonyblob-showreel/);
     } finally {
         fs.writeFileSync(file, original);
     }
