@@ -279,7 +279,7 @@ ${footer(t, rel, lang)}`;
             : { power: 'TV off/on', mute: 'Mute', up: 'Volume up', down: 'Volume down', chup: 'Next channel', chdown: 'Previous channel', ch: 'Channel', own: 'From this project', color: 'Colour key', back: 'seconds back', fwd: 'seconds forward', seek: 'Skip in the video' };
         const remote = `<div class="pf-remote">
     <div class="rc-top"><button type="button" class="rc-b rc-power" data-rc="power" aria-label="${rcLabel.power}"></button><button type="button" class="rc-b rc-mute" data-rc="mute" aria-label="${rcLabel.mute}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button></div>
-    <div class="rc-pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(n => p.tvOverrides[n]
+    <div class="rc-pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(n => n === '1' || p.tvOverrides[n] // channel 1 is always the project
         ? `<button type="button" class="rc-own" data-rc="ch" data-ch="${n}" aria-label="${rcLabel.ch} ${n}: ${rcLabel.own}" title="${rcLabel.own}">${n}</button>`
         : `<button type="button" data-rc="ch" data-ch="${n}" aria-label="${rcLabel.ch} ${n}">${n}</button>`).join('')}</div>
     <div class="rc-rockers">
