@@ -204,7 +204,11 @@ p{margin:0}
 .hero-fig figcaption{margin-top:8px;color:var(--muted);font-size:13px}
 .p-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:48px;margin-top:48px}
 .story{display:grid;gap:14px;max-width:68ch}
-.story h2{font-size:26px;margin-top:22px}
+.story h2{font-size:26px;margin:22px 0 6px}
+/* paragraphs and lists of the body text: about half a line apart (a picture that opens the text keeps it at the top) */
+.story article>:is(ul,ol){margin:0}
+.story article>*+:is(p,ul,ol,h1,h2,h3,h4,blockquote){margin-top:.85em}
+.story article>.fig:first-child+p{margin-top:0}
 .story p:not(.px){color:var(--fg)}
 /* pictures and videos in the body text (Keystatic block "Bild oder Video", content.ts): framed like the rest of the
    page, with a hard shadow in the project's accent colour. "breit" spans the text, "rechts"/"links" stand beside it
