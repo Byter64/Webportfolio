@@ -204,7 +204,9 @@ p{margin:0}
 .hero-fig figcaption{margin-top:8px;color:var(--muted);font-size:13px}
 .p-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:48px;margin-top:48px}
 .story{display:grid;gap:14px;max-width:68ch}
-.story h2{font-size:26px;margin:22px 0 6px}
+/* a heading: as far from its text as two paragraphs, and clearly further (52 px with the grid gap) from the text before */
+.story h2{font-size:26px;margin:38px 0 14px}
+.story section:first-of-type h2{margin-top:22px}
 /* paragraphs and lists of the body text: about half a line apart (a picture that opens the text keeps it at the top) */
 .story article>:is(ul,ol){margin:0}
 .story article>*+:is(p,ul,ol,h1,h2,h3,h4,blockquote){margin-top:.85em}
