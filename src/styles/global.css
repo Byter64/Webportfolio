@@ -830,10 +830,16 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 /* desktop: the game room fills the first screen; the TV is as large as the screen height allows */
 @media (min-width:761px){
   .project{padding-top:0}
-  .pf{--side:max(30px,calc(50vw - 900px));--tvw:calc((100svh - 287px) * 16 / 9 + 20px);
+  /* --sw: the side column; --tw: the TV, as wide as the height allows and as fits beside the side column.
+     The console next to the TV reaches 34 / 420 of the TV's width beyond it (36 with its shadow), so the gap to the
+     side column grows with the TV: the console never reaches the remote. --air: free space between the two, less what
+     the remote (at most 319 px wide, centred) already leaves free in its column. The same for all three consoles, so
+     the TV has the same size on every project. */
+  .pf{--side:max(30px,calc(50vw - 930px));--sw:min(370px,40vw);--air:calc(14px - max(0px,(var(--sw) - 319px) / 2));
+    --tw:min(calc((100svh - 287px) * 16 / 9 + 20px),calc((100vw - 2 * var(--side) - var(--sw) - var(--air)) * 420 / 486));
     position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);height:max(calc(100svh - 61px),660px);
-    padding:20px var(--side) 0;border-bottom:2px solid var(--ink);column-gap:44px;row-gap:0;justify-content:center;
-    grid-template-columns:minmax(0,calc(var(--tvw) * 450 / 420)) minmax(0,370px);grid-template-rows:auto minmax(0,1fr) 70px;grid-template-areas:"back back" "tv side" "desk desk";
+    padding:20px var(--side) 0;border-bottom:2px solid var(--ink);column-gap:calc(var(--tw) * 36 / 420 + var(--air));row-gap:0;justify-content:center;
+    grid-template-columns:calc(var(--tw) * 450 / 420) var(--sw);grid-template-rows:auto minmax(0,1fr) 70px;grid-template-areas:"back side" "tv side" "desk desk";
     background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
   /* the desk reaches from one edge of the window to the other (outside the grid, which is centred) */
   .pf::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:70px;background:var(--gold-deep);border-top:2px solid var(--ink);box-shadow:inset 0 14px 0 #5E5528}
@@ -843,8 +849,8 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
      it covers less of the big screen (units below: the TV is 420 wide, as on the start page).
      N64: there 208 x 58, 60 left of the TV on the same floor; here 104 x 29, 30 left of it. The TV column leaves room
      for it on the left (30 / 450).
-     GBA and DS: there on the desk to the right of the TV; here too, half size (58 x 33 and 53 x 55.5). The remote
-     leaves less room on that side, so they stand partly in front of the TV's lower right corner. */
+     GBA and DS: there on the desk to the right of the TV; here too, half size (58 x 33 and 53 x 55.5), partly in
+     front of the TV's lower right corner and with some space to the remote (see the gap in .pf). */
   .pf-tv .room-con{display:block;bottom:0;height:auto}
   .pf-tv .rc-n64{left:calc(100% * -30 / 420);width:calc(100% * 104 / 420);aspect-ratio:208/58}
   .pf-tv .rc-gba{left:auto;right:calc(100% * -34 / 420);width:calc(100% * 58 / 420);aspect-ratio:116/66}
@@ -869,7 +875,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf-tv .room-con:hover .pf-cart .body{transform:translateY(-4%)}
   /* the remote always stands on the desk at the same place; the note hangs at the top (if both do not fit, the note
      moves up, never the remote) */
-  .pf-side{grid-area:side;justify-content:flex-end;padding-top:22px}
+  .pf-side{grid-area:side;justify-content:flex-end;padding-top:22px;
+    position:relative;z-index:7;pointer-events:none} /* in front of the console, whose clicks pass through the empty parts */
+  .pf-side>*{pointer-events:auto}
   /* the note always fills the space above the remote: the same size on every project, it never sticks out.
      The fields share that space (rows of equal height), the sentences sit in the middle of their boxes. */
   /* --note-h: just enough for four fields of three to four lines (no large empty boxes) */
@@ -879,12 +887,12 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf-mf li{grid-template-rows:auto minmax(0,1fr)}
   .pf-mf-box{display:flex;align-items:center}
   /* the remote fills the space between the note and the desk, computed from the layout alone (so it has its size from
-     the first frame): the side column is a size container, 100cqh is its height. The remote stands at the front of the
-     desk (62 px into it) and 22 px below the note: its height is 100cqh + --rc-k - --note-h. --rc-n is the remote's
+     the first frame): the side column is a size container, 100cqh is its height. The remote stands on the top of the
+     desk (10 px into the light strip) and 16 px below the note: its height is 100cqh + --rc-k - --note-h. --rc-n is the remote's
      height in units of --u (the scale), it is never smaller than .6 or larger than 1.85 of the drawn size. */
   .pf-side{container-type:size}
-  .pf-side:not(:has(.pf-mine)){--note-h:-22px}
-  .pf-remote{--rc-n:504.7;--rc-k:38px;margin-bottom:-62px;
+  .pf-side:not(:has(.pf-mine)){--note-h:-6px}
+  .pf-remote{--rc-n:504.7;--rc-k:-6px;margin-bottom:-10px;
     --u:clamp(.6px,calc((100cqh + var(--rc-k) - var(--note-h)) / var(--rc-n)),1.85px)}
   /* on the screen: the info lies over the lower left of the picture */
   .pf-screen{aspect-ratio:16/9}
