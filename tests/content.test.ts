@@ -51,6 +51,18 @@ test('project TV media selected in Keystatic replaces only channels 2 and 3, cha
         fs.writeFileSync(file, original);
     }
 });
+test('the role is a sticker on the contribution note, one line per role', async () => {
+    const c = await loadContent();
+    const project = c.projects.find(p => p.id === 'wuehans');
+    assert.ok(project && project.contributions.length);
+    project.role = { en: '', de: '' };
+    assert.ok(!createPages(c, 'en').projectPage(project).includes('pf-role'));
+    project.role = { en: 'Game Designer\nR&D', de: '' };
+    assert.ok(createPages(c, 'en').projectPage(project).includes('<small class="px">Role</small><b>Game Designer</b><b>R&amp;D</b>'));
+    assert.ok(createPages(c, 'de').projectPage(project).includes('<p class="pf-role" lang="en"><span class="pf-role-in"><small class="px">Rolle</small>'));
+    project.contributions = [];
+    assert.ok(!createPages(c, 'en').projectPage(project).includes('pf-role'));
+});
 test('cartridge keywords are localized and independent from technologies', async () => {
     const c = await loadContent();
     const project = c.projects.find(p => p.id === 'wuehans');

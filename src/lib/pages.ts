@@ -258,6 +258,9 @@ ${footer(t, rel, lang)}`;
         const mineFields = (p.contributions || []).map(f => ({ h: L(f.title, lang), t: L(f.text, lang) })).filter(f => f.h || f.t).slice(0, 4);
         const keys = ['A', 'B', 'X', 'Y'];
         const de = lang === 'de';
+        // the role as a sticker on the note, one line per role
+        const roles = L(p.role, lang).split(/\r?\n/).map(r => r.trim()).filter(Boolean);
+        const roleSticker = roles.length ? `<p class="pf-role"${de && !p.role?.de?.trim() ? ' lang="en"' : ''}><span class="pf-role-in"><small class="px">${de ? 'Rolle' : 'Role'}</small>${roles.map(r => `<b>${esc(r)}</b>`).join('')}</span></p>` : '';
         const myPart = de ? 'Mein Beitrag' : 'My contribution';
         const pawns = `<span class="pf-pawns" aria-hidden="true">${'<i></i>'.repeat(Math.min(p.team, 8))}</span>`;
         const facts = [
@@ -313,7 +316,7 @@ ${footer(t, rel, lang)}`;
     ${consoleWithCart(p, t, rel, homeLang)}
   </div>
   <div class="pf-side">
-    ${mineFields.length ? `<div class="pf-mine"><h2 class="pf-mine-h">${myPart}</h2>
+    ${mineFields.length ? `<div class="pf-mine"><h2 class="pf-mine-h">${myPart}</h2>${roleSticker}
       <ul class="pf-mf" data-n="${mineFields.length}">${mineFields.map((f, i) => `<li><span class="pf-mf-h"><b class="pf-key k-${keys[i]}" aria-hidden="true">${keys[i]}</b>${esc(f.h)}</span>${f.t ? `<span class="pf-mf-box">${esc(f.t)}</span>` : ''}</li>`).join('')}</ul>
       <span class="pf-page" aria-hidden="true">1</span></div>` : ''}
     ${remote}

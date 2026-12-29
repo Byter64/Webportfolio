@@ -778,6 +778,17 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
 .pf-mine-h,.pf-mf-h{color:var(--paper);text-transform:uppercase;letter-spacing:.02em;
   text-shadow:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink),2px 3px 0 var(--ink)}
 .pf-mine-h{margin:2px 0 16px 4px;font:700 22px/1 var(--f-display);color:var(--ink);text-shadow:-1.5px -1.5px 0 var(--paper),1.5px -1.5px 0 var(--paper),-1.5px 1.5px 0 var(--paper),1.5px 1.5px 0 var(--paper),2px 3px 0 var(--paper);transform:rotate(-2deg);transform-origin:left}
+/* the role: a sticker stuck over the upper right corner of the note, a little crooked, its lower corner peeling off.
+   Its lower edge stays above the fields: with more text it grows upwards, beyond the note */
+.pf-role{position:absolute;z-index:3;bottom:calc(100% - 43px);right:-12px;max-width:46%;margin:0;transform:rotate(5deg);filter:drop-shadow(2px 3px 0 rgba(11,17,32,.55));transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.pf-role:hover{transform:rotate(-2deg) scale(1.06)}
+.pf-role-in{position:relative;display:grid;gap:2px;padding:6px 18px 7px 10px;background:var(--gold);border:3px solid var(--paper);border-radius:9px;color:var(--ink);line-height:1.1;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%)}
+.pf-role-in::after{content:"";position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;background:linear-gradient(135deg,#fff,#C3CBD6 48%,transparent 50%);border-top-left-radius:4px}
+.pf-role small{font-size:6px;opacity:.75}
+.pf-role b{font:700 14px/1.1 var(--f-display);text-transform:uppercase;overflow-wrap:break-word}
+.pf-role-in:has(b + b){padding:5px 12px 6px 8px}.pf-role b:is(:has(+ b),b + b){font-size:11.5px}
+.pf-mine:has(.pf-role) .pf-mine-h{font-size:19px}
 .pf-mf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
 .pf-mf li{position:relative;display:grid;transform:rotate(-1deg)}
 .pf-mf li:nth-child(even){transform:rotate(1.2deg)}
@@ -946,6 +957,7 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf-side{--note-h:275px}
   .pf-mine{padding:12px 12px 38px}
   .pf-mine-h{margin-bottom:13px;font-size:19px}
+  .pf-role{bottom:calc(100% - 38px);max-width:50%}
   .pf-mf{gap:13px 10px}
   .pf-mf-box{padding:11px 8px 7px;font-size:12.5px;line-height:1.3}
   .pf-page{width:50px;height:27px;margin-left:-25px;padding-top:5px;font-size:13px}
@@ -956,7 +968,8 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf-side{--note-h:235px}
   .pf-side{gap:10px}
   .pf-mine{padding:10px 10px 32px}
-  .pf-mine-h{margin-bottom:10px;font-size:17px}
+  .pf-mine-h,.pf-mine:has(.pf-role) .pf-mine-h{margin-bottom:10px;font-size:17px}
+  .pf-role{bottom:calc(100% - 33px)}
   .pf-mf{gap:11px 9px}
   .pf-mf-h{font-size:12.5px}
   .pf-key{width:19px;height:19px;font-size:10px}

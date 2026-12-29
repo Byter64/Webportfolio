@@ -69,6 +69,7 @@ export default config({
                 tvChannel2: withHelp(mediaRelationship('Kanal 2: eigenes Bild oder Video', ['image', 'video']), 'Kanal 2', 'Optional. Ersetzt nur auf dieser Projektseite den Standardsender 2. Ohne Auswahl läuft dort das Standardvideo.'),
                 tvChannel3: withHelp(mediaRelationship('Kanal 3: eigenes Bild oder Video', ['image', 'video']), 'Kanal 3', 'Optional. Ersetzt nur auf dieser Projektseite den Standardsender 3. Ohne Auswahl läuft dort das Standardvideo.'),
                 tech: list('Technologien'),
+                role: fields.object({ en: text('English'), de: text('Deutsch') }, { label: 'Deine Rolle', description: 'Optional, z. B. „Game Designer“. Klebt als Aufkleber oben rechts auf dem Zettel „Mein Beitrag“ (ohne Beitrag kein Zettel und kein Aufkleber). Am besten ein bis drei Wörter; zwei Rollen in zwei Zeilen schreiben.' }),
                 contributions: fields.array(fields.object({ title: localized('Überschrift (ein, zwei Wörter)'), text: localized('Ein Satz') }), {
                     label: 'Mein Beitrag (bis zu 4 Felder, je eine kurze Überschrift und ein Satz; nur eingetragene Felder werden gezeigt)',
                     validation: { length: { max: 4 } },
