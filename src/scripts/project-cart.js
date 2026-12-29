@@ -1,3 +1,4 @@
+import { rect } from './page-zoom.js';
 // Project page: the project's module stands in its console. Clicking it ejects the module (the console switches off,
 // the module comes up out of the slot and flies off), then the overview opens. The whole console counts as well, not
 // only the module. Without animations the link just works.
@@ -21,7 +22,7 @@ export function initProjectCart() {
         document.body.classList.add('fx-busy');
         con.classList.remove('power');
         // far enough up to clear the console's top edge (the DS card starts fully hidden behind the upper screen)
-        const cr = cart.getBoundingClientRect(), h = Math.max(cr.height, cr.bottom - con.getBoundingClientRect().top + 6) / 1.1, x = 'translateX(-50%) ';
+        const cr = rect(cart), h = Math.max(cr.height, cr.bottom - rect(con).top + 6) / 1.1, x = 'translateX(-50%) ';
         // pressed down a little, then pushed up out of the slot, then it lifts off and fades
         anim = cart.animate([
             { transform: x + 'translateY(0)', opacity: 1 },

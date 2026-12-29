@@ -27,6 +27,20 @@
 }
 
 *{box-sizing:border-box}
+/* Large windows (2K and up): the whole page is enlarged instead of getting lost in the middle of the screen. --z is
+   chosen so that the enlarged page has about the room of a Full HD window (at least 1060 px height), so nothing else
+   has to know about big screens. Anything in window units (vw, svh) inside the page has to be divided by --z;
+   scripts measure with page-zoom.js. Phones, laptops and Full HD keep --z: 1. */
+:root{--z:1}
+@supports (zoom:1.2){
+  @media (min-width:2200px) and (min-height:1230px){:root{--z:1.15}}
+  @media (min-width:2300px) and (min-height:1280px){:root{--z:1.2}}
+  @media (min-width:2750px) and (min-height:1500px){:root{--z:1.4}}
+  @media (min-width:3100px) and (min-height:1700px){:root{--z:1.6}}
+  @media (min-width:3500px) and (min-height:1920px){:root{--z:1.8}}
+  @media (min-width:4700px) and (min-height:2560px){:root{--z:2.4}}
+  .hud,main,.foot,.toast{zoom:var(--z)}
+}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 var(--f-body);overflow-x:hidden}
 img,video{max-width:100%;display:block}
@@ -72,14 +86,14 @@ p{margin:0}
 .sec h1,.sec h2,.contact h2{font-size:clamp(30px,4.4vw,46px)}
 .sec-head p{color:var(--muted)}
 .lead{font-size:clamp(18px,2vw,21px);color:var(--fg);max-width:60ch}
-.world-page .sec{min-height:65svh;display:flex;align-items:center}
+.world-page .sec{min-height:calc(65svh / var(--z));display:flex;align-items:center}
 .world-page .wrap{width:100%;display:grid;gap:18px}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 50%,var(--glow),transparent 70%)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,var(--glow) 3px 4px)}
-.hero-in{position:relative;z-index:1;min-height:calc(100svh - 61px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-block:72px}
+.hero-in{position:relative;z-index:1;min-height:calc(100svh / var(--z) - 61px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-block:72px}
 .kicker{color:var(--gold-text);letter-spacing:.14em}
 .hero h1{font-size:clamp(52px,10vw,120px);letter-spacing:-.01em;text-transform:uppercase;margin-block:18px 18px}
 .hero h1 span{color:var(--gold-text)}
@@ -841,9 +855,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
      side column grows with the TV: the console never reaches the remote. --air: free space between the two, less what
      the remote (at most 319 px wide, centred) already leaves free in its column. The same for all three consoles, so
      the TV has the same size on every project. */
-  .pf{--side:max(30px,calc(50vw - 930px));--sw:min(370px,40vw);--air:calc(14px - max(0px,(var(--sw) - 319px) / 2));
-    --tw:min(calc((100svh - 287px) * 16 / 9 + 20px),calc((100vw - 2 * var(--side) - var(--sw) - var(--air)) * 420 / 486));
-    position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);height:max(calc(100svh - 61px),660px);
+  .pf{--vw:calc(100vw / var(--z));--vh:calc(100svh / var(--z));--side:max(30px,calc(var(--vw) / 2 - 1000px));--sw:min(370px,var(--vw) * .4);--air:calc(14px - max(0px,(var(--sw) - 319px) / 2));
+    --tw:min(calc((var(--vh) - 287px) * 16 / 9 + 20px),calc((var(--vw) - 2 * var(--side) - var(--sw) - var(--air)) * 420 / 486));
+    position:relative;isolation:isolate;width:var(--vw);margin-left:calc(50% - var(--vw) / 2);height:max(calc(var(--vh) - 61px),660px);
     padding:20px var(--side) 0;border-bottom:2px solid var(--ink);column-gap:calc(var(--tw) * 36 / 420 + var(--air));row-gap:0;justify-content:center;
     grid-template-columns:calc(var(--tw) * 450 / 420) var(--sw);grid-template-rows:auto minmax(0,1fr) 70px;grid-template-areas:"back side" "tv side" "desk desk";
     background-color:var(--line);background-image:radial-gradient(#133847 2.5px,transparent 3px);background-size:22px 22px;background-position:11px 11px}
@@ -926,8 +940,9 @@ main>section:nth-of-type(odd) .sec-head .px,main>section:nth-of-type(odd) .px.ac
   .pf-remote .btn{padding:calc(4*var(--u));font-size:calc(11*var(--u))}
   .pf-remote .pf-cta{grid-template-rows:repeat(4,calc(23*var(--u)));gap:calc(5*var(--u))}
 }
-/* up to 1060 px height: a slightly more compact note */
-@media (min-width:761px) and (max-height:1060px){
+/* up to 1060 px height: a slightly more compact note. Also on enlarged pages (--z above 1, see the top of this file):
+   its text is large enough there, and the remote gets the room */
+@media (min-width:761px) and (max-height:1060px),(min-width:2200px) and (min-height:1230px){
   .pf-side{--note-h:275px}
   .pf-mine{padding:12px 12px 38px}
   .pf-mine-h{margin-bottom:13px;font-size:19px}

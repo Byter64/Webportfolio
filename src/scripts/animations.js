@@ -1,3 +1,4 @@
+import { pageZoom, rect } from './page-zoom.js';
 // Cartridge motion and console geometry. Content comes from DOM attributes.
 export function initAnimations() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,7 +48,7 @@ export function initAnimations() {
             // every module flies to the same stage beside the tower
             var stage = it.closest('.tower') && $('.tw-stage', it.closest('.tower'));
             if (stage) {
-                var s = $('.tw-slot', it).getBoundingClientRect(), st = stage.getBoundingClientRect();
+                var s = rect($('.tw-slot', it)), st = rect(stage);
                 it.style.setProperty('--fy', Math.round(st.top - (s.top + s.height / 2)) + 'px');
             }
             it.classList.add('out', 'info'); // the info card shows right away, the module follows with its animation
@@ -112,7 +113,7 @@ export function initAnimations() {
     // its centre, peak at 35 %). The module rides along by the same amount its slot line moves, so it does not
     // hang in the air. Added on top of the module's own end position; `k` is the module's scale.
     function rideAlong(clone, con, mouth, push, k) {
-        var cr = con.getBoundingClientRect(), mt = mouth.getBoundingClientRect().top;
+        var cr = rect(con), mt = rect(mouth).top;
         var dy = (push + (cr.top + cr.height / 2 - mt) * 0.03) / k, E = 'cubic-bezier(.3,1.6,.5,1)';
         clone.animate([{ transform: 'translateY(0)', easing: E }, { transform: 'translateY(' + dy + 'px)', offset: 0.35, easing: E },
             { transform: 'translateY(0)' }], { duration: 280, composite: 'add' });
@@ -177,7 +178,7 @@ export function initAnimations() {
             return false;
         // start from the module's real size, centred where it is seen. Its on-screen box can be squashed while it is
         // still turning on the stage, so only its centre and its width (for the start scale) are taken from it.
-        var cfg = ROOM[tier], href = c.href, vis = c.getBoundingClientRect(), m = $('.mouth', con).getBoundingClientRect();
+        var cfg = ROOM[tier], href = c.href, vis = rect(c), m = rect($('.mouth', con)), z = pageZoom();
         var W = c.offsetWidth, H = c.offsetHeight, k0 = Math.min(1, Math.max(0.3, vis.width / W));
         var r = { left: vis.left + vis.width / 2 - W / 2, top: vis.top + vis.height / 2 - H / 2, width: W, height: H };
         var clone = c.cloneNode(true);
@@ -185,8 +186,9 @@ export function initAnimations() {
         clone.setAttribute('aria-hidden', 'true');
         var cs = getComputedStyle(c);
         ['--shell', '--cart-cast'].forEach(function (v) { clone.style.setProperty(v, cs.getPropertyValue(v)); });
-        // placed in page coordinates (not fixed to the window), so it scrolls together with the console
-        clone.style.cssText += ';position:absolute;margin:0;left:' + (r.left + scrollX) + 'px;top:' + (r.top + scrollY) + 'px;width:' + r.width + 'px;height:' + r.height +
+        // placed in page coordinates (not fixed to the window), so it scrolls together with the console;
+        // it lies outside the enlarged content, so it gets the same zoom itself
+        clone.style.cssText += ';zoom:' + z + ';position:absolute;margin:0;left:' + (r.left + scrollX / z) + 'px;top:' + (r.top + scrollY / z) + 'px;width:' + r.width + 'px;height:' + r.height +
             'px;z-index:61;transform-origin:0 0;transition:none;pointer-events:none';
         document.body.appendChild(clone);
         dropCast(clone);
@@ -198,11 +200,11 @@ export function initAnimations() {
         // the module stands in) lies over the module, so its visible lower edge follows the hump's curve.
         var front = null;
         if (cfg.front) {
-            var cr = con.getBoundingClientRect();
+            var cr = rect(con);
             front = con.cloneNode(true);
             front.removeAttribute('data-room-con');
             $$('.mouth, .n-top, .n-pwr, .n-pwr-slot', front).forEach(function (e) { e.remove(); });
-            front.style.cssText = 'position:absolute;margin:0;left:' + (cr.left + scrollX) + 'px;top:' + (cr.top + scrollY) + 'px;width:' + cr.width + 'px;height:' + cr.height +
+            front.style.cssText = 'zoom:' + z + ';position:absolute;margin:0;left:' + (cr.left + scrollX / z) + 'px;top:' + (cr.top + scrollY / z) + 'px;width:' + cr.width + 'px;height:' + cr.height +
                 'px;bottom:auto;z-index:62;pointer-events:none';
             $('.rc-svg', front).style.filter = 'none';
             document.body.appendChild(front);
