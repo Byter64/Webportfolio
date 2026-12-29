@@ -55,7 +55,9 @@ export default defineConfig({
                         // every saved change in content/ and public/assets becomes an undo step
                         const history = createHistory({ root: process.cwd(), dirs: ['content', 'public/assets'], store: '.astro/editor-history' });
                         let timer = null, liveTimer = null;
-                        server.watcher.add(['content', 'public/assets']);
+                        // full paths: with relative ones Vite does not recognise new files as part of public/ and answers
+                        // 404 for a newly added medium until the server is restarted
+                        server.watcher.add(['content', 'public/assets'].map(dir => path.resolve(dir)));
                         server.watcher.on('all', (_event, file) => {
                             const rel = path.relative(process.cwd(), file).replaceAll('\\', '/');
                             if (!/^(content|public\/assets)\//.test(rel)) return;
