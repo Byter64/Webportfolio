@@ -254,11 +254,11 @@ p{margin:0}
 .book-spreads{display:grid}
 .book-spread{position:relative;grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;min-width:0}
 /* the fold: a dark line with the light edges of the two pages beside it */
-.book-spread::after{content:"";position:absolute;z-index:1;top:0;bottom:-3px;left:50%;width:4px;margin-left:-4px;background:var(--ink);border:solid #5F8496;border-width:0 2px;pointer-events:none}
+.book-spread::after{content:"";position:absolute;z-index:1;top:0;bottom:-3px;left:50%;width:14px;margin-left:-7px;box-sizing:border-box;background:linear-gradient(90deg,#050A12,#1B2C3A 50%,#050A12);border:solid #C3CBD6;border-width:0 3px;pointer-events:none}
 .book.turns .book-spread:not(.open){visibility:hidden}
 /* the edges of the pages below show at the outer sides */
-.book-page{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px 22px;align-content:center;align-items:center;justify-items:center;min-width:0;padding:36px 26px 40px;background:linear-gradient(90deg,#17394A,#12303F 78%,#0B2029);border-radius:5px 0 0 5px;box-shadow:-3px 2px 0 #DCE3EA,-4px 3px 0 var(--ink),-7px 4px 0 #C3CBD6}
-.book-page+.book-page{background:linear-gradient(270deg,#17394A,#12303F 78%,#0B2029);border-radius:0 5px 5px 0;box-shadow:3px 2px 0 #DCE3EA,4px 3px 0 var(--ink),7px 4px 0 #C3CBD6}
+.book-page{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px 22px;align-content:center;align-items:center;justify-items:center;min-width:0;padding:36px 26px 40px;background:linear-gradient(90deg,#1B4356,#17394A 62%,#0E2733 86%,#060F17);border-radius:5px 0 0 5px;box-shadow:-3px 2px 0 #DCE3EA,-4px 3px 0 var(--ink),-7px 4px 0 #C3CBD6}
+.book-page+.book-page{background:linear-gradient(270deg,#1B4356,#17394A 62%,#0E2733 86%,#060F17);border-radius:0 5px 5px 0;box-shadow:3px 2px 0 #DCE3EA,4px 3px 0 var(--ink),7px 4px 0 #C3CBD6}
 .book-no{position:absolute;bottom:12px;left:18px;font:600 13px/1 var(--f-display);color:var(--blue-soft);opacity:.75}
 .book-page+.book-page .book-no{left:auto;right:18px}
 .book figure,.g-single figure{position:relative;width:100%;box-sizing:border-box;margin:0;padding:8px 8px 9px;display:grid;gap:7px;background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.5),0 4px 9px rgba(0,0,0,.4);
