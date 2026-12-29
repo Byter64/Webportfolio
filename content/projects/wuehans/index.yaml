@@ -1,24 +1,9 @@
 key: wuehans
 name: wueHans
-hidden: false
-order: 10
+title: {}
+year: 2024/25
 cartridgeType: n64
-year: 2024–2025
-time:
-  en: Sep 2024 – Jul 2025
-  de: Sep 2024 – Jul 2025
-team: 3
-kind:
-  en: FPGA game console · Hobby
-  de: FPGA-Spielkonsole · Hobby
-tech:
-  - SystemVerilog
-  - Verilog
-  - RISC-V (VexRiscv)
-  - C++
-  - CMake
-  - raylib
-  - ULX3S / ECP5
+cover: wuehans-desk
 keywords:
   en: |-
     SystemVerilog
@@ -36,103 +21,67 @@ keywords:
     CMake
     raylib
     ULX3S / ECP5
+kind:
+  en: FPGA game console · Hobby
+  de: FPGA-Spielkonsole · Hobby
+team: 3
+time:
+  en: 1 year
+  de: 1 Jahr
 summary:
-  en: "A video game console built from scratch on an FPGA: RISC-V CPU, custom GPU
-    and audio unit, games written in C++ and loaded from an SD card."
-  de: "Eine Spielkonsole, von Grund auf auf einem FPGA gebaut: RISC-V-CPU, eigene
-    GPU und Audioeinheit, Spiele in C++ von der SD-Karte."
-credits:
-  en: Yannik Stamm (lead, GPU, audio, bootloader, SDK), Timo Grundheber (CPU
-    integration), Jonathan Hager (build system)
-  de: Yannik Stamm (Leitung, GPU, Audio, Bootloader, SDK), Timo Grundheber
-    (CPU-Einbindung), Jonathan Hager (Buildsystem)
-sections:
-  - key: section-1
-    heading:
-      en: The pitch
-      de: Die Idee
-  - key: section-2
-    heading:
-      en: What Yannik built
-      de: Was Yannik gebaut hat
-  - key: section-3
-    heading:
-      en: Made for other developers
-      de: Gebaut für andere Entwickler
-  - key: section-4
-    heading:
-      en: The game jam
-      de: Der Gamejam
-  - key: section-5
-    heading:
-      en: What's next
-      de: Wie es weitergeht
-cover: wuehans-desk
+  en: >-
+    A video game console built from scratch on an FPGA: RISC-V CPU, custom GPU
+    and audio unit, games written in C++ and loaded from an SD card.
+  de: >-
+    Eine Spielkonsole, von Grund auf auf einem FPGA gebaut: RISC-V-CPU, eigene
+    GPU und Audioeinheit, Spiele in C++ von der SD-Karte.
+hidden: false
+order: 10
+badge:
+  discriminant: true
+  value:
+    id: hw
+    icon: ⚙
+    title:
+      en: Hardware Hacker
+      de: Hardware-Hacker
+    hint:
+      en: Open wueHans
+      de: wueHans öffnen
 hero: wuehans-desk
-gallery:
-  - media: wuehans-console
-    caption:
-      en: "The wueHans console: 3D-printed case, screen and speakers."
-      de: "Die wueHans-Konsole: 3D-gedrucktes Gehäuse, Bildschirm und Lautsprecher."
-  - media: wuehans-photo-2
-    caption:
-      en: wueHans running a game.
-      de: wueHans mit laufendem Spiel.
-  - media: wuehans-htd
-    caption:
-      en: Hans Tower Defence, made by jam participants.
-      de: Hans Tower Defence, von Jam-Teilnehmern.
-  - media: wuehans-cowshooter
-    caption:
-      en: Cow Shooter, Yannik’s own game for the console.
-      de: Cow Shooter, Yanniks eigenes Spiel für die Konsole.
-  - media: wuehans-jam-poster
-    caption:
-      en: Poster for the wueHans game jam.
-      de: Plakat zum wueHans-Gamejam.
-  - media: wuehans-talk
-    caption:
-      en: "Talk: “Zur eigenen Spielekonsole” (German)."
-      de: "Vortrag: „Zur eigenen Spielekonsole“."
-specs:
-  - label:
-      en: CPU
-      de: CPU
-    value:
-      en: VexRiscv · RV32IMF · 50 MHz · 4 kB I/D cache
-      de: VexRiscv · RV32IMF · 50 MHz · 4 kB I/D cache
-  - label:
-      en: Video
-      de: Video
-    value:
-      en: 400×240 · R5G5B5A1 · sprites, scaling, mirroring, colour tables · double
-        buffered · HDMI 800×480
-      de: 400×240 · R5G5B5A1 · sprites, scaling, mirroring, colour tables · double
-        buffered · HDMI 800×480
-  - label:
+tech:
+  - SystemVerilog
+  - Verilog
+  - RISC-V
+  - C++
+  - CMake
+  - raylib
+  - ECP5
+contributions:
+  - title:
+      en: Lead
+      de: Leitung
+    text:
+      en: Led the team of three and wrote about 590 of the 718 commits.
+      de: Das Dreierteam geleitet und rund 590 der 718 Commits geschrieben.
+  - title:
+      en: GPU
+      de: GPU
+    text:
+      en: A sprite blitter with scaling, mirroring and colour tables.
+      de: Ein Sprite-Blitter mit Skalierung, Spiegelung und Farbtabellen.
+  - title:
       en: Audio
       de: Audio
-    value:
-      en: 8 channels · 32 kHz · 16 bit · stereo pairs · I2S
-      de: 8 channels · 32 kHz · 16 bit · stereo pairs · I2S
-  - label:
-      en: Memory
-      de: Memory
-    value:
-      en: 32 kB BRAM · 32 MB SDRAM · SD card up to 2 GB
-      de: 32 kB BRAM · 32 MB SDRAM · SD card up to 2 GB
-  - label:
-      en: Input
-      de: Input
-    value:
-      en: 2 × SNES controller
-      de: 2 × SNES controller
-  - label:
-      en: Board
-      de: Board
-    value:
-      en: ULX3S · Lattice ECP5 85F · OSS CAD Suite
-      de: ULX3S · Lattice ECP5 85F · OSS CAD Suite
+    text:
+      en: Eight sample channels with stereo pairs and loops.
+      de: Acht Sample-Kanäle mit Stereopaaren und Schleifen.
+  - title:
+      en: Bootloader
+      de: Bootloader
+    text:
+      en: Loads games from the SD card and starts them.
+      de: Lädt Spiele von der SD-Karte und startet sie.
 links:
   - label:
       en: Repository
@@ -159,39 +108,97 @@ links:
       de: Software template
     url: https://github.com/Byter64/Hans2SoftwareTemplate
     primary: false
-badge:
-  discriminant: true
-  value:
-    id: hw
-    icon: ⚙
-    title:
-      en: Hardware Hacker
-      de: Hardware-Hacker
-    hint:
-      en: Open wueHans
-      de: wueHans öffnen
-contributions:
-  - title:
-      en: "Lead"
-      de: "Leitung"
-    text:
-      en: "Led the team of three and wrote about 590 of the 718 commits."
-      de: "Das Dreierteam geleitet und rund 590 der 718 Commits geschrieben."
-  - title:
-      en: "GPU"
-      de: "GPU"
-    text:
-      en: "A sprite blitter with scaling, mirroring and colour tables."
-      de: "Ein Sprite-Blitter mit Skalierung, Spiegelung und Farbtabellen."
-  - title:
-      en: "Audio"
-      de: "Audio"
-    text:
-      en: "Eight sample channels with stereo pairs and loops."
-      de: "Acht Sample-Kanäle mit Stereopaaren und Schleifen."
-  - title:
-      en: "Bootloader"
-      de: "Bootloader"
-    text:
-      en: "Loads games from the SD card and starts them."
-      de: "Lädt Spiele von der SD-Karte und startet sie."
+sections:
+  - key: section-1
+    heading:
+      en: The pitch
+      de: Die Idee
+  - key: section-2
+    heading:
+      en: What Yannik built
+      de: Was Yannik gebaut hat
+  - key: section-3
+    heading:
+      en: Made for other developers
+      de: Gebaut für andere Entwickler
+  - key: section-4
+    heading:
+      en: The game jam
+      de: Der Gamejam
+  - key: section-5
+    heading:
+      en: What's next
+      de: Wie es weitergeht
+specs:
+  - label:
+      en: CPU
+      de: CPU
+    value:
+      en: VexRiscv · RV32IMF · 50 MHz · 4 kB I/D cache
+      de: VexRiscv · RV32IMF · 50 MHz · 4 kB I/D cache
+  - label:
+      en: Video
+      de: Video
+    value:
+      en: >-
+        400×240 · R5G5B5A1 · sprites, scaling, mirroring, colour tables · double
+        buffered · HDMI 800×480
+      de: >-
+        400×240 · R5G5B5A1 · sprites, scaling, mirroring, colour tables · double
+        buffered · HDMI 800×480
+  - label:
+      en: Audio
+      de: Audio
+    value:
+      en: 8 channels · 32 kHz · 16 bit · stereo pairs · I2S
+      de: 8 channels · 32 kHz · 16 bit · stereo pairs · I2S
+  - label:
+      en: Memory
+      de: Memory
+    value:
+      en: 32 kB BRAM · 32 MB SDRAM · SD card up to 2 GB
+      de: 32 kB BRAM · 32 MB SDRAM · SD card up to 2 GB
+  - label:
+      en: Input
+      de: Input
+    value:
+      en: 2 × SNES controller
+      de: 2 × SNES controller
+  - label:
+      en: Board
+      de: Board
+    value:
+      en: ULX3S · Lattice ECP5 85F · OSS CAD Suite
+      de: ULX3S · Lattice ECP5 85F · OSS CAD Suite
+credits:
+  en: >-
+    Yannik Stamm (lead, GPU, audio, bootloader, SDK), Timo Grundheber (CPU
+    integration), Jonathan Hager (build system)
+  de: >-
+    Yannik Stamm (Leitung, GPU, Audio, Bootloader, SDK), Timo Grundheber
+    (CPU-Einbindung), Jonathan Hager (Buildsystem)
+gallery:
+  - media: wuehans-console
+    caption:
+      en: 'The wueHans console: 3D-printed case, screen and speakers.'
+      de: 'Die wueHans-Konsole: 3D-gedrucktes Gehäuse, Bildschirm und Lautsprecher.'
+  - media: wuehans-photo-2
+    caption:
+      en: wueHans running a game.
+      de: wueHans mit laufendem Spiel.
+  - media: wuehans-htd
+    caption:
+      en: Hans Tower Defence, made by jam participants.
+      de: Hans Tower Defence, von Jam-Teilnehmern.
+  - media: wuehans-cowshooter
+    caption:
+      en: Cow Shooter, Yannik’s own game for the console.
+      de: Cow Shooter, Yanniks eigenes Spiel für die Konsole.
+  - media: wuehans-jam-poster
+    caption:
+      en: Poster for the wueHans game jam.
+      de: Plakat zum wueHans-Gamejam.
+  - media: wuehans-talk
+    caption:
+      en: 'Talk: “Zur eigenen Spielekonsole” (German).'
+      de: 'Vortrag: „Zur eigenen Spielekonsole“.'

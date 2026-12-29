@@ -12,16 +12,10 @@ team: 4
 time:
   en: Weekend
 summary:
-  en: |-
-    Fast paced local coop, where candies must escape the candy factory.
-
-    This game has been created during the Global Game Jam 2026 in Copenhagen.
+  en: Fast paced local coop, where candies must escape the candy factory.
   de: >-
     Aktionsreicher lokaler Koop, in dem Süßigkeiten aus einer Süsigkeitenfabrik
     fliehen.
-
-
-    Dieses Spiel wurde im Zuge des Global Game Jam 2026 in Kopenhagen entwickelt
 hidden: false
 order: 75
 badge:
@@ -59,12 +53,20 @@ links:
       de: Itch.io
     url: https://byter64.itch.io/dont-candy-crush
     primary: true
-sections: []
-specs:
-  - label:
-      en: Testus doctus
-    value:
-      en: Hallloooo
+sections:
+  - key: Music
+    heading:
+      en: Music
+      de: Musik
+  - key: Ideation
+    heading:
+      en: Ideation
+      de: |
+        Ideenfindung
+  - key: TODO
+    heading:
+      en: TODO
+specs: []
 credits:
   en: |
     Yannik Stamm:

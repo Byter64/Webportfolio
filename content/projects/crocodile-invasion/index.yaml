@@ -1,23 +1,9 @@
 key: crocodile-invasion
 name: Crocodile Invasion
-hidden: false
-order: 30
-cartridgeType: gba
+title: {}
 year: 2023–2024
-time:
-  en: Sep 2023 – Jul 2024
-  de: Sep 2023 – Jul 2024
-team: 1
-kind:
-  en: C++ / OpenGL · Custom engine · Local co-op · University
-  de: C++ / OpenGL · Eigene Engine · Lokaler Koop · Uni
-tech:
-  - C++17
-  - OpenGL
-  - GLFW
-  - GLM
-  - TinyGLTF
-  - CMake
+cartridgeType: gba
+cover: croc-gameplay
 keywords:
   en: |-
     C++17
@@ -33,36 +19,59 @@ keywords:
     GLM
     TinyGLTF
     CMake
+kind:
+  en: C++ / OpenGL · Custom engine · Local co-op · University
+  de: C++ / OpenGL · Eigene Engine · Lokaler Koop · Uni
+team: 1
+time:
+  en: Sep 2023 – Jul 2024
+  de: Sep 2023 – Jul 2024
 summary:
-  en: A two-player dungeon shooter on a custom C++ engine. Two crocodiles raid a
-    five-level dungeon, and most enemies are built to be beaten together.
-  de: Ein Dungeon-Shooter für zwei Spieler auf eigener C++-Engine. Zwei Krokodile
-    plündern einen Dungeon mit fünf Ebenen, und die meisten Gegner sind auf
-    Teamwork ausgelegt.
-credits:
-  en: Yannik Stamm (solo)
-  de: Yannik Stamm (allein)
-sections:
-  - key: section-1
-    heading:
-      en: Enemies that force a conversation.
-      de: Gegner, die zum Reden zwingen.
-  - key: section-2
-    heading:
-      en: Greed has a clock.
-      de: Gier mit Uhr.
-  - key: section-3
-    heading:
-      en: Built from nothing.
-      de: Aus dem Nichts gebaut.
-  - key: section-4
-    heading:
-      en: Mod it with Paint.
-      de: Modden mit Paint.
-cover: croc-gameplay
+  en: >-
+    A two-player dungeon shooter on a custom C++ engine. Two crocodiles raid a
+    five-level dungeon, and the enemies are designed to allow co-op as well as
+    competitive play.
+  de: >-
+    Ein Dungeon-Shooter für zwei Spieler auf eigener C++-Engine. Zwei Krokodile
+    plündern einen Dungeon mit fünf Ebenen. Die Gegner sind designt, um sowohl
+    miteinander als auch gegeneinander zu erlauben.
+hidden: false
+order: 30
+badge:
+  discriminant: false
 hero: croc-gameplay
-gallery: []
-specs: []
+tech:
+  - C++17
+  - OpenGL
+  - GLFW
+  - GLM
+  - TinyGLTF
+  - CMake
+contributions:
+  - title:
+      en: Solo
+      de: Solo
+    text:
+      en: Made the whole game alone, engine included.
+      de: Das ganze Spiel allein gemacht, Engine inklusive.
+  - title:
+      en: Engine
+      de: Engine
+    text:
+      en: My own C++ engine with ECS, glTF, audio and A* pathfinding.
+      de: Eigene C++-Engine mit ECS, glTF, Audio und A*-Wegfindung.
+  - title:
+      en: Enemies
+      de: Gegner
+    text:
+      en: Four enemies, each beaten with a different trick.
+      de: Vier Gegner, jeder mit einem anderen Trick zu besiegen.
+  - title:
+      en: Levels
+      de: Levels
+    text:
+      en: A level is just a PNG and a tiny spawn script.
+      de: Ein Level ist nur ein PNG und ein kleines Spawn-Skript.
 links:
   - label:
       en: Play on itch.io
@@ -84,30 +93,25 @@ links:
       de: OST
     url: https://youtu.be/vR241HJ-DG0
     primary: false
-badge:
-  discriminant: false
-contributions:
-  - title:
-      en: "Solo"
-      de: "Solo"
-    text:
-      en: "Made the whole game alone, engine included."
-      de: "Das ganze Spiel allein gemacht, Engine inklusive."
-  - title:
-      en: "Engine"
-      de: "Engine"
-    text:
-      en: "My own C++ engine with ECS, glTF, audio and A* pathfinding."
-      de: "Eigene C++-Engine mit ECS, glTF, Audio und A*-Wegfindung."
-  - title:
-      en: "Enemies"
-      de: "Gegner"
-    text:
-      en: "Four enemies, each beaten with a different trick."
-      de: "Vier Gegner, jeder mit einem anderen Trick zu besiegen."
-  - title:
-      en: "Levels"
-      de: "Levels"
-    text:
-      en: "A level is just a PNG and a tiny spawn script."
-      de: "Ein Level ist nur ein PNG und ein kleines Spawn-Skript."
+sections:
+  - key: section-1
+    heading:
+      en: Enemies that force a conversation.
+      de: Gegner, die zum Reden zwingen.
+  - key: section-2
+    heading:
+      en: Greed has a clock.
+      de: Gier mit Uhr.
+  - key: section-3
+    heading:
+      en: Built from nothing.
+      de: Aus dem Nichts gebaut.
+  - key: section-4
+    heading:
+      en: Mod it with Paint.
+      de: Modden mit Paint.
+specs: []
+credits:
+  en: Yannik Stamm (solo)
+  de: Yannik Stamm (allein)
+gallery: []

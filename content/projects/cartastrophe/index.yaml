@@ -1,0 +1,66 @@
+key: cartastrophe
+name: Cartastrophe
+title: {}
+year: '2026'
+cartridgeType: gba
+cover: Cartastrophe_MainPic
+keywords:
+  en: |-
+    Balancing
+    Lead Development
+  de: |-
+    Balancing
+    Lead Entwicklung
+kind:
+  en: Unity, Analog prototyping
+  de: Unity, Analog prototyping
+team: 16
+time:
+  en: 1 Week
+  de: 1 Woche
+summary:
+  en: >-
+    A fast-paced, physics based arcade game. You crash your shopping cart into
+    the shelves in order to complete your shopping list before the time runs
+    out.
+hidden: false
+order: 50
+badge:
+  discriminant: false
+hero: Cartastrophe_MainPic
+tvChannel2: cartastrophe-trailer
+tech:
+  - Unity
+  - Playing Cards
+contributions:
+  - title:
+      en: Balancing
+    text:
+      en: >-
+        Designed and balanced the shopping cart physics and their adaptation to
+        items in the cart
+  - title:
+      en: Game Directing
+    text:
+      en: >-
+        Stepped in while the game director was absent, carried the vision and
+        took the lead.
+  - title:
+      en: Music
+    text:
+      en: I performed and recorded the soundtrack of the game with a piano
+  - title:
+      en: Playtesting
+    text:
+      en: >-
+        Lead the playtesting, writing down issues and transferring them to the
+        responsible persons
+links:
+  - label:
+      en: Itch.io
+    url: https://youtu.be/gZmLCCT5Gbo?
+    primary: true
+sections: []
+specs: []
+credits: {}
+gallery: []
