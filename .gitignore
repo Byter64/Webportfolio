@@ -17,3 +17,6 @@ node_modules/
 playwright-report/
 test-results/
 dist/
+
+# Medien der Webseite gehören immer ins Repo, egal wie sie heißen
+!/public/assets/**

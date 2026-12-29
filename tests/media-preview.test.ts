@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { publicAssetUrl, mediaPreviews } from '../src/lib/media-preview';
 import { mediaRelationship, mediaFileField, mediaLibraryField } from '../src/editor/media-fields';
-import {mediaFormat} from '../src/lib/media-file';
+import {fileExtension,maxMediaBytes,mediaFormat} from '../src/lib/media-file';
 import {loadContent} from '../src/lib/content';
 import fs from 'node:fs';
+import {spawnSync} from 'node:child_process';
 import {parse} from 'yaml';
 
 test('preview URLs allow local assets but reject foreign URLs and traversal', () => {
@@ -47,6 +48,26 @@ test('all media store one file and derive type; the project showreel is on chann
   assert.equal(video.heroAsset.kind,'image');
   assert.equal(video.tvOverrides[2].mime,'video/mp4');
   assert.equal(c.media['tonyblob-showreel-webm'].mime,'video/webm');
+});
+
+test('every medium is a file in the repository, small enough for GitHub and not ignored by git',async()=>{
+  const files=Object.values((await loadContent()).media).map((m:any)=>'public'+m.url);
+  for(const file of files){
+    assert.match(file,/^public\/assets\//);
+    assert.ok(!file.includes('..'),file);
+    assert.ok(fs.statSync(file).size<=maxMediaBytes,file);
+  }
+  const ignored=spawnSync('git',['check-ignore','--no-index','--stdin'],{input:[...files,'public/assets/media/dist/file/value.png'].join('\n'),encoding:'utf8'});
+  if(ignored.status!==128)assert.equal(ignored.stdout,''); // 128: not a git checkout
+});
+
+test('uploads are named without a doubled dot and have a size limit',()=>{
+  assert.equal(fileExtension('Mein Trailer.v2.webm'),'webm');
+  assert.equal(fileExtension('ohne-endung'),'');
+  const upload=mediaFileField().values.upload;
+  const file=(bytes:number)=>({data:{length:bytes} as Uint8Array,extension:'webm',filename:'a.webm'});
+  assert.equal(upload.validate(file(10)).extension,'webm');
+  assert.throws(()=>upload.validate(file(maxMediaBytes+1)),/höchstens 95 MB/);
 });
 
 test('preview field wrappers preserve the existing stored values', () => {

@@ -2,7 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { fields, type PreviewProps } from '@keystatic/core';
 import { publicAssetUrl, type MediaPreview } from '../lib/media-preview';
 import { EditorLink } from './EditorLink';
-import {mediaFormat,mediaTypeLabel,unsupportedMedia} from '../lib/media-file';
+import {fileExtension,maxMediaBytes,mediaFormat,mediaTooLarge,mediaTypeLabel,unsupportedMedia} from '../lib/media-file';
 import {Help} from './field-help';
 
 // The config is loaded once by the Keystatic browser app, including list screens.
@@ -160,7 +160,7 @@ export function mediaFileField() {
   // deliberately absent from the form; selecting a replacement supplies bytes.
   const field=fields.conditional(fields.select({label:'Datei',options:[{label:'existing',value:'existing'},{label:'upload',value:'upload'}],defaultValue:'upload'}),{
     existing:{...existing,validate(value:Parameters<typeof existing.validate>[0]){const result=existing.validate(value);if(!mediaFormat(result))throw new Error(unsupportedMedia);return result;}},
-    upload:{...upload,validate(value:Parameters<typeof upload.validate>[0]){const result=upload.validate(value);if(!mediaFormat(result.extension))throw new Error(unsupportedMedia);return result;}},
+    upload:{...upload,validate(value:Parameters<typeof upload.validate>[0]){const result=upload.validate(value);if(!mediaFormat(result.extension))throw new Error(unsupportedMedia);if(result.data.length>maxMediaBytes)throw new Error(mediaTooLarge(result.data.length));return result;}},
   });
   return {...field,Input:function MediaFile(props:PreviewProps<typeof field>&{forceValidation?:boolean;autoFocus?:boolean}) {
     const input=useRef<HTMLInputElement>(null);
@@ -183,7 +183,7 @@ export function mediaFileField() {
     return <div style={textStyle}>
       <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:8}}>
         <label htmlFor={id} style={{fontWeight:600}}>Datei</label>
-        <Help label="Datei" text="Ein Medium enthält genau eine Datei. Wähle ein Bild, Video oder PDF von deinem Computer. Der Dateityp wird automatisch erkannt. Eine neue Auswahl ersetzt die Datei dieses Mediums beim Speichern. Gemeinsam verwendete Originaldateien bleiben erhalten."/>
+        <Help label="Datei" text="Ein Medium enthält genau eine Datei. Wähle ein Bild, Video oder PDF von deinem Computer. Der Dateityp wird automatisch erkannt. Die Datei wird beim Speichern in das Projekt kopiert (public/assets/media), das Original auf deinem Computer wird danach nicht mehr gebraucht. Eine neue Auswahl ersetzt die Datei dieses Mediums beim Speichern. Gemeinsam verwendete Originaldateien bleiben erhalten."/>
       </div>
       <input ref={input} id={id} type="file" style={{display:'none'}} aria-describedby={error?id+'-error':undefined}
         onChange={async event=>{
@@ -191,9 +191,9 @@ export function mediaFileField() {
           event.currentTarget.value='';
           if(!selected)return;
           setReadError('');
+          if(selected.size>maxMediaBytes){setReadError(mediaTooLarge(selected.size));return;}
           try {
-            const dot=selected.name.lastIndexOf('.');
-            props.onChange('upload',{data:new Uint8Array(await selected.arrayBuffer()),filename:selected.name,extension:dot<0?'':selected.name.slice(dot)});
+            props.onChange('upload',{data:new Uint8Array(await selected.arrayBuffer()),filename:selected.name,extension:fileExtension(selected.name)});
           } catch {setReadError('Die Datei konnte nicht gelesen werden. Bitte erneut auswählen.');}
         }}/>
       <button type="button" style={buttonStyle} autoFocus={props.autoFocus} onClick={()=>input.current?.click()}>{hasFile?'Datei ersetzen':'Datei auswählen'}</button>
