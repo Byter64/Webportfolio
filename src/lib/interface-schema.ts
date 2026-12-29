@@ -1,3 +1,4 @@
+import {hiddenKeyField,titleFor} from '../editor/auto-key';
 import { fields } from '@keystatic/core';
 
 const text = (label: string) => fields.text({label});
@@ -67,13 +68,12 @@ export const interfaceSchema = {
     en: languageFields('Englische Texte'),
     de: languageFields('Deutsche Texte'),
     achievements: fields.array(fields.object({
-        id: text('Kennung'),
+        id: hiddenKeyField(['achievement-en', 'achievement-de'], 'erfolg', keys => keys.achievements),
         icon: text('Symbol'),
-        title: fields.object({en:text('Englischer Name'),de:text('Deutscher Name')},{label:'Name'}),
+        title: fields.object({en:titleFor('achievement-en',text('Englischer Name')),de:titleFor('achievement-de',text('Deutscher Name'))},{label:'Name'}),
         hint: fields.object({en:text('Englischer Hinweis'),de:text('Deutscher Hinweis')},{label:'Hinweis zum Freischalten'}),
     }), {label:'Achievements',itemLabel:item=>{
         const name=item.fields.title.fields.de.value.trim()||item.fields.title.fields.en.value.trim();
-        const id=item.fields.id.value.trim();
-        return name&&id?`${name} (${id})`:name||id||'Neues Achievement';
+        return name||'Neues Achievement';
     }}),
 };

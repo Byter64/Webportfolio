@@ -3,11 +3,13 @@ import { interfaceSchema } from './src/lib/interface-schema';
 import { block } from '@keystatic/core/content-components';
 import { mediaLibraryField, mediaRelationship, mediaFileField, MediaBlockView } from './src/editor/media-fields';
 import {projectLibraryField} from './src/editor/project-fields';
-import {projectKeyField} from './src/editor/project-key';
+import {hiddenKeyField,mediaKeyField,projectKeyField,titleFor} from './src/editor/auto-key';
 import {withHelp} from './src/editor/field-help';
 import {projectSectionField, projectTabsField} from './src/editor/project-tabs';
 const text = (label: string, required = false) => fields.text({ label, multiline: true, validation: { isRequired: required } });
 const localized = (label: string, required = false) => fields.object({ en: text('English', required), de: text('Deutsch') }, { label });
+// a title that the ID of the same entry is made from (auto-key.tsx)
+const idTitle = (source: string, label: string, required = false) => fields.object({ en: titleFor(source + '-en', text('English', required)), de: titleFor(source + '-de', text('Deutsch')) }, { label });
 const relation = (label: string, target = 'media') => target === 'media' ? mediaRelationship(label) : fields.relationship({ label, collection: target });
 const list = (label: string) => fields.array(text(label), { label, itemLabel: p => p.value });
 const tier = fields.select({ label: 'Cartridge', options: ['n64', 'gba', 'ds'].map(value => ({ label: value, value })), defaultValue: 'gba' });
@@ -43,7 +45,7 @@ export default config({
                 projectTabs: projectTabsField(),
                 // Project card on the home page.
                 cardSection: projectSectionField('card'),
-                name: text('Projektname', true),
+                name: titleFor('project', text('Projektname', true)),
                 title: localized('Optionaler übersetzter Titel'),
                 year: text('Jahr'),
                 cartridgeType: tier,
@@ -59,7 +61,7 @@ export default config({
                 hidden: withHelp(fields.checkbox({ label: 'Versteckt', defaultValue: true }), 'Versteckt', 'Versteckte Projekte bleiben über ihre direkte Adresse erreichbar, erscheinen aber nicht im Regal, Projekt-Pager, Skill-Belegen oder Fortschritt.'),
                 order: withHelp(fields.integer({ label: 'Reihenfolge', defaultValue: 100 }), 'Reihenfolge', 'Kleinere Zahlen erscheinen im Regal und im Projekt-Pager zuerst. Bei gleicher Zahl entscheidet die Kennung. Du kannst zwischen zwei Zahlen später eine weitere einfügen.'),
                 badge: fields.conditional(fields.checkbox({label:'Projekt-Achievement aktivieren',defaultValue:false}),{
-                    true: fields.object({id:withHelp(text('Erfolgskennung'),'Erfolgskennung','Dauerhafte Kennung für den gespeicherten Fortschritt. Nach der Veröffentlichung nicht mehr ändern.'),icon:withHelp(text('Zeichen oder Emoji'),'Zeichen oder Emoji','Ein einzelnes Zeichen wie ⚙ oder ★. Es erscheint neben dem Achievement-Namen.'),title:localized('Name des Erfolgs'),hint:localized('Hinweis zum Freischalten')}),
+                    true: fields.object({id:hiddenKeyField(['badge-en','badge-de'],'erfolg',keys=>keys.achievements),icon:withHelp(text('Zeichen oder Emoji'),'Zeichen oder Emoji','Ein einzelnes Zeichen wie ⚙ oder ★. Es erscheint neben dem Achievement-Namen.'),title:idTitle('badge', 'Name des Erfolgs'),hint:localized('Hinweis zum Freischalten')}),
                     false: fields.empty(),
                 }),
                 // The first screen of the project page, from TV picture to remote.
@@ -77,13 +79,13 @@ export default config({
                 links: fields.array(link, { label: 'Links (die ersten 4 sind die Tasten auf der Fernbedienung, weitere stehen unter „Weitere Links“ neben dem Projekttext)', itemLabel: p => p.fields.label.fields.en.value }),
                 // The body text, side boxes, and gallery follow below the TV.
                 storySection: projectSectionField('story'),
-                sections: fields.array(fields.object({ key: text('Abschnitt-ID', true), heading: localized('Überschrift', true), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
+                sections: fields.array(fields.object({ key: hiddenKeyField(['section-en', 'section-de'], 'abschnitt', (keys, project) => keys.sections[project] || []), heading: idTitle('section', 'Überschrift', true), bodyEn: document(), bodyDe: document() }), { label: 'Textabschnitte', slugField: 'key', itemLabel: p => p.fields.heading.fields.en.value }),
                 specs: fields.array(fields.object({ label: localized('Bezeichnung'), value: localized('Wert') }), { label: 'Specs' }),
                 credits: localized('Credits (Markdown: eine Zeile „Name:“ oder „Rolle:“, darunter eine Liste mit „- “)'),
                 gallery: fields.array(fields.object({ media: relation('Bild oder Video'), caption: localized('Bildunterschrift') }), { label: 'Galerie' }),
             } }),
         media: collection({ label: 'Medienübersicht', path: 'content/media/*/', slugField: 'key', schema: {
-                key: withHelp(fields.slug({ name: { label: 'Name des Mediums' }, slug:{label:'Kennung',description:'Technischer Name für Verweise, z. B. foto-konsole. Bestehende Kennungen bitte beibehalten.'} }), 'Kennung', 'Der Name hilft dir beim Wiederfinden. Die Kennung ist der eindeutige technische Name, auf den Projekte verweisen. Bei neuen Medien wird sie aus dem Namen erzeugt. „Regenerate“ berechnet sie neu; bei bestehenden Medien bitte nicht verwenden. Eine andere Datei kannst du trotzdem auswählen.'),
+                key: mediaKeyField(),
                 file: mediaFileField(),
                 alt: fields.object({
                     en:withHelp(text('Englisch'),'Englische Beschreibung','Beschreibe kurz, was auf dem Bild zu sehen ist bzw. was das Video zeigt. Die Beschreibung hilft Menschen, die Bilder nicht sehen können, und dient als Beschriftung der Vorschau. Nicht nur den Dateinamen wiederholen.'),

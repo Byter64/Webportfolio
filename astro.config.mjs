@@ -16,6 +16,7 @@ export default defineConfig({
         hooks: {
             'astro:config:setup': ({ injectRoute, updateConfig }) => {
                 injectRoute({ pattern: '/api/editor-media', entrypoint: './src/editor/media-endpoint.ts', prerender: false });
+                injectRoute({ pattern: '/api/editor-keys', entrypoint: './src/editor/keys-endpoint.ts', prerender: false });
                 injectRoute({ pattern: '/api/editor-projects', entrypoint: './src/editor/project-endpoint.ts', prerender: false });
                 updateConfig({ vite: { plugins: [{
                     name: 'editor-history',

@@ -38,7 +38,7 @@ Jede gespeicherte Änderung im Editor wird festgehalten: Texte, Einstellungen, n
 
 ## Projekte und Medien
 
-Unter **Projektübersicht** Projekte anhand des Coverbilds auswählen oder neu anlegen. Die Kennung ist dauerhaft und unabhängig vom sichtbaren Namen. Bestehende Kennungen nicht ändern. „Reihenfolge“ sortiert aufsteigend: kleinere Zahlen erscheinen zuerst, bei Gleichstand nach Kennung. „Versteckt“ entfernt das Projekt aus Regal, Belegen und XP; beide Direktlinks bleiben erreichbar und erhalten `noindex`. Löschen entfernt auch die Seiten. Ausblenden ist kein Zugriffsschutz. Ein Projekt-Achievement wird nur bei Bedarf aktiviert; sein Zeichen kann ein einzelnes Symbol oder Emoji sein.
+Unter **Projektübersicht** Projekte anhand des Coverbilds auswählen oder neu anlegen. **Kennungen** gibt niemand ein: Der Editor bildet sie beim Anlegen aus dem Titel (Projektname, Name des Mediums, Überschrift eines Textabschnitts, Name eines Erfolgs), z. B. „Don't Candy Crush!“ → `dont-candy-crush`. Ist sie schon vergeben, kommt `-2` dazu. Danach bleibt sie fest, auch wenn du den Titel änderst, weil Webadresse, Ordner und Verweise daran hängen. „Reihenfolge“ sortiert aufsteigend: kleinere Zahlen erscheinen zuerst, bei Gleichstand nach Kennung. „Versteckt“ entfernt das Projekt aus Regal, Belegen und XP; beide Direktlinks bleiben erreichbar und erhalten `noindex`. Löschen entfernt auch die Seiten. Ausblenden ist kein Zugriffsschutz. Ein Projekt-Achievement wird nur bei Bedarf aktiviert; sein Zeichen kann ein einzelnes Symbol oder Emoji sein.
 
 Unter **Medienübersicht** erkennst du Bilder und Videos anhand ihrer Vorschaubilder. Die Übersicht lässt sich nach Name oder Alternativtext durchsuchen; ein Klick öffnet das Medium zum Bearbeiten. Über „Neues Medium hinzufügen“ legst du Bilder, Videos oder PDFs an.
 
@@ -46,11 +46,11 @@ Unter **Medienübersicht** erkennst du Bilder und Videos anhand ihrer Vorschaubi
 
 **Wo die Dateien liegen:** Beim Speichern kopiert der Editor die Datei ins Projekt, nach `public/assets/media/<Kennung>/file/`. Webseite und Editor benutzen nur diese Kopie; das Original auf deinem Computer kannst du danach verschieben oder löschen. Damit die Datei auch auf GitHub landet, muss sie wie jede Änderung committet werden. Dateien über 95 MB nimmt der Editor nicht an, weil GitHub sie ablehnen würde.
 
-Bilder werden direkt angezeigt, Videos erhalten einen Player und PDFs einen Link zum Öffnen. Name und Kennung sind getrennt: Der Name hilft beim Wiederfinden; die Kennung ist der eindeutige technische Name für Verweise und sollte nach dem Anlegen nicht mehr geändert werden. Über die **?-Symbole** lassen sich Erklärungen per Maus, Tastatur oder Tippen öffnen. Beschreibungen erklären den Inhalt für Menschen, die Bilder nicht sehen können; „Pixelgrafik“ ist nur für bewusst pixelige Bilder gedacht.
+Bilder werden direkt angezeigt, Videos erhalten einen Player und PDFs einen Link zum Öffnen. Der Name hilft beim Wiederfinden und lässt sich jederzeit ändern; die Kennung steht klein darüber und bleibt gleich. Über die **?-Symbole** lassen sich Erklärungen per Maus, Tastatur oder Tippen öffnen. Beschreibungen erklären den Inhalt für Menschen, die Bilder nicht sehen können; „Pixelgrafik“ ist nur für bewusst pixelige Bilder gedacht.
 
 Im Projekt zeigen Cover, Hero und Galerie nach der Auswahl ebenfalls eine Vorschau. Mit „Medium auswählen“ öffnest du direkt am Feld die Medienauswahl mit Suche und Vorschau; eine zusätzliche Namensliste gibt es nicht. Ein Medium kann mehrfach referenziert werden. Dateien nicht löschen, solange sie verwendet werden. Dateien in `public/` sind öffentlich; unbenutzte Dateien werden nicht automatisch gelöscht.
 
-Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Abschnitt-IDs stabil halten, da ihre Markdoc-Dateien daran hängen. Specs sind optional. Primäre Projektlinks werden ausdrücklich markiert.
+Abschnitte und Galerieeinträge lassen sich im Editor sortieren. Specs sind optional. Primäre Projektlinks werden ausdrücklich markiert.
 
 ## Weitere Inhalte
 
@@ -68,7 +68,7 @@ Im Projektformular stehen **Kurzinfos** für die kurze Einordnung des Projekts. 
 
 **Cover und Hero:** Das **Coverbild** (Reiter Projektkarte) ist das Bild auf dem Spielmodul, das **Hero** (Feld „Kanal 1 (Hero, immer ein Bild)“ im Reiter Fernseher & Fernbedienung) das, was der Fernseher auf der Projektseite zeigt. Bei einem **neuen** Projekt wird das allererste gewählte Coverbild auch als Hero eingetragen, solange dort noch nichts gewählt ist; spätere Änderungen am Cover lassen das Hero in Ruhe.
 
-**Pflichtangaben:** Ein Projekt braucht eine **Kennung** (nur Kleinbuchstaben, Ziffern und Bindestriche, z. B. `dont-candy-crash`; sie wird zur Adresse), einen **Projektnamen**, eine **englische Zusammenfassung**, ein **Coverbild** und ein **Hero**-Bild. Fehlt etwas, speichert der Editor nicht und zeigt über den Reitern eine Liste der fehlenden Felder mit ihrem Reiter; ein Klick darauf springt zum Feld, die Reiter zeigen die Zahl ihrer Fehler. Für eine ungültige Kennung schlägt das Feld eine passende vor.
+**Pflichtangaben:** Ein Projekt braucht einen **Projektnamen** (daraus entsteht seine Adresse), eine **englische Zusammenfassung**, ein **Coverbild** und ein **Hero**-Bild. Fehlt etwas, speichert der Editor nicht und zeigt über den Reitern eine Liste der fehlenden Felder mit ihrem Reiter; ein Klick darauf springt zum Feld, die Reiter zeigen die Zahl ihrer Fehler.
 
 **Credits** schreibst du als Markdown ins Textfeld, für kleine Teams nach Personen, für große nach Rollen:
 

@@ -14,18 +14,19 @@ try {
   const page=await browser.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/keystatic/collection/media/create');
-  await page.getByRole('textbox',{name:'Name des Mediums',exact:true}).fill('Medien Formular Test');
+  await page.getByRole('textbox',{name:/^Name des Mediums/}).fill('Medien Formular Test');
+  await page.getByText('Kennung: medien-formular-test').waitFor();
   assert.equal(await page.locator('select').count(),0,'Keine Auswahl der Dateiquelle oder des Dateityps');
   assert.equal(await page.getByText('Slug',{exact:true}).count(),0);
-  const help=page.getByRole('button',{name:'Hilfe zu Kennung',exact:true});
+  const help=page.getByRole('button',{name:'Hilfe zu Name des Mediums',exact:true});
   await help.focus();
   await page.getByRole('tooltip').waitFor();
-  assert.match(await page.getByRole('tooltip').innerText(),/eindeutige technische Name/);
+  assert.match(await page.getByRole('tooltip').innerText(),/Kennung darüber/);
   assert.doesNotMatch(await page.getByRole('tooltip').innerText(),/slug/i);
-  const title=await page.locator('label').filter({hasText:/^Kennung/}).boundingBox();
+  const title=await page.locator('label').filter({hasText:/^Name des Mediums/}).boundingBox();
   const button=await help.boundingBox();
   assert.ok(Math.abs((button.y+button.height/2)-(title.y+title.height/2))<6,'Hilfe steht neben dem Titel');
-  assert.ok(button.x>title.x&&button.x<title.x+160);
+  assert.ok(button.x>title.x&&button.x<title.x+200);
   await page.keyboard.press('Escape');
   async function choose(file) {
     const chooser=page.waitForEvent('filechooser');
