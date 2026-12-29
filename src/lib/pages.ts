@@ -338,7 +338,7 @@ ${hud(t, rel, homeLang, altHref)}
       ${moreLinks ? `<div class="box"><p class="px accent">${lang === 'de' ? 'Weitere Links' : 'More links'}</p><ul class="more-links">${moreLinks}</ul></div>` : ''}
     </aside>
   </div>
-  ${p.gallery.length ? `<section class="gallery"><p class="px muted">${t.gallery}</p><div class="g-grid">${p.gallery.map(g => `<figure>${renderMedia(g.asset)}<figcaption>${esc(L(g.caption, lang))}</figcaption></figure>`).join('')}</div></section>` : ''}
+  ${p.gallery.length ? `<section class="gallery"><p class="px muted">${t.gallery}</p><div class="g-grid${p.gallery.length > 6 ? ' g-many' : ''}">${p.gallery.map(g => { const caption = L(g.caption, lang); return `<figure><button type="button" class="g-open" aria-label="${lang === 'de' ? 'Vergrößern' : 'Enlarge'}: ${esc(caption || L(g.asset.alt, lang))}">${renderMedia(g.asset)}</button>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`; }).join('')}</div></section>` : ''}
   ${p.visible && order.length > 1 ? `<nav class="pager" aria-label="Projects">
     <a href="${prev.id}.html"><span class="px"><span class="ar">←</span> ${t.prev}</span><b>${esc(prev.title)}</b></a>
     <a href="${next.id}.html" class="r"><span class="px">${t.next} <span class="ar">→</span></span><b>${esc(next.title)}</b></a>

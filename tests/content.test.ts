@@ -51,6 +51,16 @@ test('project TV media selected in Keystatic replaces only channels 2 and 3, cha
         fs.writeFileSync(file, original);
     }
 });
+test('gallery photos are buttons that open the large view; an empty caption leaves no caption', async () => {
+    const c = await loadContent();
+    const project = c.projects.find(p => p.id === 'wuehans');
+    assert.ok(project && project.gallery.length);
+    project.gallery = [{ ...project.gallery[0], caption: { en: 'Front & back', de: '' } }, { ...project.gallery[0], caption: { en: '', de: '' } }];
+    const page = createPages(c, 'en').projectPage(project), gallery = page.slice(page.indexOf('<section class="gallery">'));
+    assert.equal((gallery.match(/class="g-open"/g) || []).length, 2);
+    assert.ok(gallery.includes('aria-label="Enlarge: Front &amp; back"'));
+    assert.equal((gallery.match(/<figcaption>/g) || []).length, 1);
+});
 test('the role is a sticker on the contribution note, one line per role', async () => {
     const c = await loadContent();
     const project = c.projects.find(p => p.id === 'wuehans');
