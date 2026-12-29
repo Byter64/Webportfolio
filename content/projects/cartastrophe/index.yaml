@@ -7,10 +7,10 @@ cover: Cartastrophe_MainPic
 keywords:
   en: |-
     Balancing
-    Lead Development
+    Acting Game Director
   de: |-
     Balancing
-    Lead Entwicklung
+    Stellv. Game Director
 kind:
   en: Unity, Analog prototyping
   de: Unity, Analog prototyping
@@ -21,8 +21,7 @@ time:
 summary:
   en: >-
     A fast-paced, physics based arcade game. You crash your shopping cart into
-    the shelves in order to complete your shopping list before the time runs
-    out.
+    shelves in order to complete your shopping list before the time runs out.
 hidden: false
 order: 50
 badge:
@@ -32,6 +31,8 @@ tvChannel2: cartastrophe-trailer
 tech:
   - Unity
   - Playing Cards
+role:
+  en: Game Designer
 contributions:
   - title:
       en: Balancing
@@ -40,7 +41,7 @@ contributions:
         Designed and balanced the shopping cart physics and their adaptation to
         items in the cart
   - title:
-      en: Game Directing
+      en: Game Direction
     text:
       en: >-
         Stepped in while the game director was absent, carried the vision and
@@ -48,19 +49,44 @@ contributions:
   - title:
       en: Music
     text:
-      en: I performed and recorded the soundtrack of the game with a piano
+      en: Performed and recorded the soundtrack of the game with a piano
   - title:
       en: Playtesting
     text:
       en: >-
-        Lead the playtesting, writing down issues and transferring them to the
+        Led the playtesting, writing down issues and transferring them to the
         responsible persons
 links:
   - label:
       en: Itch.io
     url: https://wiggletreestudio.itch.io/cartastrophe
     primary: true
-sections: []
+sections:
+  - key: context
+    heading:
+      en: Context
+  - key: recreating-the-feel-of-a-shopping-cart
+    heading:
+      en: Recreating the Feel of a Shopping Cart
+  - key: key-learnings
+    heading:
+      en: Key Learnings
 specs: []
 credits: {}
-gallery: []
+gallery:
+  - media: cartastrophe-gameplay4
+    caption: {}
+  - media: cartastrophe-gameplay5
+    caption: {}
+  - media: cartastrophe-gameplay3
+    caption: {}
+  - media: cartastrophe-gameplay6
+    caption: {}
+  - media: cartastrophe-gameplay7
+    caption: {}
+  - media: cartastrophe-gameplay8
+    caption: {}
+  - media: cartastrophe-gameplay1
+    caption: {}
+  - media: cartastrophe-gameplay2
+    caption: {}
