@@ -1,8 +1,0 @@
-key: tv-onion-news
-file:
-  discriminant: existing
-  value: public/assets/video/tv/channel-9-onion-news.webm
-alt:
-  en: "The Onion satirical talk show segment about manslaughter law loopholes"
-  de: "Satirischer Talkshow-Ausschnitt von The Onion über Schlupflöcher im Totschlagsrecht"
-pixel: false

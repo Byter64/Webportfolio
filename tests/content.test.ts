@@ -23,24 +23,24 @@ test('project TV media selected in Keystatic replaces only channels 2 and 3, cha
         assert.equal(base.tvOverrides[2], null);
         const defaultPage = createPages(defaults, 'de').projectPage(base);
         assert.ok(defaultPage.includes(`<div class="pf-shot"><img src="${base.heroAsset.url}"`));
-        assert.ok(defaultPage.includes(`data-ch="2" data-kind="video" data-src="${defaults.tv.channels.find(ch => ch.number === 2)?.asset.url}"`));
+        assert.ok(!defaultPage.includes('class="pf-chan" data-ch="2"'));
 
-        fs.writeFileSync(file, stringify({ ...entry, tvChannel2: 'tv-heute-wetter', tvChannel3: 'tony-orbit' })); // channel 1 is always the hero
+        fs.writeFileSync(file, stringify({ ...entry, tvChannel2: 'tonyblob-showreel', tvChannel3: 'tony-orbit' })); // channel 1 is always the hero
         const updated = await loadContent();
         const project = updated.projects.find(p => p.id === 'tony-blob');
         assert.ok(project);
         const page = createPages(updated, 'de').projectPage(project);
         assert.ok(page.includes(`<div class="pf-shot"><img src="${project.heroAsset.url}"`));
         assert.equal(project.tvOverrides[1], undefined);
-        assert.ok(page.includes(`data-ch="2" data-own data-kind="video" data-src="${updated.media['tv-heute-wetter'].url}"`)); // own video: plays from the start
+        assert.ok(page.includes(`data-ch="2" data-own data-kind="video" data-src="${updated.media['tonyblob-showreel'].url}"`)); // own video: plays from the start
         assert.ok(page.includes(`data-ch="3" data-own data-kind="image" data-src="${updated.media['tony-orbit'].url}"`));
-        assert.ok(page.includes(`data-ch="4" data-kind="video" data-src="${updated.tv.channels.find(ch => ch.number === 4)?.asset.url}"`));
+        assert.ok(!page.includes('class="pf-chan" data-ch="4"'));
         assert.deepEqual([...page.matchAll(/class="rc-own" data-rc="ch" data-ch="(\d)"/g)].map(m => m[1]), ['1', '2', '3']); // highlighted keys
         assert.deepEqual([...defaultPage.matchAll(/class="rc-own" data-rc="ch" data-ch="(\d)"/g)].map(m => m[1]), ['1']); // always the project
         const otherProject = updated.projects.find(p => p.id === 'wuehans');
         assert.ok(otherProject);
         const otherPage = createPages(updated, 'de').projectPage(otherProject);
-        assert.ok(otherPage.includes(`data-ch="2" data-kind="video" data-src="${updated.tv.channels.find(ch => ch.number === 2)?.asset.url}"`));
+        assert.ok(!otherPage.includes('class="pf-chan" data-ch="2"'));
 
         fs.writeFileSync(file, stringify({ ...entry, tvChannel2: 'portfolio-pdf' }));
         await assert.rejects(loadContent(), /Kanal 2: ungültige Medienreferenz portfolio-pdf/);

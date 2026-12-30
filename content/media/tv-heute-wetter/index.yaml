@@ -1,8 +1,0 @@
-key: tv-heute-wetter
-file:
-  discriminant: existing
-  value: public/assets/video/tv/channel-2-heute-wetter.mp4
-alt:
-  en: "Weather forecast with Özden Terli from the ZDF heute broadcast on 5 October 2024"
-  de: "Wettervorhersage mit Özden Terli aus der ZDF-heute-Sendung vom 5. Oktober 2024"
-pixel: false
